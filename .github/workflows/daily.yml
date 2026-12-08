@@ -34,21 +34,35 @@ jobs:
       #- name: Test scientific research search
       #  run: python verify_claims.py
         
-      - name: Generate content
+      - name: Generate, verify, and automatically revise content
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python generate.py
+        shell: bash
+        run: |
+          approved=0
+          for attempt in 1 2 3; do
+            echo "CONTENT GENERATION ATTEMPT: $attempt"
+            python generate.py
+            python verify_content.py
 
-      - name: Verify generated content
-        run: python verify_content.py
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+            if gate_output="$(python pipeline_gate.py 2>&1)"; then
+              echo "$gate_output"
+              approved=1
+              break
+            else
+              echo "$gate_output"
+              export VERIFICATION_FEEDBACK="$gate_output"
+              echo "Content was rejected. Feedback will be sent to the next generation attempt."
+            fi
+          done
+
+          if [ "$approved" -ne 1 ]; then
+            echo "CONTENT APPROVAL FAILED AFTER 3 ATTEMPTS"
+            exit 1
+          fi
 
       - name: Run pipeline unit tests
         run: python -m unittest discover -s tests -v
-
-      - name: Enforce content approval gate
-        run: python pipeline_gate.py
 
       - name: Save generated content
         run: |
