@@ -427,7 +427,7 @@ ABSTRACTS:
        "NO_CLEAR_EVIDENCE"
     ]
 
-        for component in components:
+    for component in components:
 
         if component.get("status") not in allowed_statuses:
             raise ValueError("Invalid component assessment status")
