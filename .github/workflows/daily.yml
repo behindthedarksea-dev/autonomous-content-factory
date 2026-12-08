@@ -41,6 +41,12 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
+      - name: Run pipeline unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Enforce content approval gate
+        run: python pipeline_gate.py
+
       - name: Save generated content
         run: |
           git config user.name "Content Factory Bot"
