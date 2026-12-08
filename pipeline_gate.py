@@ -4,28 +4,45 @@ import os
 import sys
 
 
+NON_ORIGINAL_TYPES = {
+    "review", "book", "book-chapter", "editorial", "letter",
+    "erratum", "proceedings-article", "reference-entry"
+}
+
+
 def is_scientific_content(content):
-    return "حقيقة علمية" in content or "نوع المحتوى: حقيقة علمية" in content
+    normalized = " ".join(str(content).casefold().split())
+    return "حقيقة علمية" in normalized
 
 
 def validate_report(content, report):
     errors = []
+
+    if not isinstance(report, dict):
+        return ["ملف التحقق ليس كائن JSON صالحًا."]
+
     if not is_scientific_content(content):
+        # Creative formats do not require scientific claim verification.
         return errors
 
     claims = report.get("claims")
-
     if not isinstance(claims, list):
         return ["ملف التحقق لا يحتوي على قائمة claims صالحة."]
-
-    if is_scientific_content(content) and not claims:
-        errors.append("المحتوى العلمي لا يحتوي على ادعاءات علمية تم استخراجها.")
+    if not claims:
+        return ["المحتوى العلمي لا يحتوي على ادعاءات علمية تم استخراجها."]
 
     for index, item in enumerate(claims, 1):
+        if not isinstance(item, dict):
+            errors.append(f"الادعاء {index}: سجل الادعاء غير صالح.")
+            continue
+
         if item.get("search_error"):
             errors.append(f"الادعاء {index}: حدث خطأ أثناء البحث أو التقييم.")
             continue
 
+        if not isinstance(item.get("claim"), str) or not item["claim"].strip():
+            errors.append(f"الادعاء {index}: نص الادعاء مفقود.")
+        
         assessment = item.get("assessment")
         if not isinstance(assessment, dict):
             errors.append(f"الادعاء {index}: لا يوجد تقييم علمي مكتمل.")
@@ -42,30 +59,46 @@ def validate_report(content, report):
             errors.append(f"الادعاء {index}: لا توجد أجزاء علمية جرى تقييمها.")
             continue
 
-        candidate_titles = {
-            paper.get("title")
-            for paper in item.get("research_candidates", [])
-            if isinstance(paper, dict) and paper.get("title") and paper.get("doi") and paper.get("abstract", "").strip()
-        }
+        candidates = item.get("research_candidates", [])
+        if not isinstance(candidates, list):
+            errors.append(f"الادعاء {index}: قائمة المصادر المرشحة غير صالحة.")
+            continue
+
+        candidate_titles = set()
+        for paper in candidates:
+            if not isinstance(paper, dict):
+                continue
+            title = paper.get("title")
+            doi = paper.get("doi")
+            abstract = paper.get("abstract")
+            publication_types = {
+                str(paper.get("type") or "").casefold(),
+                str(paper.get("type_crossref") or "").casefold()
+            }
+            if (
+                isinstance(title, str) and title.strip()
+                and isinstance(doi, str) and doi.strip()
+                and isinstance(abstract, str) and abstract.strip()
+                and not publication_types.intersection(NON_ORIGINAL_TYPES)
+            ):
+                candidate_titles.add(title)
 
         for part_index, component in enumerate(components, 1):
+            if not isinstance(component, dict):
+                errors.append(f"الادعاء {index}، الجزء {part_index}: سجل الجزء غير صالح.")
+                continue
+
             if component.get("status") != "SUPPORTED":
-                errors.append(
-                    f"الادعاء {index}، الجزء {part_index}: غير مدعوم مباشرة."
-                )
+                errors.append(f"الادعاء {index}، الجزء {part_index}: غير مدعوم مباشرة.")
             if component.get("evidence_type") != "DIRECT_EVIDENCE":
-                errors.append(
-                    f"الادعاء {index}، الجزء {part_index}: الدليل ليس مباشرًا."
-                )
+                errors.append(f"الادعاء {index}، الجزء {part_index}: الدليل ليس مباشرًا.")
 
             titles = component.get("evidence_titles")
             if not isinstance(titles, list) or not titles:
+                errors.append(f"الادعاء {index}، الجزء {part_index}: لا توجد مراجع محددة.")
+            elif any(not isinstance(title, str) or title not in candidate_titles for title in titles):
                 errors.append(
-                    f"الادعاء {index}، الجزء {part_index}: لا توجد مراجع محددة."
-                )
-            elif any(title not in candidate_titles for title in titles):
-                errors.append(
-                    f"الادعاء {index}، الجزء {part_index}: يوجد مرجع غير موجود ضمن نتائج البحث."
+                    f"الادعاء {index}، الجزء {part_index}: يوجد مرجع لا يطابق مصدرًا أصليًا صالحًا في نتائج البحث."
                 )
 
     return errors
@@ -88,10 +121,18 @@ def main():
     content_path = max(content_files, key=os.path.getmtime)
     report_path = max(report_files, key=os.path.getmtime)
 
-    with open(content_path, "r", encoding="utf-8") as handle:
-        content = handle.read()
-    with open(report_path, "r", encoding="utf-8") as handle:
-        report = json.load(handle)
+    try:
+        with open(content_path, "r", encoding="utf-8") as handle:
+            content = handle.read()
+        with open(report_path, "r", encoding="utf-8") as handle:
+            report = json.load(handle)
+    except (OSError, json.JSONDecodeError) as error:
+        print(f"GATE FAILED: تعذر قراءة المحتوى أو تقرير التحقق: {error}")
+        return 1
+
+    if not isinstance(report, dict):
+        print("GATE FAILED: تقرير التحقق ليس كائن JSON صالحًا.")
+        return 1
 
     if report.get("content_file") != content_path:
         print("GATE FAILED: تقرير التحقق لا يخص أحدث ملف محتوى.")
@@ -109,7 +150,10 @@ def main():
     print("CONTENT APPROVAL: PASSED")
     print("CONTENT:", content_path)
     print("REPORT:", report_path)
-    print("Scientific claims passed the strict evidence gate.")
+    if is_scientific_content(content):
+        print("Scientific claims passed the strict evidence gate.")
+    else:
+        print("Non-scientific format: scientific evidence gate not applicable.")
     return 0
 
 
