@@ -260,12 +260,13 @@ def evaluate_claim(claim, papers):
     for paper in usable_papers:
 
         evidence.append({
-            "title": paper["title"],
-            "year": paper["year"],
-            "doi": paper["doi"],
-            "abstract": paper["abstract"][:5000]
+           "title": paper["title"],
+           "year": paper["year"],
+           "doi": paper["doi"],
+           "publication_type": paper.get("type"),
+           "crossref_type": paper.get("type_crossref"),
+           "abstract": paper["abstract"][:5000]
         })
-
     client = genai.Client(api_key=API_KEY)
 
     
@@ -278,7 +279,17 @@ For EACH component:
 
 1. Identify the exact scientific statement.
 2. Evaluate the evidence using abstracts, not paper titles alone.
-3. Distinguish original experimental studies from review articles.
+3. Use publication metadata as an additional classification signal:
+
+- If publication_type is "review", classify it as a review article.
+- If publication_type is "article", do NOT assume it is an original experimental study.
+  Inspect the abstract for clear evidence of original research or experiments.
+- If publication_type is "dissertation", do NOT automatically classify it
+  as experimental research. Inspect the abstract for methods and original results.
+- If publication type is missing or unknown, rely on the abstract
+  and do not assume the study type.
+
+Publication metadata alone must NEVER prove a scientific claim.
 4. Assign evidence_type using these strict rules:
 
 DIRECT_EVIDENCE:
