@@ -183,7 +183,7 @@ def search_europe_pmc(query):
         headers={"User-Agent": "AutonomousContentFactory/1.0"}
     )
 
-        data = None
+    data = None
 
     for attempt in range(3):
         try:
@@ -194,8 +194,8 @@ def search_europe_pmc(query):
         except Exception as error:
             print(f"Europe PMC attempt {attempt + 1} failed: {error}")
 
-            if attempt < 2:
-                time.sleep(5)
+        if attempt < 2:
+            time.sleep(5)
 
     if data is None:
         print("EUROPE PMC FAILED AFTER 3 ATTEMPTS")
