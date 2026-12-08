@@ -1,0 +1,48 @@
+{
+  "created_at": "2026-12-08T17:12:54.023117+00:00",
+  "content_file": "content/2026-12-08.md",
+  "claims": [
+    {
+      "claim": "توجد أشجار تُعرف بالأشجار الساشية أو المتحركة في غابات أمريكا الجنوبية مثل شجرة Socratea exorrhiza.",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "&lt;i&gt;Socratea exorrhiza&lt;/i&gt;: The Walking Palm",
+          "doi": "10.5479/si.26880847",
+          "year": 2024,
+          "abstract": "<jats:p>Socratea exorrhiza (Mart.) H.Wendl, the Walking Palm, is a midsize palm with stilt roots. It is moderately common on Barro Colorado Island (BCI) but has declined steeply in abundance over recent decades. In this chapter, we review previous research on S. exorrhiza (also Socratea durissima H.Wendl., Iriartea exorrhiza Mart.) at BCI and nearby sites, discussing its morphology and physiology, biomass allometries, population dynamics, and interactions with other species. We provide new height and biomass allometry equations and new calculations for the standing biomass of this spe?cies on the BCI 50-ha Forest Dynamics Plot from 1982 to 2015. We close by recommend?ing future research taking advantage of mapped plots on BCI to further investigate the decline in population on the BCI 50-ha plot and the “walking” attributed to these palms.&lt;p&gt;&lt;/p&gt;</jats:p>",
+          "url": "https://doi.org/10.5479/si.26880847",
+          "type_crossref": "book-chapter"
+        }
+      ],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "components": [
+          {
+            "claim_part": "توجد أشجار تُعرف بالأشجار الساشية أو المتحركة في غابات أمريكا الجنوبية مثل شجرة Socratea exorrhiza.",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "explanation": "الملخص المتوفر يذكر أن شجرة Socratea exorrhiza يُشار إليها باسم \"نخلة المشي\" (Walking Palm)، ولكنه يناقش مراجعة لأبحاث سابقة ودراسات ديناميكيات الغابات ولا يقدم دليلاً تجريبياً مباشراً يثبت حدوث ظاهرة \"المشي\" الفعلية لهذه الأشجار.",
+            "evidence_titles": [
+              "&lt;i&gt;Socratea exorrhiza&lt;/i&gt;: The Walking Palm"
+            ],
+            "evidence_type": "INDIRECT_EVIDENCE"
+          }
+        ],
+        "explanation": "البيانات المتاحة تقدم ذكراً للاسم الشائع للنخلة وتناقش الأبحاث السابقة حولها، لكنها لا توفر دليلاً تجريبياً مباشراً (DIRECT_EVIDENCE) يثبت صحة الادعاء بشكل قاطع.",
+        "limitations": "تم الاعتماد على ملخص واحد فقط، وهو لا يتضمن دراسة تجريبية تفصيلية تثبت حركة الأشجار بشكل مباشر."
+      }
+    },
+    {
+      "claim": "تستطيع بعض أنواع الأشجار تغيير مكانها من خلال نمو جذور جديدة باتجاه الضوء بينما تموت جذورها القديمة ببطء.",
+      "status": "UNVERIFIED",
+      "research_candidates": [],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "explanation": "No research abstracts were available.",
+        "supporting_papers": [],
+        "contradicting_papers": [],
+        "limitations": "No abstracts available for evaluation."
+      }
+    }
+  ]
+}
