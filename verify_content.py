@@ -115,8 +115,9 @@ Arabic claim:
 def search_openalex(query):
 
     params = urllib.parse.urlencode({
-        "search": query,
-        "per-page": 5
+      "search": query,
+      "per-page": 15,
+      "sort": "relevance_score:desc"
     })
 
     url = "https://api.openalex.org/works?" + params
