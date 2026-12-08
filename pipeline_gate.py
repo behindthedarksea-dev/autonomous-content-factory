@@ -52,9 +52,20 @@ def validate_report(content, report):
             continue
 
         if assessment.get("status") != "SUPPORTED":
+            claim_text = item.get("claim", "نص الادعاء غير متاح")
+            explanation = assessment.get("explanation", "لم يقدم التقرير تفسيرًا.")
             errors.append(
-                f"الادعاء {index}: الحالة {assessment.get('status', 'MISSING')} وليست SUPPORTED."
+                f"الادعاء {index} ({claim_text}): الحالة "
+                f"{assessment.get('status', 'MISSING')} وليست SUPPORTED. "
+                f"سبب الرفض: {explanation}"
             )
+            for part_index, component in enumerate(assessment.get("components", []), 1):
+                if isinstance(component, dict) and component.get("status") != "SUPPORTED":
+                    errors.append(
+                        f"تفاصيل الجزء {part_index}: "
+                        f"{component.get('claim_part', 'جزء غير محدد')}. "
+                        f"{component.get('explanation', 'لا يوجد تفسير إضافي.')}"
+                    )
             continue
 
         components = assessment.get("components")
