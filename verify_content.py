@@ -313,6 +313,17 @@ def main():
                 print("TITLE:", paper["title"])
                 print("DOI:", paper["doi"])
 
+            
+            assessment = evaluate_claim(claim, papers)
+
+            item["assessment"] = assessment
+
+            print("\nSCIENTIFIC ASSESSMENT:")
+            print("STATUS:", assessment["status"])
+            print("EXPLANATION:", assessment["explanation"])
+            print("LIMITATIONS:", assessment["limitations"])
+            
+
         except Exception as error:
 
             item["search_error"] = str(error)
