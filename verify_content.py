@@ -735,7 +735,7 @@ PAPERS:
 
 def is_scientific_content(content):
     return bool(re.search(
-        r"(?im)^\\s*نوع المحتوى\\s*:\\s*حقيقة علمية(?:\\s|$|[،!؟])",
+        r"(?im)^\s*نوع المحتوى\s*:\s*حقيقة علمية(?:\s|$|[،!؟])",
         str(content)
     ))
 
