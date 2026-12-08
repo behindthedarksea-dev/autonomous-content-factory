@@ -733,6 +733,13 @@ PAPERS:
     return [papers[i] for i in valid_indices]
 
 
+def is_scientific_content(content):
+    return bool(re.search(
+        r"(?im)^\\s*نوع المحتوى\\s*:\\s*حقيقة علمية(?:\\s|$|[،!؟])",
+        str(content)
+    ))
+
+
 def main():
 
     print("GENERAL CONTENT VERIFIER STARTED")
@@ -741,15 +748,32 @@ def main():
 
     print(f"CONTENT FILE: {source_file}")
 
-    claims = extract_claims(content)
-
-    print(f"CLAIMS EXTRACTED: {len(claims)}")
-
     report = {
         "created_at": datetime.now(timezone.utc).isoformat(),
         "content_file": source_file,
         "claims": []
     }
+
+    if not is_scientific_content(content):
+        report["verification_skipped_reason"] = (
+            "Non-scientific content type; scientific claim verification is not applicable."
+        )
+        os.makedirs("content", exist_ok=True)
+        report_name = (
+            "content/verification_report_"
+            + datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+            + ".json"
+        )
+        with open(report_name, "w", encoding="utf-8") as file:
+            json.dump(report, file, ensure_ascii=False, indent=2)
+        print("NON-SCIENTIFIC CONTENT: SKIPPING SCIENTIFIC RESEARCH")
+        print("CLAIMS EXTRACTED: 0")
+        print("REPORT:", report_name)
+        return
+
+    claims = extract_claims(content)
+
+    print(f"CLAIMS EXTRACTED: {len(claims)}")
 
     for index, claim in enumerate(claims, 1):
 
