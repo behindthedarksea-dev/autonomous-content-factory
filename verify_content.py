@@ -164,6 +164,107 @@ def search_openalex(query):
 
 
 
+def evaluate_claim(claim, papers):
+
+    usable_papers = [
+        paper for paper in papers
+        if paper.get("abstract", "").strip()
+    ]
+
+    if not usable_papers:
+
+        return {
+            "status": "INSUFFICIENT_EVIDENCE",
+            "explanation": "No research abstracts were available.",
+            "supporting_papers": [],
+            "contradicting_papers": [],
+            "limitations": "No abstracts available for evaluation."
+        }
+
+    evidence = []
+
+    for paper in usable_papers:
+
+        evidence.append({
+            "title": paper["title"],
+            "year": paper["year"],
+            "doi": paper["doi"],
+            "abstract": paper["abstract"][:5000]
+        })
+
+    client = genai.Client(api_key=API_KEY)
+
+    prompt = f"""
+You are a cautious scientific evidence evaluator.
+
+Your task is to compare one scientific claim with the
+actual abstracts of academic research papers.
+
+IMPORTANT RULES:
+- Evaluate the abstract content, not just paper titles.
+- Never invent findings or experimental results.
+- Do not assume that a related topic proves the claim.
+- Distinguish direct evidence from indirect relevance.
+- Do not treat animal studies as automatic proof of
+  the same effect in humans.
+- If the evidence is incomplete or indirect, use
+  INSUFFICIENT_EVIDENCE.
+- Use SUPPORTED only when the abstracts directly
+  support the main claim.
+- Use CONTRADICTED only when the abstracts directly
+  contradict the main claim.
+- If evidence is mixed, use INSUFFICIENT_EVIDENCE.
+
+Return ONLY valid JSON in this exact format:
+
+{{
+  "status": "SUPPORTED",
+  "explanation": "Short explanation in Arabic.",
+  "supporting_papers": ["Exact paper title"],
+  "contradicting_papers": [],
+  "limitations": "Limitations in Arabic."
+}}
+
+Allowed statuses:
+SUPPORTED
+CONTRADICTED
+INSUFFICIENT_EVIDENCE
+
+SCIENTIFIC CLAIM:
+{claim}
+
+RESEARCH ABSTRACTS:
+{json.dumps(evidence, ensure_ascii=False, indent=2)}
+"""
+
+    result = client.interactions.create(
+        model="gemini-3.5-flash-lite",
+        input=prompt
+    )
+
+    output = result.output_text.strip()
+
+    output = re.sub(
+        r"^```(?:json)?\s*|\s*```$",
+        "",
+        output
+    )
+
+    assessment = json.loads(output)
+
+    allowed_statuses = [
+        "SUPPORTED",
+        "CONTRADICTED",
+        "INSUFFICIENT_EVIDENCE"
+    ]
+
+    if assessment.get("status") not in allowed_statuses:
+        raise ValueError("Invalid scientific assessment status")
+
+    return assessment
+    
+
+
 def main():
 
     print("GENERAL CONTENT VERIFIER STARTED")
