@@ -1,0 +1,100 @@
+{
+  "created_at": "2026-12-08T15:49:57.601752+00:00",
+  "content_file": "content/2026-12-08.md",
+  "claims": [
+    {
+      "claim": "كلما تقدمنا في العمر، تقل قدرة أماغنا على معالجة الصور الجديدة بنفس السرعة التي كنا عليها في صغرنا.",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "Decreased cingulo-opercular network functional connectivity mediates the impact of aging on visual processing speed",
+          "doi": "https://doi.org/10.1016/j.neurobiolaging.2018.09.014",
+          "year": 2018,
+          "abstract": "",
+          "url": "https://openalex.org/W2891297272",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Visual processing capacity and cognitive decline in Parkinson’s disease",
+          "doi": "https://doi.org/10.1136/bmjno-2024-000953",
+          "year": 2025,
+          "abstract": "Background: Parkinson's disease (PD) is a progressive neurodegenerative disorder characterised by motor symptoms. However, approximately half of patients with PD exhibit signs of dementia within a decade of diagnosis. While deficits in working memory and visuospatial abilities are recognised as hallmarks of cognitive decline in PD, these populations are rarely studied using detailed cognitive tools that link cognitive impairments to formal theoretical models, such as the theory of visual attention (TVA). Methods: This cross-sectional study addresses this gap by employing the TVA whole report paradigm to assess visual processing in a cohort of patients with PD, both with and without cognitive impairment. Participants were divided based on their Montreal Cognitive Assessment (MoCA) scores into two PD groups (n=25 each) and a healthy control group (n=25). Results: Our principal finding is that the visual processing speed (C) and visual short-term memory capacity (K) are significantly diminished in patients with PD with MoCA scores below 26 (Analysis of variance, p=0.016 for C and p<0.001 for K), while no notable differences were observed between controls and patients with PD with MoCA scores of 26 or above. Using a generalised linear model to assess the impact of factors such as age, gender and disease duration, we discovered that the C-parameter was significantly influenced by age, while the K-parameter was notably affected by gender. Conclusion: TVA parameters demonstrate their suitability for detecting cognitive deficits in PD. Given their independence from motor and non-motor symptoms, TVA parameters may prove to be valuable tools for early diagnosis and longitudinal monitoring of cognitive deficits in individual patients with PD.",
+          "url": "https://openalex.org/W4408741665",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Measurement of age-related effects and convergent validity of VR-based acquisition of visual processing speed",
+          "doi": "https://doi.org/10.22032/dbt.69848",
+          "year": 2025,
+          "abstract": "Neuropsychologische Verfahren zur Erfassung kognitiver Veränderungen, etwa im Rahmen von Alterungsprozessen oder neurologischen Erkrankungen, basieren bislang überwiegend auf Papier-Bleistift-Tests. Zu den etablierten Standardverfahren zählt der Trail-Making-Test (TMT), der in zwei Untertests die kognitive Verarbeitungsgeschwindigkeit (TMT-A) sowie die Aufgabenwechselfähigkeit als exekutive Funktion (TMT-B) erfasst. Dabei werden in Teil A Zahlen in aufsteigender Reihenfolge verbunden, während in Teil B ein Wechsel zwischen Zahlen und Buchstaben erfolgt. Trotz seiner weiten Verbreitung weist die klassische Testform mehrere Limitationen auf. Zum einen erfordert sie ausgeprägte feinmotorische Fähigkeiten, wodurch insbesondere ältere Personen oder Patienten mit motorischen Einschränkungen in ihrer Leistung beeinflusst werden können. Dies kann die Validität der Messung kognitiver Funktionen beeinträchtigen. Zum anderen wird ausschließlich die Gesamtbearbeitungszeit erfasst, während differenziertere Prozessparameter unberücksichtigt bleiben. Zudem erfolgt Instruktion und Auswertung durch den Untersucher, was potenziell zu Variationen in der Testdurchführung führt. Die Nutzung virtueller Realität bietet hier innovative Ansätze. In einer VR-basierten Version des TMT werden die Aufgaben visuell im Blickfeld der Probanden präsentiert und mittels integrierter Blickmessung bearbeitet. Dadurch lässt sich die Leistung unabhängig von handmotorischen Anforderungen erfassen. Gleichzeitig ermöglicht die Aufzeichnung von Blickbewegungen und Fixationen eine differenzierte Analyse zusätzlicher Parameter wie Fixationsdauer, Sakkadeneigenschaften und Pupillenveränderungen. Darüber hinaus erlaubt die VR-Technologie eine automatisierte Instruktion und Auswertung sowie eine weitgehende Unabhängigkeit von Umgebungsbedingungen, was zu einer höheren Standardisierung der Testung führt.",
+          "url": "https://openalex.org/W7143507075",
+          "type": "dissertation",
+          "type_crossref": null
+        },
+        {
+          "title": "Clinical TVA-based studies: a general review",
+          "doi": "https://doi.org/10.3389/fpsyg.2015.00290",
+          "year": 2015,
+          "abstract": "In combination with whole report and partial report tasks, the theory of visual attention (TVA) can be used to estimate individual differences in five basic attentional parameters: the visual processing speed, the storage capacity of visual short-term memory, the perceptual threshold, the efficiency of top-down selectivity, and the spatial bias of attentional weighting. TVA-based assessment has been used in about 30 studies to investigate attentional deficits in a range of neurological and psychiatric conditions: (a) neglect and simultanagnosia, (b) reading disturbances, (c) aging and neurodegenerative diseases, and most recently (d) neurodevelopmental disorders. The article introduces TVA based assessment, discusses its methodology and psychometric properties, and reviews the progress made in each of the four research fields. The empirical results demonstrate the general usefulness of TVA-based assessment for many types of clinical neuropsychological research. The method's most important qualities are cognitive specificity and theoretical grounding, but it is also characterized by good reliability and sensitivity to minor deficits. The review concludes by pointing to promising new areas for clinical TVA-based research.",
+          "url": "https://openalex.org/W2061096742",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Phasic alertness and intrinsic functional connectivity in healthy and pathological aging",
+          "doi": "https://doi.org/10.5282/edoc.26259",
+          "year": 2020,
+          "abstract": "Phasic alertness refers to a short-lived increase in the brain's sensitivity to upcoming events following brief external signals that do not provide any information about stimulus identity or location. In healthy younger adults, external warning signals speed up the processing of visual information. However, it is unclear whether this preparatory mechanism, optimizing the processing of information in complex visual environments, is preserved in healthy and pathological aging. In this thesis, we assessed the effects of auditory alerting cues on visual processing speed using a whole report paradigm based on the theory of visual attention. The results demonstrated that phasic alerting effects on visual processing speed are preserved in both healthy older adults and patients with amnestic mild cognitive impairment. Arguably, this preserved ability to temporarily enhance processing speed in response to a warning signal can help older individuals to compensate for age-related declines in their overall processing capacity. It is still an open question which brain mechanisms do underlie phasic alerting effects on visual processing speed and whether aging individuals rely on the same neural mechanisms as younger adults. In order to investigate brain mechanisms underlying phasic alertness, we related phasic alerting effects on visual processing speed to intrinsic functional connectivity (iFC) patterns, obtained from restingstate functional magnetic resonance imaging. We employed a combined multi-subject independent component and dual regression approach to identify resting-state networks in healthy younger and older participants. In younger participants, phasic alerting effects on visual processing speed were primarily related to iFC in the cingulo-opercular network. In contrast, phasic alerting effects on visual processing speed were significantly associated with iFC in the right fronto-parietal network in healthy older participants.A direct age group comparison revealed that the behaviour-iFC association in the cingulo-opercular network was significantly lower in healthy older compared to younger adults. Taken together, this thesis provides first evidence for age group specific iFC patterns underlying preserved phasic alerting effects on visual processing speed in aging individuals.",
+          "url": "https://openalex.org/W3092476983",
+          "type": "dissertation",
+          "type_crossref": null
+        }
+      ],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "components": [
+          {
+            "claim_part": "قلة قدرة الدماغ على معالجة الصور الجديدة مع تقدم العمر بنفس السرعة التي كانت عليها في الصغر",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "explanation": "على الرغم من وجود دراسات تناقش سرعة المعالجة البصرية والشيخوخة، إلا أن المستندات المقدمة لا تحتوي على أدلة تجريبية مباشرة وكافية تثبت بشكل قاطع انخفاض سرعة معالجة الصور الجديدة خصيصاً مع تقدم العمر بالمقارنة بالصغر لعامة الناس، حيث ركزت بعض الدراسات على مرض باركنسون أو استخدام الواقع الافتراضي أو مراجعات علمية.",
+            "evidence_titles": [
+              "Visual processing capacity and cognitive decline in Parkinson’s disease",
+              "Measurement of age-related effects and convergent validity of VR-based acquisition of visual processing speed",
+              "Clinical TVA-based studies: a general review",
+              "Phasic alertness and intrinsic functional connectivity in healthy and pathological aging"
+            ],
+            "evidence_type": "INDIRECT_EVIDENCE"
+          }
+        ],
+        "explanation": "الادعاء العام يتطلب دليلاً تجريبياً مباشراً يثبت تباطؤ سرعة معالجة الصور مع تقدم العمر. الدراسات المقدمة تتطرق لموضوعات ذات صلة (مثل الشيخوخة واختبارات سرعة المعالجة البصرية أو دراسات مرض باركنسون والمراجعات)، لكنها لا توفر أدلة تجريبية مباشرة شاملة لكل جانب من جوانب الادعاء بشكل يبرر تصديقه قطعياً وفقاً للقواعد الصارمة.",
+        "limitations": "تعتمد هذه النتيجة على النصوص المسترجعة في الملخصات فقط دون الوصول للنص الكامل للأبحاث، وعدم توفر دراسات تجريبية مباشرة تطابق كل جزء من الادعاء بشكل تام."
+      }
+    },
+    {
+      "claim": "في الطفولة، يلتقط الدماغ تفاصيل بصرية هائلة في كل ثانية، مما يجعل الوقت يبدو طويلاً ومليئاً بالأحداث.",
+      "status": "UNVERIFIED",
+      "research_candidates": [],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "explanation": "No research abstracts were available.",
+        "supporting_papers": [],
+        "contradicting_papers": [],
+        "limitations": "No abstracts available for evaluation."
+      }
+    },
+    {
+      "claim": "مع الكبر، تصبح معالجة الدماغ للمعلومات أبطأ فنلتقط صوراً أقل في نفس الفترة الزمنية، مما يجعل الوقت يمر بشكل أسرع.",
+      "status": "UNVERIFIED",
+      "research_candidates": [],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "explanation": "No research abstracts were available.",
+        "supporting_papers": [],
+        "contradicting_papers": [],
+        "limitations": "No abstracts available for evaluation."
+      }
+    }
+  ]
+}
