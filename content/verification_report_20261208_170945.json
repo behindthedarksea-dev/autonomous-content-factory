@@ -1,0 +1,64 @@
+{
+  "created_at": "2026-12-08T17:06:31.441569+00:00",
+  "content_file": "content/2026-12-08.md",
+  "claims": [
+    {
+      "claim": "الكوكب الخارجي WASP-76b تبلغ حرارة وجهه الدائم المواجه لنجمه ألفين وأربعمائة درجة مئوية",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "Tidal locking causes iron rain to be common weather on exoplanet WASP-76b",
+          "doi": "10.1036/1097-8542.br0324201",
+          "year": null,
+          "abstract": "",
+          "url": "https://doi.org/10.1036/1097-8542.br0324201"
+        }
+      ],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "explanation": "No research abstracts were available.",
+        "supporting_papers": [],
+        "contradicting_papers": [],
+        "limitations": "No abstracts available for evaluation."
+      }
+    },
+    {
+      "claim": "يسقط على الكوكب WASP-76b مطر من الحديد المسال أو المتبخر بفعل الرياح العاتية",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "Extraterrestrial Hydrometeological Phenomena and Their Communicative Implications Interpretive Journalism Perspective",
+          "doi": "https://doi.org/10.58806/ijiissh.2026.v3i2n03",
+          "year": 2026,
+          "abstract": "This interdisciplinary study explored how interpretive journalism can humanize and translate alien precipitation events for meaningful public understanding. Anchored on Symbolic Convergence Theory (SCT) and the Public Understanding of Science (PUS) model, the research adopted a qualitative design, drawing data from NASA mission reports, scholarly planetary science articles, and media narratives. Thematic and interpretive textual analyses were applied to case studies of Titan (CH₄ rain), Venus (H₂SO₄ virga), and exoplanets like WASP-76b (Fe rain) and Neptune (hypothetical C-diamond rain). The findings reveal that despite vast chemical diversity, droplet sizes across celestial bodies (∅ ≈ 0.1–5 mm) are governed by universal hydrodynamic and gravitational constraints. Media coverage often uses metaphor-rich language—“gemstone storms” or “acid rain from hell”—which engages audiences but risks scientific distortion. Interpretive journalism stands as a critical ethical and cognitive bridge that contextualizes alien weather within familiar Earth analogies, fostering climate literacy and ecological reflection. The study concludes that understanding extraterrestrial rainfall extends beyond astrophysics to encompass broader reflections on Earth’s fragility and humanity’s place in the cosmos. It recommends that journalists balance vivid metaphors with scientific accuracy to avoid misrepresentation, while planetary scientists incorporate universal droplet constraints into climate models to improve exoplanet predictions. Additionally, communicators should strategically employ comparative storytelling to enhance public engagement with both space science and Earth’s environmental challenges, thus reinforcing the indispensable role of interpretive journalism in bridging science and society.",
+          "url": "https://openalex.org/W7130524018",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Extraterrestrial Hydrometeological Phenomena and Their Communicative Implications Interpretive Journalism Perspective",
+          "doi": "https://doi.org/10.5281/zenodo.18875180",
+          "year": 2026,
+          "abstract": "This interdisciplinary study explored how interpretive journalism can humanize and translate alien precipitation events for meaningful public understanding. Anchored on Symbolic Convergence Theory (SCT) and the Public Understanding of Science (PUS) model, the research adopted a qualitative design, drawing data from NASA mission reports, scholarly planetary science articles, and media narratives. Thematic and interpretive textual analyses were applied to case studies of Titan (CH₄ rain), Venus (H₂SO₄ virga), and exoplanets like WASP-76b (Fe rain) and Neptune (hypothetical C-diamond rain). The findings reveal that despite vast chemical diversity, droplet sizes across celestial bodies (∅ ≈ 0.1–5 mm) are governed by universal hydrodynamic and gravitational constraints. Media coverage often uses metaphor-rich language—“gemstone storms” or “acid rain from hell”—which engages audiences but risks scientific distortion. Interpretive journalism stands as a critical ethical and cognitive bridge that contextualizes alien weather within familiar Earth analogies, fostering climate literacy and ecological reflection. The study concludes that understanding extraterrestrial rainfall extends beyond astrophysics to encompass broader reflections on Earth’s fragility and humanity’s place in the cosmos. It recommends that journalists balance vivid metaphors with scientific accuracy to avoid misrepresentation, while planetary scientists incorporate universal droplet constraints into climate models to improve exoplanet predictions. Additionally, communicators should strategically employ comparative storytelling to enhance public engagement with both space science and Earth’s environmental challenges, thus reinforcing the indispensable role of interpretive journalism in bridging science and society.",
+          "url": "https://openalex.org/W7134005851",
+          "type": "article",
+          "type_crossref": null
+        }
+      ],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "components": [
+          {
+            "claim_part": "يسقط على الكوكب WASP-76b مطر من الحديد المسال أو المتبخر بفعل الرياح العاتية",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "explanation": "الملخصات المتوفرة تنتمي إلى مجال الصحافة التفسيرية والاتصال العلمي ولا تقدم أدلة علمية أصلية أو تجريبية مباشرة من علم الفلك أو الفيزياء الفلكية حول ظاهرة حدوث مطر من الحديد على الكوكب WASP-76b.",
+            "evidence_titles": [],
+            "evidence_type": "NO_CLEAR_EVIDENCE"
+          }
+        ],
+        "explanation": "الادعاء القائل بسقوط مطر من الحديد على الكوكب WASP-76b لا يوجد له دليل تجريبي مباشر أو دراسة أصلية ضمن الملخصات المقدمة، حيث تقتصر المصادر على دراسات في الصحافة التفسيرية.",
+        "limitations": "الملخصات المسترجعة تناقش التغطية الإعلامية للظواهر الجوية الفضائية وليست أوراقاً بحثية أصلية في علم الفلك."
+      }
+    }
+  ]
+}
