@@ -48,6 +48,22 @@ class PipelineGateTests(unittest.TestCase):
             validate_report("نوع المحتوى: لغز بصري", {"claims": []}), []
         )
 
+    def test_difficult_choice_content_does_not_require_scientific_claims(self):
+        self.assertEqual(
+            validate_report("نوع المحتوى: موقف صعب واختيار بين قرارين", {"claims": []}), []
+        )
+
+    def test_fictional_interactive_investigation_does_not_require_scientific_claims(self):
+        self.assertEqual(
+            validate_report("نوع المحتوى: تحقيق تفاعلي خيالي", {"claims": []}), []
+        )
+
+    def test_scientific_gate_uses_explicit_type_label(self):
+        report = self.valid_report()
+        self.assertEqual(
+            validate_report("نوع المحتوى: حقيقة علمية مدهشة", report), []
+        )
+
     def test_supported_direct_evidence_with_matching_original_source_passes(self):
         self.assertEqual(validate_report(self.scientific_content, self.valid_report()), [])
 
