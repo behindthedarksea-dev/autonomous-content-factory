@@ -854,7 +854,20 @@ def main():
 
     print("\n" + "=" * 55)
     print("VERIFICATION SEARCH COMPLETED")
-    print("ALL CLAIMS REMAIN UNVERIFIED")
+    supported_count = sum(
+        1 for claim_item in report["claims"]
+        if claim_item.get("assessment", {}).get("status") == "SUPPORTED"
+    )
+    insufficient_count = sum(
+        1 for claim_item in report["claims"]
+        if claim_item.get("assessment", {}).get("status") == "INSUFFICIENT_EVIDENCE"
+    )
+    contradicted_count = sum(
+        1 for claim_item in report["claims"]
+        if claim_item.get("assessment", {}).get("status") == "CONTRADICTED"
+    )
+    error_count = sum(1 for claim_item in report["claims"] if claim_item.get("search_error"))
+    print(f"CLAIM SUMMARY: {supported_count} supported, {insufficient_count} insufficient, {contradicted_count} contradicted, {error_count} errors")
     print("REPORT:", report_name)
     print("=" * 55)
 
