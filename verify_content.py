@@ -264,6 +264,67 @@ RESEARCH ABSTRACTS:
     return assessment
     
 
+def filter_relevant_papers(claim, papers):
+
+    client = genai.Client(api_key=API_KEY)
+
+    prompt = f"""
+You are a strict scientific research relevance filter.
+
+Compare the scientific claim with each research paper.
+
+Keep a paper ONLY if:
+1. It studies the same specific planet or object when one is named.
+2. It directly discusses the same scientific phenomenon.
+3. Its abstract contains relevant information.
+
+Reject papers that only discuss similar planets or general topics.
+
+Return ONLY valid JSON:
+{{
+  "relevant_indices": []
+}}
+
+Use only the paper numbers provided.
+If no paper is directly relevant, return an empty list.
+
+CLAIM:
+{claim}
+
+PAPERS:
+{json.dumps([
+    {
+        "number": i,
+        "title": p["title"],
+        "abstract": p.get("abstract", "")[:3000]
+    }
+    for i, p in enumerate(papers)
+], ensure_ascii=False)}
+"""
+
+    result = client.interactions.create(
+        model="gemini-3.5-flash-lite",
+        input=prompt
+    )
+
+    output = result.output_text.strip()
+
+    output = re.sub(
+        r"^```(?:json)?\s*|\s*```$",
+        "",
+        output
+    )
+
+    data = json.loads(output)
+
+    indices = data.get("relevant_indices", [])
+
+    return [
+        papers[i]
+        for i in indices
+        if isinstance(i, int) and 0 <= i < len(papers)
+    ]
+    
 
 def main():
 
@@ -301,6 +362,8 @@ def main():
             print("ENGLISH SEARCH QUERY:", search_query)
 
             papers = search_openalex(search_query)
+
+            papers = filter_relevant_papers(claim, papers)
 
             item["research_candidates"] = papers
 
