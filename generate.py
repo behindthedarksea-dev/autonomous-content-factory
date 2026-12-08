@@ -92,7 +92,20 @@ for attempt in range(5):
 
         break
 
-    except urllib.error.HTTPError as error:
+        except urllib.error.HTTPError as error:
+        details = error.read().decode("utf-8", errors="replace")
+        print(f"HTTP ERROR: {error.code}")
+        print(f"GOOGLE DETAILS: {details}")
+
+        if error.code not in (429, 500, 502, 503, 504):
+            raise
+
+        if attempt == 4:
+            raise
+
+        wait = 5 * (2 ** attempt)
+        print(f"Retrying in {wait} seconds...")
+        time.sleep(wait)
         if error.code not in (429, 500, 502, 503, 504):
             raise
 
