@@ -12,32 +12,28 @@ if not API_KEY:
     raise RuntimeError("GEMINI_API_KEY is missing")
 
 categories = [
-    "لغز بصري يشجع المشاهد على اكتشاف شيء مخفي",
-    "موقف صعب يختار فيه المشاهد بين قرارين",
-    "حقيقة علمية مدهشة ودقيقة",
-    "تحقيق تفاعلي خيالي مع توضيح أنه خيالي"
+    "لغز بصري",
+    "موقف صعب واختيار بين قرارين",
+    "حقيقة علمية مدهشة",
+    "تحقيق تفاعلي خيالي"
 ]
 
 today = datetime.now(timezone.utc)
 category = categories[today.timetuple().tm_yday % len(categories)]
 
 prompt = f"""
-أنت كاتب محتوى محترف لقناة عربية تفاعلية.
+اكتب محتوى فيديو عربي قصير مدته 40 إلى 60 ثانية.
 
-نوع محتوى اليوم: {category}
-
-اكتب فيديو قصير مدته 40 إلى 60 ثانية.
+نوع المحتوى: {category}
 
 الشروط:
 - خطاف قوي في أول ثانيتين.
 - لغة عربية سهلة ومشوقة.
-- شجع المشاهد على التعليق والمشاركة.
+- شجع المشاهد على التعليق.
 - لا تخترع حقائق علمية.
-- لا تنسب القصص الخيالية إلى أحداث حقيقية.
-- تجنب الأفكار المكررة.
+- وضح أن التحقيق خيالي إن كان خياليًا.
 
-رتب النتيجة هكذا:
-
+اكتب:
 العنوان:
 نوع المحتوى:
 النص الصوتي:
@@ -49,22 +45,18 @@ prompt = f"""
 
 url = (
     "https://generativelanguage.googleapis.com/"
-    "v1beta/models/gemini-3.5-flash-lite:generateContent"
+    "v1beta/models/gemini-2.5-flash:generateContent"
 )
 
 payload = {
     "contents": [
-        {
-            "parts": [{"text": prompt}]
-        }
-    ],
-    "generationConfig": {
-        "temperature": 0.8,
-        "maxOutputTokens": 2048
-    }
+        {"parts": [{"text": prompt}]}
+    ]
 }
 
 request_data = json.dumps(payload).encode("utf-8")
+
+output = ""
 
 for attempt in range(5):
     request = urllib.request.Request(
@@ -92,9 +84,8 @@ for attempt in range(5):
 
         break
 
-        except urllib.error.HTTPError as error:
+    except urllib.error.HTTPError as error:
         details = error.read().decode("utf-8", errors="replace")
-        print(f"ssssssssssssssssssssssssssssssssssssssssssssssssssssss: {error.code}")
         print(f"HTTP ERROR: {error.code}")
         print(f"GOOGLE DETAILS: {details}")
 
@@ -106,15 +97,6 @@ for attempt in range(5):
 
         wait = 5 * (2 ** attempt)
         print(f"Retrying in {wait} seconds...")
-        time.sleep(wait)
-        if error.code not in (429, 500, 502, 503, 504):
-            raise
-
-        if attempt == 4:
-            raise
-
-        wait = 5 * (2 ** attempt)
-        print(f"HTTP {error.code}. Retrying in {wait} seconds...")
         time.sleep(wait)
 
 os.makedirs("content", exist_ok=True)
