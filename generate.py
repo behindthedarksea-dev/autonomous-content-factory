@@ -1,5 +1,7 @@
 
+import glob
 import os
+import re
 import time
 from datetime import datetime, timezone
 from google import genai
@@ -19,6 +21,49 @@ categories = [
 today = datetime.now(timezone.utc)
 category = categories[today.timetuple().tm_yday % len(categories)]
 
+recent_topics = []
+today_filename = today.strftime("%Y-%m-%d.md")
+recent_files = sorted(
+    glob.glob("content/*.md"),
+    key=os.path.getmtime,
+    reverse=True
+)
+
+for path in recent_files:
+    if os.path.basename(path) == today_filename:
+        continue
+    if os.path.basename(path).startswith("verification_report_"):
+        continue
+
+    try:
+        with open(path, "r", encoding="utf-8") as file:
+            previous_content = file.read(3000)
+    except OSError:
+        continue
+
+    title_match = re.search(
+        r"(?m)^العنوان\\s*:\\s*(.+)$",
+        previous_content
+    )
+    type_match = re.search(
+        r"(?m)^نوع المحتوى\\s*:\\s*(.+)$",
+        previous_content
+    )
+
+    if title_match:
+        previous_title = title_match.group(1).strip()
+        previous_type = type_match.group(1).strip() if type_match else "غير محدد"
+        recent_topics.append(f"- {previous_title} (النوع: {previous_type})")
+
+    if len(recent_topics) >= 12:
+        break
+
+recent_topics_text = (
+    "\\n".join(recent_topics)
+    if recent_topics
+    else "لا توجد موضوعات سابقة محفوظة."
+)
+
 
 verification_feedback = os.environ.get("VERIFICATION_FEEDBACK", "").strip()
 
@@ -31,6 +76,11 @@ prompt = f"""
 {verification_feedback if verification_feedback else "لا توجد محاولة سابقة."}
 
 إذا كانت هناك ملاحظات رفض، أعد كتابة المحتوى بالكامل مع إزالة أو تصحيح الادعاءات المرفوضة فقط، ولا تحاول الالتفاف على التحقق أو تغيير صياغة الادعاء دون تغيير معناه. إذا تعذر تقديم حقيقة علمية مدعومة مباشرة، اختر حقيقة علمية أخرى يمكن دعمها أو غيّر الفكرة العلمية إلى ادعاء أضيق قابل للتحقق.
+
+العناوين والموضوعات المنشورة مؤخرًا والتي يجب تجنب تكرارها أو إعادة صياغتها:
+{recent_topics_text}
+
+اختر فكرة جديدة ومختلفة جوهريًا عن الموضوعات السابقة، وليس مجرد عنوان مختلف لنفس الفكرة.
 
 الهدف:
 إنشاء فيديو قصير مدته من 40 إلى 60 ثانية،
