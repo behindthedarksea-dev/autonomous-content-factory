@@ -1,0 +1,326 @@
+{
+  "created_at": "2026-12-08T17:28:11.029519+00:00",
+  "content_file": "content/2026-12-08.md",
+  "claims": [
+    {
+      "claim": "تتواصل الأشجار وتبادل الرسائل والغذاء تحت سطح الأرض عبر شبكة من الفطريات الدقيقة المعروفة باسم الإنترنت الأخضر أو شبكة الفطريات الجذرية (Mycorrhizal networks).",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "Can common mycorrhizal fungal networks be managed to enhance ecosystem functionality?",
+          "doi": "https://doi.org/10.1002/ppp3.10178",
+          "year": 2021,
+          "abstract": "Societal Impact Statement Mycorrhizal fungi are key components of soil biodiversity that offer potential to provide sustainable solutions for land management, notably in agriculture and forestry. Several studies conducted in controlled environments show that key functional attributes of common mycorrhizal networks (CMNs), which inter‐link different plants, are influenced by management practices. Here, we highlight the need to consider how land management affects the ubiquity and function of CMNs in nature to maximize the role of mycorrhizal fungi in enhancing ecosystem services. We emphasize that CMNs can sometimes negatively affect aspects of plant performance, but there remain major gaps in understanding before explicit consideration of CMN management can be delivered. Summary Most mycorrhizal fungi have the capacity to develop extensive extraradical mycelium, and thus have the potential to connect multiple plants and form a ‘common mycorrhizal network’. Several studies have shown that these networks can influence plant establishment, nutrition, productivity and defense, nutrient distribution and storage, and multitrophic interactions. However, many of these studies have focused on the importance of common mycorrhizal networks in ecological contexts and there has been less emphasis in managed systems, including croplands, grassland, agroforestry and forestry, on which humankind relies. Here we review the evidence of the potential importance of common mycorrhizal networks in managed systems, and provide insight into how these networks could be managed effectively to maximize the functions and outputs from managed systems. We also emphasize possible negative effects of common mycorrhizal networks on plant performance and question popular views that mycorrhizal networks may offer a panacea for enhancing ecosystem services. We highlight the need to gain greater insight into the ubiquity, functioning, and response to management interventions of common mycorrhizal networks and, critically, the need to determine the extent to which these networks can add value to the promotion of mycorrhizal colonization.",
+          "url": "https://openalex.org/W3111927094",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Food, Poison, and Espionage: Mycorrhizal Networks in Action",
+          "doi": "https://doi.org/10.5962/p.291540",
+          "year": 2017,
+          "abstract": "C an trees nurse their young? Do plants send out signals underground to warn each other of the arrival of ravenous insects? Can they go on the attack them¬ selves and cripple competing plants with nox¬ ious chemicals they deliver through fungal connections? Lately, researchers investigat¬ ing subterranean fungal networks have come up with surprising answers to questions likeThe native North American orchid, hooded coralroot ( Corallorhiza striata ), is a mycoheterotroph that relies on mycorrhizal networks for its survival.",
+          "url": "https://openalex.org/W4400470980",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "The Wood Wide Web — Mycorrhizal Network Opacity and Forest Void Dynamics",
+          "doi": "https://doi.org/10.5281/zenodo.18830145",
+          "year": 2026,
+          "abstract": "Mycorrhizal networks are maximally opaque resource-transfer systems operating below soil. Mother trees distribute carbon via fungal intermediaries invisible to recipient trees. The network IS the prohibition architecture: parasitic plants exploiting the network trigger fungal gating responses. Pe gradient from hub trees (low Pe, stable) to network periphery (high Pe, vulnerable to exploitation).",
+          "url": "https://openalex.org/W7133187696",
+          "type": "preprint",
+          "type_crossref": null
+        },
+        {
+          "title": "The mycorrhizal symbiosis: research frontiers in genomics, ecology, and agricultural application",
+          "doi": "https://doi.org/10.1111/nph.19541",
+          "year": 2024,
+          "abstract": "Mycorrhizal symbioses between plants and fungi are vital for the soil structure, nutrient cycling, plant diversity, and ecosystem sustainability. More than 250 000 plant species are associated with mycorrhizal fungi. Recent advances in genomics and related approaches have revolutionized our understanding of the biology and ecology of mycorrhizal associations. The genomes of 250+ mycorrhizal fungi have been released and hundreds of genes that play pivotal roles in regulating symbiosis development and metabolism have been characterized. rDNA metabarcoding and metatranscriptomics provide novel insights into the ecological cues driving mycorrhizal communities and functions expressed by these associations, linking genes to ecological traits such as nutrient acquisition and soil organic matter decomposition. Here, we review genomic studies that have revealed genes involved in nutrient uptake and symbiosis development, and discuss adaptations that are fundamental to the evolution of mycorrhizal lifestyles. We also evaluated the ecosystem services provided by mycorrhizal networks and discuss how mycorrhizal symbioses hold promise for sustainable agriculture and forestry by enhancing nutrient acquisition and stress tolerance. Overall, unraveling the intricate dynamics of mycorrhizal symbioses is paramount for promoting ecological sustainability and addressing current pressing environmental concerns. This review ends with major frontiers for further research.",
+          "url": "https://openalex.org/W4391446133",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Sustainable Development versus Extractivist Deforestation in Tropical, Subtropical, and Boreal Forest Ecosystems: Repercussions and Controversies about the Mother Tree and the Mycorrhizal Network Hypothesis",
+          "doi": "https://doi.org/10.3390/plants13091231",
+          "year": 2024,
+          "abstract": "This research reviews the phenomenon of extractive deforestation as a possible trigger for cascade reactions that could affect part of the forest ecosystem and its biodiversity (surface, aerial, and underground) in tropical, subtropical, and boreal forests. The controversy and disparities in criteria generated in the international scientific community around the hypothesis of a possible link between \"mother trees\" and mycorrhizal networks in coopetition for nutrients, nitrogen, and carbon are analyzed. The objective is to promote awareness to generate more scientific knowledge about the eventual impacts of forest extraction. Public policies are emphasized as crucial mediators for balanced sustainable development. Currently, the effects of extractive deforestation on forest ecosystems are poorly understood, which requires caution and forest protection. Continued research to increase our knowledge in molecular biology is advocated to understand the adaptation of biological organisms to the new conditions of the ecosystem both in the face of extractive deforestation and reforestation. The environmental impacts of extractive deforestation, such as the loss of biodiversity, soil degradation, altered water cycles, and the contribution of climate change, remain largely unknown. Long-term and high-quality research is essential to ensure forest sustainability and the preservation of biodiversity for future generations.",
+          "url": "https://openalex.org/W4396238889",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "The Interplay Between Roots and Arbuscular Mycorrhizal Fungi Influencing Water and Nutrient Acquisition and Use Efficiency",
+          "doi": "https://doi.org/10.1002/9781119525417.ch7",
+          "year": 2021,
+          "abstract": "Roots of most plant species, including the roots of almost all major crops, are colonized by arbuscular mycorrhizal fungi. This relationship, which dates from the times plants conquered the land, is a beneficial nutritional symbiosis. It also increases plant tolerance or resistance against pest and diseases. Apart from the nutritional aspect (plants trade photosynthetically acquired carbon for soil nutrients, especially those of limited mobility such as phosphorus, zinc, or copper), mycorrhizal colonization is influenced by, and in turn influences, the hormonal activities in plants. This hormonal crosstalk alters plant roots traits, and this interplay between roots and fungi merits more focus. Mycorrhizal fungi confer enhanced drought tolerance, whereby both nutritional and hormonal effects play a role. Even though mycorrhizal fungi increase acquisition of nutrients, these additionally acquired nutrients are not always translated into increased plant biomass; this may result in plants with higher internal nutrient concentration (or lower nutrient-use efficiency). This effect may also have beneficial consequences in terms of enhanced food quality in specific cases. Considering the importance of the symbiosis, studies have addressed the question whether we can breed for a better symbiosis. Possibilities for genetic improvements of plants and fungi are listed, but we also indicate that under a Darwinian perspective on agriculture it is likely that such improvements are accompanied by undesired trade-offs. Management of mycorrhizal fungi is discussed, and we focus on the potential benefits of high mycorrhizal fungal diversity for plant productivity. We conclude with suggestions for future research to harness the mycorrhizal symbiosis for ecological intensification of agriculture.",
+          "url": "https://openalex.org/W3158516098",
+          "type": "book-chapter",
+          "type_crossref": null
+        },
+        {
+          "title": "Evolutionary histories and mycorrhizal associations of mycoheterotrophic plants dependent on saprotrophic fungi",
+          "doi": "https://doi.org/10.1007/s10265-020-01244-6",
+          "year": 2021,
+          "abstract": "Mycoheterotrophic plants (MHPs) are leafless, achlorophyllous, and completely dependent on mycorrhizal fungi for their carbon supply. Mycorrhizal symbiosis is a mutualistic association with fungi that is undertaken by the majority of land plants, but mycoheterotrophy represents a breakdown of this mutualism in that plants parasitize fungi. Most MHPs are associated with fungi that are mycorrhizal with autotrophic plants, such as arbuscular mycorrhizal (AM) or ectomycorrhizal (ECM) fungi. Although these MHPs gain carbon via the common mycorrhizal network that links the surrounding autotrophic plants, some mycoheterotrophic lineages are associated with saprotrophic (SAP) fungi, which are free-living and decompose leaf litter and wood materials. Such MHPs are dependent on the forest carbon cycle, which involves the decomposition of wood debris and leaf litter, and have a unique biology and evolutionary history. MHPs associated with SAP fungi (SAP-MHPs) have to date been found only in the Orchidaceae and likely evolved independently at least nine times within that family. Phylogenetically divergent SAP Basidiomycota, mostly Agaricales but also Hymenochaetales, Polyporales, and others, are involved in mycoheterotrophy. The fungal specificity of SAP-MHPs varies from a highly specific association with a single fungal species to a broad range of interactions with multiple fungal orders. Establishment of symbiotic culture systems is indispensable for understanding the mechanisms underlying plant-fungus interactions and the conservation of MHPs. Symbiotic culture systems have been established for many SAP-MHP species as a pure culture of free-living SAP fungi is easier than that of biotrophic AM or ECM fungi. Culturable SAP-MHPs are useful research materials and will contribute to the advancement of plant science.",
+          "url": "https://openalex.org/W3118603754",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "The role of epigenetics in shaping plant–mycorrhizal interactions and ecosystem resilience",
+          "doi": "https://doi.org/10.3389/ffunb.2025.1718864",
+          "year": 2026,
+          "abstract": "Plants establish environmental connections through mycorrhizal symbiosis. These relationships enable them to obtain nutrients and cope with stress while simultaneously exchanging information through subterranean networks. A unified understanding of the molecular mechanisms underlying mycorrhizal interactions that drive adaptation and survival has not yet been achieved, in part because research on them stems from diverse fields of research, such as mycorrhizal ecology and plant epigenetics. This review presents recent studies demonstrating that epigenetic control serves as a central system enabling plants to adapt and maintain stable relationships with mycorrhizal fungi. We begin by describing different types of mycorrhizae. We then analyze mycorrhizal symbiosis by integrating plant and fungal genomic data with molecular evidence on DNA methylation, histone modification, chromatin remodeling, and small RNA pathways. We demonstrate that mycorrhizal symbiosis depends on changing chromatin states, which influence the regulation of the establishment, maintenance, and efficiency of symbiotic connections. They also regulate the balance between nutrient uptake and defense. They may underlie mycorrhizal stress and transgenerational \"memory.\" We review studies showing that RNA interference between different species enables reorganization of gene expression between plant and fungal cells. Finally, we identify key knowledge gaps and propose future research directions aimed at discovering reliable markers of mycorrhizal responses for epi-breeding and the development of climate-resilient agroecosystems.",
+          "url": "https://openalex.org/W7125402144",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Enhancing consistency in arbuscular mycorrhizal trait-based research to improve predictions of function",
+          "doi": "https://doi.org/10.1007/s00572-025-01187-7",
+          "year": 2025,
+          "abstract": "Arbuscular mycorrhizal (AM) fungi (phylum Glomeromycota) are obligate symbionts with plants influencing plant health, soil a(biotic) processes, and ecosystem functioning. Despite advancements in molecular techniques, understanding the role of AM fungal communities on a(biotic) processes based on AM fungal taxonomy remains challenging. This review advocates for a standardized trait-based framework to elucidate the life-history traits of AM fungi, focusing on their roles in three dimensions: host plants, soil, and AM fungal ecology. We define morphological, physiological, and genetic key traits, explore their functional roles and propose methodologies for their consistent measurement, enabling cross-study comparisons towards improved predictability of ecological function. We aim for this review to lay the groundwork for establishing a baseline of AM fungal trait responses under varying environmental conditions. Furthermore, we emphasize the need to include underrepresented taxa in research and utilize advances in machine learning and microphotography for data standardization.",
+          "url": "https://openalex.org/W4407979788",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Investigating the Ecological Role of Arbuscular Mycorrhizal Fungi (AMF) in Natural Ecosystems",
+          "doi": "https://doi.org/10.30574/ijsra.2023.10.2.1010",
+          "year": 2023,
+          "abstract": "Arbuscular mycorrhizal fungi (AMF) have a vital role in natural ecosystems, intensifying nutrient cycling, plant competition, and species interactions. These microbes establish symbiotic relationships with a multitude of plant species, promoting optimal nutrient absorption and plant development. The expansive mycelium network of AMF improves nutrient assimilation, particularly for phosphorus, which is commonly restricted in various ecosystems. AMF also promotes plant competition by empowering specific plant species to gain a competitive edge, thus influencing plant community dynamics. The presence of these microbes can influence the growth, reproductive processes, and overall vitality of plants. Likewise, mycorrhizal connections possess the capacity to enhance inter-species associations, thereby bolstering the overall stability and functioning of the ecological system. Future research should give priority to investigating the mechanisms behind AMF-mediated interactions, assessing the effects of AMF on ecosystem response to global environmental changes, and exploring potential applications in ecosystem restoration and conservation efforts. By promoting plant growth, improving nutrient absorption, and optimizing ecosystem functionality, AMF can be utilized as an effective method for restoring damaged ecosystems and safeguarding endangered plant species.",
+          "url": "https://openalex.org/W4389496236",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Interaction of Arbuscular Mycorrhizal fungi with biotic and abiotic factors and its ecological role and significance",
+          "doi": "https://doi.org/10.61577/cbds.2025.100006",
+          "year": 2025,
+          "abstract": "Arbuscular mycorrhizal (AM) symbiosis is one of the most ancient and extensive mutualistic relationships seen in nature. It is formed between terrestrial plants and fungus belonging to the phylum Glomeromycota. Plant nutrient uptake, stress tolerance, and ecosystem stability all depend on these interactions, which have existed for more than 400 million years. After colonizing plant roots, AM fungus creates complex structures called arbuscules inside cortical cells that enable two-way nutrition exchange. In exchange for carbohydrates produced by the plant, fungi help plants obtain essential minerals including potassium, nitrogen, and phosphorus. We now have a better knowledge of the mechanisms underlying the beginning and maintenance of this symbiosis because to recent research that has identified important genetic and molecular pathways controlling it. AM fungi have an impact on soil microbial populations and structure in addition to nutrient exchange, which greatly aids in ecological preservation and sustainable land usage. Their use as biofertilizers promotes ecologically friendly agriculture by providing promising substitutes for artificial fertilizers. Even though AM fungi are obligatory biotrophs and difficult to cultivate on their own, these obstacles are being overcome by developments in genomes, imaging, and molecular tools. In light of the growing environmental difficulties facing the world, a better understanding of AM symbiosis holds considerable promise for raising crop yield, promoting sustainable agricultural methods, and improving soil health.",
+          "url": "https://openalex.org/W7130328420",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "When Fungus punched Anthropos in the Gut: On Crap, Fish-eating Trees, Rhizomes and Organized Networks",
+          "doi": "https://doi.org/10.20415/rhiz/034.e04",
+          "year": 2018,
+          "abstract": "Today's internet has become like Deleuze's societies of control, media scholars argue. The network's invisible infrastructure, with near global reach, has amplified hierarchies, and is owned, exploited and surveilled by internet, advertising, and data-analytics companies, and by state security institutions. With the digital data produced by the often banal and quotidian activities of millions of internet users -or dividuals -a monopoly of a handful of Tech Giants accumulate massive amounts of wealth, and influence. The world wide web, various media scholars contend, has degenerated to a serpent's coil. This article argues that the rhizomatic Wood Wide Web provides a basis from which to rethink today's debate on the present and future of the internet, and challenges a predominant understanding of the societies control. Beneath our feet and beyond our perception, a subterranean meshwork of trees, mushrooms and fungi forms an ecology of trans-species solidarity, singularities, and creative, collaborative interactivity that could carry us outside the entrapments of the supposed totality of the societies of control. What can the World Wide Web learn from the Wood Wide Web?I meant to write about death, only life came breaking in as usual -Virginia Woolf Prelude On a warm summer day, somewhere in the early 1980s in a forest in British Columbia, Jiggs accidentally fell into a pit of crap. After realizing he was stuck, sunk up to his eyeballs in poop, the poor dog whimpered, and waited impatiently for his people to dig him out of his predicament. Little did he know that, like the White Rabbit leading Alice into Wonderland, he was about to reveal an entrance to a new world -one of tubers and crawlers and of a splendid way of co-existence.",
+          "url": "https://openalex.org/W2883156970",
+          "type": "article",
+          "type_crossref": null
+        }
+      ],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "components": [
+          {
+            "claim_part": "تتواصل الأشجار وتبادل الرسائل والغذاء تحت سطح الأرض عبر شبكة من الفطريات الدقيقة المعروفة باسم الإنترنت الأخضر أو شبكة الفطريات الجذرية (Mycorrhizal networks)",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "explanation": "تشير الأدبيات المقدمة إلى وجود شبكات الفطريات الجذرية (Mycorrhizal networks) ودورها في تبادل المغذيات وبعض الإشارات بين النباتات، إلا أن الأوراق المصدرية إما عبارة عن مقالات مراجعة (Reviews) أو مناقشات نظرية وليست دراسات تجريبية أصلية مباشرة تقدم دليلاً قاطعاً على كامل تفاصيل الادعاء بالشكل المذكور تحت مصطلح 'الإنترنت الأخضر'، مما يجعل الأدلة غير كافية وفقاً للمعايير الصارمة.",
+            "evidence_titles": [
+              "Can common mycorrhizal fungal networks be managed to enhance ecosystem functionality?",
+              "The mycorrhizal symbiosis: research frontiers in genomics, ecology, and agricultural application",
+              "Sustainable Development versus Extractivist Deforestation in Tropical, Subtropical, and Boreal Forest Ecosystems: Repercussions and Controversies about the Mother Tree and the Mycorrhizal Network Hypothesis",
+              "The role of epigenetics in shaping plant–mycorrhizal interactions and ecosystem resilience"
+            ],
+            "evidence_type": "REVIEW_ONLY"
+          }
+        ],
+        "explanation": "الادعاء العام غير مدعوم بأدلة تجريبية مباشرة كافية من الدراسات الأولية (حيث إن معظم المصادر عبارة عن مقالات مراجعة أو أبحاث نظرية)، ولذلك تم تصنيف الحالة كـ INSUFFICIENT_EVIDENCE.",
+        "limitations": "تم الاعتماد حصراً على النصوص والملاحق المقدمة في السؤال دون افتراض أي نتائج خارجية."
+      }
+    },
+    {
+      "claim": "ترسل الأشجار الكبيرة الغذاء والمياه للأشجار الصغيرة عبر شبكة الفطريات تحت الأرض.",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "Soil fungal networks moderate density‐dependent survival and growth of seedlings",
+          "doi": "https://doi.org/10.1111/nph.17237",
+          "year": 2021,
+          "abstract": "Pathogenic and mutualistic fungi have contrasting effects on seedling establishment, but it remains unclear whether density-dependent survival and growth are regulated by access to different types of mycorrhizal fungal networks supported by neighbouring adult trees. Here, we conducted an extensive field survey to test how mycorrhizal and pathogenic fungal colonization of arbuscular mycorrhizal (AM) and ectomycorrhizal (ECM) seedlings in a subtropical forest respond to density of neighbouring adult trees. In addition, we undertook a hyphal exclusion experiment to explicitly test the role of soil fungal networks in driving density-dependent effects on seedling growth and survival. Conspecific adult density was a strong predictor for the relative abundance of putative pathogens, which was greater in roots of AM than of ECM seedlings, while mycorrhizal fungal abundance and colonization were not consistently affected by conspecific adult density. Both ECM and AM fungal networks counteracted conspecific density-dependent mortality, but ECM fungi were more effective at weakening the negative effects of high seedling density than AM fungi. Our findings reveal a critical role of common fungal networks in mitigating negative density-dependent effects of pathogenic fungi on seedling establishment, which provides mechanistic insights into how soil fungal diversity shapes plant community structure in subtropical forests.",
+          "url": "https://openalex.org/W3125641506",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Interplant Communication of Tomato Plants through Underground Common Mycorrhizal Networks",
+          "doi": "https://doi.org/10.1371/journal.pone.0013324",
+          "year": 2010,
+          "abstract": "Plants can defend themselves to pathogen and herbivore attack by responding to chemical signals that are emitted by attacked plants. It is well established that such signals can be transferred through the air. In theory, plants can also communicate with each other through underground common mycorrhizal networks (CMNs) that interconnect roots of multiple plants. However, until now research focused on plant-to-plant carbon nutrient movement and there is no evidence that defense signals can be exchanged through such mycorrhizal hyphal networks. Here, we show that CMNs mediate plant-plant communication between healthy plants and pathogen-infected tomato plants (Lycopersicon esculentum Mill.). After establishment of CMNs with the arbuscular mycorrhizal fungus Glomus mosseae between tomato plants, inoculation of 'donor' plants with the pathogen Alternaria solani led to increases in disease resistance and activities of the putative defensive enzymes, peroxidase, polyphenol oxidase, chitinase, β-1,3-glucanase, phenylalanine ammonia-lyase and lipoxygenase in healthy neighbouring 'receiver' plants. The uninfected 'receiver' plants also activated six defence-related genes when CMNs connected 'donor' plants challenged with A. solani. This finding indicates that CMNs may function as a plant-plant underground communication conduit whereby disease resistance and induced defence signals can be transferred between the healthy and pathogen-infected neighbouring plants, suggesting that plants can 'eavesdrop' on defence signals from the pathogen-challenged neighbours through CMNs to activate defences before being attacked themselves.",
+          "url": "https://openalex.org/W2055676835",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Common Mycorrhizae Network: A Review of the Theories and Mechanisms Behind Underground Interactions",
+          "doi": "https://doi.org/10.3389/ffunb.2021.735299",
+          "year": 2021,
+          "abstract": "Most terrestrial plants establish symbiotic associations with mycorrhizal fungi for accessing essential plant nutrients. Mycorrhizal fungi have been frequently reported to interconnect plants via a common mycelial network (CMN), in which nutrients and signaling compounds can be exchanged between the connected plants. Several studies have been performed to demonstrate the potential effects of the CMN mediating resource transfer and its importance for plant fitness. Due to several contrasting results, different theories have been developed to predict benefits or disadvantages for host plants involved in the network and how it might affect plant communities. However, the importance of the mycelium connections for resources translocation compared to other indirect pathways, such as leakage of fungi hyphae and subsequent uptake by neighboring plant roots, is hard to distinguish and quantify. If resources can be translocated via mycelial connections in significant amounts that could affect plant fitness, it would represent an important tactic for plants co-existence and it could shape community composition and dynamics. Here, we report and critically discuss the most recent findings on studies aiming to evaluate and quantify resources translocation between plants sharing a CMN and predict the pattern that drives the movement of such resources into the CMN. We aim to point gaps and define open questions to guide upcoming studies in the area for a prospect better understanding of possible plant-to-plant interactions via CMN and its effect in shaping plants communities. We also propose new experiment set-ups and technologies that could be used to improve previous experiments. For example, the use of mutant lines plants with manipulation of genes involved in the symbiotic associations, coupled with labeling techniques to track resources translocation between connected plants, could provide a more accurate idea about resource allocation and plant physiological responses that are truly accountable to CMN.",
+          "url": "https://openalex.org/W3203083856",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Temporal tracking of quantum-dot apatite across in vitro mycorrhizal networks shows how host demand can influence fungal nutrient transfer strategies",
+          "doi": "https://doi.org/10.1038/s41396-020-00786-w",
+          "year": 2020,
+          "abstract": "Arbuscular mycorrhizal fungi function as conduits for underground nutrient transport. While the fungal partner is dependent on the plant host for its carbon (C) needs, the amount of nutrients that the fungus allocates to hosts can vary with context. Because fungal allocation patterns to hosts can change over time, they have historically been difficult to quantify accurately. We developed a technique to tag rock phosphorus (P) apatite with fluorescent quantum-dot (QD) nanoparticles of three different colors, allowing us to study nutrient transfer in an in vitro fungal network formed between two host roots of different ages and different P demands over a 3-week period. Using confocal microscopy and raster image correlation spectroscopy, we could distinguish between P transfer from the hyphae to the roots and P retention in the hyphae. By tracking QD-apatite from its point of origin, we found that the P demands of the younger root influenced both: (1) how the fungus distributed nutrients among different root hosts and (2) the storage patterns in the fungus itself. Our work highlights that fungal trade strategies are highly dynamic over time to local conditions, and stresses the need for precise measurements of symbiotic nutrient transfer across both space and time.",
+          "url": "https://openalex.org/W3089748766",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Plant carbohydrate depletion impairs water relations and spreads via ectomycorrhizal networks",
+          "doi": "https://doi.org/10.1111/nph.17134",
+          "year": 2020,
+          "abstract": "Under prolonged drought and reduced photosynthesis, plants consume stored nonstructural carbohydrates (NSCs). Stored NSC depletion may impair the regulation of plant water balance, but the underlying mechanisms are poorly understood, and whether such mechanisms are independent of plant water deficit is not known. If so, carbon costs of fungal symbionts could indirectly influence plant drought tolerance through stored NSC depletion. We connected well-watered Pinus ponderosa seedling pairs via ectomycorrhizal (EM) networks where one seedling was shaded (D) and the other kept illuminated (LD) and compared responses to seedling pairs in full light (L). We measured plant NSCs, osmotic and water potential, and transfer of 13 CO2 through EM to explore mechanisms linking stored NSCs to plant water balance regulation and identify potential tradeoffs between plant water retention and EM fungi under carbon-limiting conditions. NSCs decreased from L to LD to D seedlings. Even without drought, NSC depletion impaired osmoregulation and turgor maintenance, both of which are critical for drought tolerance. Importantly, EM networks propagated NSC depletion and its negative effects on water retention from carbon stressed to nonstressed hosts. We demonstrate that NSC storage depletion influences turgor maintenance independently of plant water deficit and reveal carbon allocation tradeoffs between supporting fungal symbionts and retaining water.",
+          "url": "https://openalex.org/W3102079428",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Nitrogen transfer mechanism of mycorrhizal network between Pinus massoniana Lamb. seedlings",
+          "doi": "https://doi.org/10.21203/rs.3.rs-4015336/v1",
+          "year": 2024,
+          "abstract": "The common mycorrhizal network is to facilitate the underground interchange of materials and information between plants. What the common mycorrhizal network does for plants and the environment yet unknown. The mixed strains (Sm) of Pisolithus orientalis (Po), Scleroderma citrinum (Sc), Suillus luteus (Sl) and non-inoculation (CK) were taken. Varying nitrogen concentrations by used 15N isotope labeling to investigate the impact of mycorrhizal network of Pinus massoniana Lamb. The recipient seedlings could contract mycelia from the donor, the higher of infection rate, the greater of growth and ability to absorb nutrients. P. massoniana seedlings could benefit from both inoculation and nitrogen treatment for growth and nutrient uptake. Under the same nitrogen treatment, donor/recipient seedlings of Sm exhibited a greater uptake of nitrogen compared to those of CK. Under Sm treatment, the 15N absorption by donor/recipient seedlings was the highest at N6 and N4, the 15N utilization and transfer rates were the highest at N4, and the 15N allocation rates were highest in roots at N2 and N6, in leaves at N4 (45.21% and 50.59%, respectively). The 15N transfer rate had a major impact on the biomass of recipient seedlings, 15N absorption, and 15N allocation. Sm-N4 treatment performed well in these areas.",
+          "url": "https://openalex.org/W4392966150",
+          "type": "preprint",
+          "type_crossref": null
+        },
+        {
+          "title": "Mycorrhizal fungi in deciduous forests of differing tree species diversity and their role for nutrient transfer",
+          "doi": "https://doi.org/10.53846/goediss-4615",
+          "year": 2014,
+          "abstract": "Mycorrhizal fungi are forming EcM on beech (Fagus sylvatica L.) and AM on ash (Fraxinus excelsior L.) and are an important component of several ecosystem processes in forests. One main functional role is nutrient acquisition, storage and subsequently transfer to the host plant in exchange for carbon from the plant. We analyzed if several mycorrhizal fungal species in an old-growth deciduous forest in Germany differ in their functional roles for nutrient uptake and storage. For this purpose, experiments were conducted to investigate whether field-grown mycorrhizal fungi differ in their nutrient assimilation and storage of elements; and analyzed factors which might influence community composition of mycorrhizal fungi and functional abilities of mycorrhizal species. The first experiment used plastic columns inserted 5 cm deep in the soil which were filled with seven different mixtures of 13C- / 15N – labelled or unlabeled leaf litter of ash and beech trees (Chapter 2 and 3). EcM fungal species colonizing beech roots were exposed to different mixtures of ash and beech leaf litter (Chapter 2). Community composition of EcM changed after application of leaf litter and season, while number of EcM species was not affected. Hyphal biomass was higher on second harvest in October than on first harvest in May, but did not differ between leaf litter treatments. Different EcM fungal species on root tips assimilated 15N from labelled leaf litter (Chapter 3). There were species-specific differences in 15N accumulation and in N concentration of mycorrhizal species and fine roots. Roots accumulated 15N from labelled leaf litter. 15N assimilation in mycorrhizal species increased between the two harvest dates in May and October. Whether different functional traits of EcM species might influence the observed differences for nutrient assimilation (for example nitrogen concentration or fungal exploration types) is discussed. In the second experiment (Chapter 4 and 5), electron-dispersive X-ray microanalysis (EDX) equipped to a transmission electron microscope (TEM) was used to determine the subcellular element distribution (Mg, P, K, S, Ca) in roots of beech and ash and their associated mycorrhizas. For this purpose, three EcM species on beech (Clavulina cristata, Cenococcum geophilum and Lactarius subdulcis) and one AM fungal species on ash (Glomus sp.) were analyzed via TEM-EDX (Chapter 4). Subcellular element concentrations were not evenly distributed throughout the cell compartments. Plant root tissues and fungal tissues differed in element concentrations. Glomus sp. on ash showed higher element concentration than the three EcM fungal species on beech. Differences in subcellular element concentrations were found between the three EcM fungi; Cenococcum geophilum showed high sulphur concentrations and Clavulina cristata showed high calcium concentrations than the other EcM species. Furthermore it was tested via TEM-EDX measurements whether subcellular element concentration (Mg, P, K, S, Ca) in tree root tissues of ash and beech and fungal tissues of AM and EcM were affected by the presence of a conspecific or heterospecific neighbouring tree species (Chapter 5). Beech root tissues showed higher P and K concentrations in mixture with ash than in pure beech plots, while ash root tissues showed lower Mg, P, K, and Ca levels than in pure ash plots. AM fungal tissues showed higher element concentrations of Mg, P, K and Ca in pure ash plots, while element concentrations in EcM fungal tissues were not affected. The findings of this study support that mycorrhizal species on beech and ash trees in an old-growth deciduous forest in Central Europe differ in their functional roles regarding nutrient uptake, transfer and storage.",
+          "url": "https://openalex.org/W900062445",
+          "type": "dissertation",
+          "type_crossref": null
+        },
+        {
+          "title": "Underground allies: How and why do mycelial networks help plants defend themselves?",
+          "doi": "https://doi.org/10.1002/bies.201300092",
+          "year": 2013,
+          "abstract": "Most land plants associate with mycorrhizal fungi that can connect roots of neighboring plants in common mycelial networks (CMNs). Recent evidence shows that CMNs transfer warning signals of pathogen and aphid attack between plants. However, we do not know how defence-related signaling via CMNs operates or how ubiquitous it is. Nor do we know what the ecological relevance and fitness consequences are, particularly from the perspective of the mycorrhizal fungus. Here, we focus on the potential fitness benefits for mycorrhizal fungi and outline hypothetical scenarios in which signal transfer via CMNs is modulated in order to acquire the most benefit for the fungus (i.e. acquisition of carbon) for minimal cost. We speculate that the signal may be quantitative and may elicit plant defence responses on different levels depending on the distance the signal is transferred. Finally, we discuss the possibility of practical applications of this phenomenon for crop protection.",
+          "url": "https://openalex.org/W1762916103",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Common mycorrhizal networks and their effect on the bargaining power of the fungal partner in the arbuscular mycorrhizal symbiosis",
+          "doi": "https://doi.org/10.1080/19420889.2015.1107684",
+          "year": 2016,
+          "abstract": "Arbuscular mycorrhizal (AM) fungi form mutualistic interactions with the majority of land plants, including some of the most important crop species. The fungus takes up nutrients from the soil, and transfers these nutrients to the mycorrhizal interface in the root, where these nutrients are exchanged against carbon from the host. AM fungi form extensive hyphal networks in the soil and connect with their network multiple host plants. These common mycorrhizal networks (CMNs) play a critical role in the long-distance transport of nutrients through soil ecosystems and allow the exchange of signals between the interconnected plants. CMNs affect the survival, fitness, and competitiveness of the fungal and plant species that interact via these networks, but how the resource transport within these CMNs is controlled is largely unknown. We discuss the significance of CMNs for plant communities and for the bargaining power of the fungal partner in the AM symbiosis.",
+          "url": "https://openalex.org/W2291269084",
+          "type": "editorial",
+          "type_crossref": null
+        },
+        {
+          "title": "Designing the Fungal City: A Review of Mycorrhizal Networks in the Built Environment",
+          "doi": "https://doi.org/10.3368/er.44.1.23",
+          "year": 2026,
+          "abstract": "Among the fundamental actors in our ecosystems that are missing in ecological design and landscape architecture are mycorrhizal fungi. Their mycelia support plant growth and health and can facilitate the transfer of water, nutrients and signals between plants. Some researchers are suggesting that these entire soil-based interaction structures may also allow trees to connect underground and help foster healthy plant communities. Bridging science and design, we explore how mycorrhizal fungi in urban environments have been investigated in research and in practice in order to speculate about the role they will play in our cities in the future. Although efforts have been made in many cities to incorporate green infrastructure and sustainable design into the fabric of the city, there is still a great need for more work of this kind. Urban infrastructure has overtaken most available space, replacing what once was natural with industrial-grade construction material. How would we need to adapt design to support the health of fungal communities in the urban soil? After a thorough analysis, we conclude by suggesting novel approaches such as connecting street trees through the redesign of underground urban infrastructure. Mycorrhizal connectivity within the context of the built environment needs more exploration to ensure the health of our urban soil biota and plants.",
+          "url": "https://openalex.org/W7159631631",
+          "type": "article",
+          "type_crossref": null
+        }
+      ],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "components": [
+          {
+            "claim_part": "ترسل الأشجار الكبيرة الغذاء والمياه للأشجار الصغيرة عبر شبكة الفطريات تحت الأرض.",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "explanation": "على الرغم من وجود دراسات تناقش نقل الموارد عبر شبكات الفطريات الفطرية المشتركة (مثل نقل العناصر الغذائية أو الماء بين النباتات)، إلا أنه لا توجد أدلة تجريبية مباشرة وكافية في الأوراق المقدمة تثبت بشكل قاطع أن \"الأشجار الكبيرة ترسل الغذاء والمياه للأشجار الصغيرة\" بالمعنى المحدد في الادعاء بين الأشجار الكبيرة والصغيرة على وجه التحديد.",
+            "evidence_titles": [
+              "Soil fungal networks moderate density‐dependent survival and growth of seedlings",
+              "Plant carbohydrate depletion impairs water relations and spreads via ectomycorrhizal networks"
+            ],
+            "evidence_type": "INDIRECT_EVIDENCE"
+          }
+        ],
+        "explanation": "الادعاء غير مدعوم بشكل كافٍ ومباشر من خلال الأدلة التجريبية المقدمة في الأوراق البحثية، حيث تتناول الدراسات المتاحة نقل الموارد والشبكات الفطرية بطرق عامة أو تحت ظروف تجريبية محددة (مثل الشتلات والشتلات المجاورة أو نقل الكربون/الماء في ظروف الإجهاد)، مما يجعله في حاجة إلى أدلة أدق ومباشرة لدعم كافة أجزاء الادعاء بالتفصيل المذكور.",
+        "limitations": "تقتصر التحليلات حصراً على المستخلصات وبيانات النشر المقدمة، دون افتراض وجود أبحاث إضافية غير مدرجة."
+      }
+    },
+    {
+      "claim": "عند تعرض الشجرة لهجوم من الحشرات، تفرز مواد كيميائية عبر شبكة الفطريات لتحذير الأشجار المجاورة لتررفع مناعتها.",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "Plant Defense against Insect Herbivores",
+          "doi": "https://doi.org/10.3390/ijms140510242",
+          "year": 2013,
+          "abstract": "Plants have been interacting with insects for several hundred million years, leading to complex defense approaches against various insect feeding strategies. Some defenses are constitutive while others are induced, although the insecticidal defense compound or protein classes are often similar. Insect herbivory induce several internal signals from the wounded tissues, including calcium ion fluxes, phosphorylation cascades and systemic- and jasmonate signaling. These are perceived in undamaged tissues, which thereafter reinforce their defense by producing different, mostly low molecular weight, defense compounds. These bioactive specialized plant defense compounds may repel or intoxicate insects, while defense proteins often interfere with their digestion. Volatiles are released upon herbivory to repel herbivores, attract predators or for communication between leaves or plants, and to induce defense responses. Plants also apply morphological features like waxes, trichomes and latices to make the feeding more difficult for the insects. Extrafloral nectar, food bodies and nesting or refuge sites are produced to accommodate and feed the predators of the herbivores. Meanwhile, herbivorous insects have adapted to resist plant defenses, and in some cases even sequester the compounds and reuse them in their own defense. Both plant defense and insect adaptation involve metabolic costs, so most plant-insect interactions reach a stand-off, where both host and herbivore survive although their development is suboptimal.",
+          "url": "https://openalex.org/W2103353162",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Hyperspectral imaging to characterize plant–plant communication in response to insect herbivory",
+          "doi": "https://doi.org/10.1186/s13007-018-0322-7",
+          "year": 2018,
+          "abstract": "BACKGROUND: In studies of plant stress signaling, a major challenge is the lack of non-invasive methods to detect physiological plant responses and to characterize plant-plant communication over time and space. RESULTS: We acquired time series of phytocompound and hyperspectral imaging data from maize plants from the following treatments: (1) individual non-infested plants, (2) individual plants experimentally subjected to herbivory by green belly stink bug (no visible symptoms of insect herbivory), (3) one plant subjected to insect herbivory and one control plant in a separate pot but inside the same cage, and (4) one plant subjected to insect herbivory and one control plant together in the same pot. Individual phytocompounds (except indole-3acetic acid) or spectral bands were not reliable indicators of neither insect herbivory nor plant-plant communication. However, using a linear discrimination classification method based on combinations of either phytocompounds or spectral bands, we found clear evidence of maize plant responses. CONCLUSIONS: We have provided initial evidence of how hyperspectral imaging may be considered a powerful non-invasive method to increase our current understanding of both direct plant responses to biotic stressors but also to the multiple ways plant communities are able to communicate. We are unaware of any published studies, in which comprehensive phytocompound data have been shown to correlate with leaf reflectance. In addition, we are unaware of published studies, in which plant-plant communication was studied based on leaf reflectance.",
+          "url": "https://openalex.org/W2851318847",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Plant volatiles as cues and signals in plant communication",
+          "doi": "https://doi.org/10.1111/pce.13910",
+          "year": 2020,
+          "abstract": "Volatile organic compounds are important mediators of mutualistic interactions between plants and their physical and biological surroundings. Volatiles rapidly indicate competition or potential threat before these can take place, and they regulate and coordinate adaptation responses in neighbouring plants, fine-tuning them to match the exact stress encountered. Ecological specificity and context-dependency of plant-plant communication mediated by volatiles represent important factors that determine plant performance in specific environments. In this review, we synthesise the recent progress made in understanding the role of plant volatiles as mediators of plant interactions at the individual and community levels, highlighting the complexity of the plant receiver response to diverse volatile cues and signals and addressing how specific responses shape plant growth and survival. Finally, we outline the knowledge gaps and provide directions for future research. The complex dialogue between the emitter and receiver based on either volatile cues or signals determines the outcome of information exchange, which shapes the communication pattern between individuals at the community level and determines their ecological implications at other trophic levels.",
+          "url": "https://openalex.org/W3091782921",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "The biochemical and molecular mechanisms of plants: a review on insect herbivory",
+          "doi": "https://doi.org/10.1080/15592324.2024.2439248",
+          "year": 2024,
+          "abstract": "Biochemical and molecular mechanisms have been essential mechanisms to reduce various insect attacks on plants. The biochemical methods are wide involving direct and indirect defenses. The defensive chemical substances are secreted effectively to the wound caused by the herbivores (insects and phytopathogens) on plants. Plants responded by producing VOCs which draw the natural enemies of the insects and phytopathogens. The progress observed in the cognition of the stimulus in plants and their potential to control the responses is characterized by the modification observed in molecular mechanisms which shifts our attention to the development of the endogenous resistance methods of preserving crops. The main objective of implementing a biotechnological mechanism in crop production is to employ durable and multimechanistic alternatives to insect pests via the stimulus the plant produces upon encountering the insect attack.",
+          "url": "https://openalex.org/W4405803787",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Mycorrhiza-Induced Resistance and Priming of Plant Defenses",
+          "doi": "https://doi.org/10.1007/s10886-012-0134-6",
+          "year": 2012,
+          "abstract": "",
+          "url": "https://openalex.org/W1993138539",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Jasmonates Induce Both Defense Responses and Communication in Monocotyledonous and Dicotyledonous Plants",
+          "doi": "https://doi.org/10.1093/pcp/pcu158",
+          "year": 2014,
+          "abstract": "Jasmonic acid (JA) and its derivatives (jasmonates, JAs) are phytohormones with essential roles in plant defense against pathogenesis and herbivorous arthropods. Both the up- and down-regulation of defense responses are dependent on signaling pathways mediated by JAs as well as other stress hormones (e.g. salicylic acid), generally those involving the transcriptional and post-transcriptional regulation of transcription factors via protein modification and epigenetic regulation. In addition to the typical model plant Arabidopsis (a dicotyledon), advances in genetics research have made rice a model monocot in which innovative pest control traits can be introduced and whose JA signaling pathway can be studied. In this review, we introduce the dynamic functions of JAs in plant defense strategy using defensive substances (e.g. indole alkaloids and terpenoid phytoalexins) and airborne signals (e.g. green leaf volatiles and volatile terpenes) in response to biotrophic and necrotrophic pathogens as well as above-ground and below-ground herbivores. We then discuss the important issue of how the mutualism of herbivorous arthropods with viruses or bacteria can cause cross-talk between JA and other phytohormones to counter the defense systems.",
+          "url": "https://openalex.org/W2171703004",
+          "type": "review",
+          "type_crossref": null
+        }
+      ],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "components": [
+          {
+            "claim_part": "عند تعرض الشجرة لهجوم من الحشرات، تفرز مواد كيميائية عبر شبكة الفطريات لتحذير الأشجار المجاورة لتررفع مناعتها.",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "explanation": "على الرغم من أن المراجع تشير إلى أن النباتات تفرز مواد كيميائية أو مركبات متطايرة لتحذير النباتات المجاورة أو التواصل معها عند التعرض لهجوم الحشرات، إلا أنه لا توجد أدلة تجريبية مباشرة في النصوص المقدمة تثبت أن هذه المواد تُفرز تحديداً \"عبر شبكة الفطريات\" لتحذير الأشجار المجاورة.",
+            "evidence_titles": [],
+            "evidence_type": "NO_CLEAR_EVIDENCE"
+          }
+        ],
+        "explanation": "الادعاء يربط بين إفراز المواد الكيميائية لتحذير الأشجار المجاورة وبين شبكة الفطريات (المعروفة بشبكة الميكوريزا)، والملخصات المقدمة تناقش دفاعات النباتات والمركبات المتطايرة والتواصل بين النباتات ولكنها لا تحتوي على بحث تجريبي مباشر يدعم دور شبكة الفطريات في هذا السياق المحدد.",
+        "limitations": "تم الاعتماد فقط على الملخصات وخصائص النشر المقدمة في هذا التقييم دون افتراض أي معلومات خارجية."
+      }
+    }
+  ]
+}
