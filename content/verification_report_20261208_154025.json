@@ -1,0 +1,185 @@
+{
+  "created_at": "2026-12-08T15:39:06.539838+00:00",
+  "content_file": "content/2026-12-08.md",
+  "claims": [
+    {
+      "claim": "النباتات تصدر أصواتاً عندما تتعرض للجفاف أو القطع",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "Acoustic Emissions to Measure Drought-Induced Cavitation in Plants",
+          "doi": "https://doi.org/10.3390/app6030071",
+          "year": 2016,
+          "abstract": "Acoustic emissions are frequently used in material sciences and engineering applications for structural health monitoring. It is known that plants also emit acoustic emissions, and their application in plant sciences is rapidly increasing, especially to investigate drought-induced plant stress. Vulnerability to drought-induced cavitation is a key trait of plant water relations, and contains valuable information about how plants may cope with drought stress. There is, however, no consensus in literature about how this is best measured. Here, we discuss detection of acoustic emissions as a measure for drought-induced cavitation. Past research and the current state of the art are reviewed. We also discuss how the acoustic emission technique can help solve some of the main issues regarding quantification of the degree of cavitation, and how it can contribute to our knowledge about plant behavior during drought stress. So far, crossbreeding in the field of material sciences proved very successful, and we therefore recommend continuing in this direction in future research.",
+          "url": "https://openalex.org/W2292560589",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Estimation for Embolism Risk of Tomato Using Acoustic Emission Response to Increased Drought Stress",
+          "doi": "https://doi.org/10.2525/ecb.47.127",
+          "year": 2009,
+          "abstract": "Acoustic emission (AE) occurs in the xylem during cavitation. In fact, AE behavior is influenced by changes in drought stress. For this study, four AE sensors were attached to a miniature tomato plants to investigate AE behavior during a long-term (32 d) change of drought stress. The change ratio of the AE occurrence rate from nighttime to daytime, RDAE roughly corresponded to the soil moisture when the soil moisture was less than 20% (VMC) though only one sample was used for the long-term measurement. Then, AE behavior occurring concomitantly with a rapid change of drought stress, induced by stem cutting, was investigated. The change ratio of AE occurrence rate caused by stem cutting corresponded to the drought stress, which was influenced by the cutting timing and soil moisture. The experimental results were explained using the model in which severe drought stress induced a transition of the embolism from temporary to permanent status. A parameter incorporating the change ratio of the AE occurrence rate caused by stem cutting well indicated the degree of embolism risk.",
+          "url": "https://openalex.org/W2029761553",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Ultrasonic acoustic emissions as indicators of tree drought stress in outdoor forest settings: Testing the concept using cut saplings",
+          "doi": "https://doi.org/10.1016/j.ecolind.2025.113580",
+          "year": 2025,
+          "abstract": "Drought-induced air embolism (air blockage of xylem sap) is an important mechanism behind observed forest declines and serves as a physiological link between climate and reduced tree growth. It has been known since the 1980 s that vapour bubbles generated inside drying plant tissue emit ultrasonic acoustic emissions (UAEs), but it remains uncertain whether acoustic studies can be applied inside complex soundscapes of forests to monitor xylem embolism in real-time. In this study, we show that microphones mounted on, or adjacent to, stems of young birch ( Betula pendula ) and Scots pine (Pinus sylvestris), can indeed be used in outdoor environments to detect embolism in the xylem sap. Vapour formation via cavitation in the xylem was artificially generated inside cut saplings by a surfactant that reduced the cohesive forces of water and forced the water column inside the xylem to break. Birch trees with induced xylem embolism experienced reduction (−60 ± 11 %; mean ± sterr) in water uptake in similar to pine (−49 % ±5). Both control trees and trees with induced embolism generated UAEs, but trees with hydraulic failure due to xylem embolism emitted UAEs more frequently than control trees. The vertical distribution of UAEs from the stems differed between species where birch only emitted more UAEs than the control from basal part of the tree trunk (+58 % ±28), while these pulses where emitted more often from both basal sections (+35 % ±2) and upper sections (+53 % ±4) of the pine trunk from our treatment. We conclude that both substrate-borne and airborne UAEs can be used to indicate hydraulic failures inside forests and that bioacoustics monitoring reveal a previously unknown species-specific difference in how embolism appear inside the trunk of birch and pine.",
+          "url": "https://openalex.org/W4410759963",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Species-dependent designed ultrasonic acoustic emissions of tomato and tobacco under drought and mechanical injury: a plant-level cross-species analysis with an exploratory visualisation framework",
+          "doi": "https://doi.org/10.3329/bjb.v55i3.93818",
+          "year": 2026,
+          "abstract": "Ultrasonic emissions offer a non-destructive route for detecting plant stress, but their transferability across species remains uncertain. A secondary analysis of 5,477 recordings from tomato and tobacco was conducted using 3,063 plant-emission events grouped into 170 plant-condition units representing drought and mechanical injury. Twenty-two temporal, amplitude and spectral descriptors were extracted and aggregated at plant level to prevent repeated emissions from the same plant entering both training and testing sets. Significant species × treatment interactions occurred for peak amplitude, root mean square amplitude and signal energy. Within-species classification achieved balanced accuracies of 0.747 for tomato and 0.706 for tobacco, whereas strict transfer was near chance from tomato to tobacco (0.518) and tobacco to tomato (0.484). Permutation analysis identified amplitude, dominant frequency, bandwidth and ultrasonic band energy as influential variables. The findings demonstrate measurable but strongly species-dependent acoustic stress signatures. Bangladesh J. Bot. 55(3): 587-595, 2026 (September)",
+          "url": "https://openalex.org/W7214904520",
+          "type": "article",
+          "type_crossref": null
+        }
+      ],
+      "assessment": {
+        "status": "SUPPORTED",
+        "components": [
+          {
+            "claim_part": "النباتات تصدر أصواتاً عندما تتعرض للجفاف",
+            "status": "SUPPORTED",
+            "explanation": "أثبتت الدراسات التجريبية (مثل دراسة 2009 و2025 و2026) أن النباتات تصدر انبعاثات صوتية أو فوق صوتية (Acoustic Emissions) نتيجة لإجهاد الجفاف أو تكون الفقاعات الهوائية (التحلّل أو الانصمام) داخل الأنسجة الوعائية.",
+            "evidence_titles": [
+              "Estimation for Embolism Risk of Tomato Using Acoustic Emission Response to Increased Drought Stress",
+              "Ultrasonic acoustic emissions as indicators of tree drought stress in outdoor forest settings: Testing the concept using cut saplings",
+              "Species-dependent designed ultrasonic acoustic emissions of tomato and tobacco under drought and mechanical injury: a plant-level cross-species analysis with an exploratory visualisation framework"
+            ],
+            "evidence_type": "DIRECT_EVIDENCE"
+          },
+          {
+            "claim_part": "النباتات تصدر أصواتاً عندما تتعرض للقطع",
+            "status": "SUPPORTED",
+            "explanation": "أظهرت الدراسات التجريبية (مثل دراسة طماطم وتبغ لعام 2026 ودراسة عام 2009) أن النباتات تصدر انبعاثات صوتية عند تعرضها للإصابة الميكانيكية أو القطع.",
+            "evidence_titles": [
+              "Estimation for Embolism Risk of Tomato Using Acoustic Emission Response to Increased Drought Stress",
+              "Species-dependent designed ultrasonic acoustic emissions of tomato and tobacco under drought and mechanical injury: a plant-level cross-species analysis with an exploratory visualisation framework"
+            ],
+            "evidence_type": "DIRECT_EVIDENCE"
+          }
+        ],
+        "explanation": "الادعاء بأن النباتات تصدر أصواتاً عند تعرضها للجفاف أو القطع مدعوم بأدلة تجريبية مباشرة من الدراسات المقدمة التي تقيس الانبعاثات الصوتية وفوق الصوتية الناتجة عن هذه العوامل.",
+        "limitations": "تعتمد الأدلة على قياسات الانبعاثات الصوتية الناتجة عن العمليات الفيزيائية داخل الأنسجة النباتية (مثل الانصمام أو الإجهاد الميكانيكي) وليست بالضرورة أصواتاً مسموعة للأذن البشرية بل غالباً ما تكون ترددات فوق صوتية."
+      }
+    },
+    {
+      "claim": "نبات الطماطم والتبغ يقوم بإصدار ترددات صوتية عالية النقطة عندما يعاني من العطش أو يتم قطع سيقانه",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "Is There a Role for Sound in Plants?",
+          "doi": "https://doi.org/10.3390/plants11182391",
+          "year": 2022,
+          "abstract": "Plants have long been considered passive, static, and unchanging organisms, but this view is finally changing. More and more knowledge is showing that plants are aware of their surroundings, and they respond to a surprising variety of stimuli by modifying their growth and development. Plants extensively communicate with the world around them, above and below ground. Although communication through mycorrhizal networks and Volatile Organic Compounds has been known for a long time, acoustic perception and communication are somehow a final frontier of research. Perhaps surprisingly, plants not only respond to sound, they actually seem to emit sound as well. Roots emit audible clicks during growth, and sounds are emitted from xylem vessels, although the nature of these acoustic emissions still needs to be clarified. Even more interesting, there is the possibility that these sounds carry information with ecological implications, such as alerting insects of the hydration state of a possible host plant, and technological implications as well. Monitoring sound emissions could possibly allow careful monitoring of the hydration state of crops, which could mean significantly less water used during irrigation. This review summarizes the current knowledge on sound perception communication in plants and illustrates possible implications and technological applications.",
+          "url": "https://openalex.org/W4296098043",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Frequencies in plant physiology: enhancing nutrient uptake and protocol for frequency acquisition in soybean",
+          "doi": "https://doi.org/10.11606/d.11.2025.tde-04042025-161735",
+          "year": 2025,
+          "abstract": "This study explores the emerging field of phytoacoustics, which investigates the ability of plants to perceive, emit, and respond to sound and frequency stimuli, including their electrical responses. The first part of the study focused on advancing phytoacoustic methodologies by developing a standardized protocol for frequency acquisition in plants. An anechoic chamber was designed and constructed using sound-absorbing materials to create a controlled environment for capturing acoustic signals emitted by plants, primarily in the ultrasonic range, under stress conditions. The integration of the PlantWave device with an oscilloscope and an Arduino microcontroller successfully translated the plants\\' bioelectrical signals into audio output, providing new insights into plant-environment interactions through electrical responses. In the second part of this research, we evaluated the effects of Extremely Low Frequencies (ELF) combined with different concentrations of nutrient solutions on the morphophysiological parameters of soybean plants during the vegetative stage. The results showed that ELF treatment significantly increased chlorophyll content, especially under the TB treatment, suggesting improved nutrient use efficiency and enhanced metabolic activity. These findings highlight the potential of ELF as a tool for sustainable agricultural practices that support plant health even under suboptimal nutrient conditions. This study provides valuable insights into the acoustic and electrical responses of plants and demonstrates the potential of ELF to optimize plant physiological responses, offering a sustainable approach to improving crop productivity and resource use efficiency in agriculture.",
+          "url": "https://openalex.org/W4409218344",
+          "type": "dissertation",
+          "type_crossref": null
+        },
+        {
+          "title": "Sentience of Plants towards Bioacoustics",
+          "doi": "https://doi.org/10.9734/jabb/2025/v28i82745",
+          "year": 2025,
+          "abstract": "Plant bioacoustics is a multidisciplinary field that challenges the conventional wisdom that plants are static, unresponsive organisms by examining how they perceive, generate, and react to acoustic cues in their surroundings. There is mounting evidence that sound waves, especially those in the low-frequency (20 Hz–2 kHz) and ultrasonic (>20 kHz) ranges, can have a major impact on a number of physiological processes. Acoustic stimulation can boost biomass accumulation, delay fruit ripening, promote germination, speed up vegetative development, and increase resistance to biotic stressors (like infections and pests) and abiotic stressors (like drought), according to experimental studies. Measureable changes in hormone signaling pathways, gene expression, and oxidative stress indicators like reactive oxygen species (ROS) all support these reactions. One especially interesting feature is that plants under stress often emit ultrasonic noises, which are linked to xylem cavitation. These sounds can be used as early stress indicators and to help remotely monitor crops. Additionally, it has been discovered that plants react to mechanical vibrations from environmental stimuli like pollinators, herbivory, and water flow, suggesting that sound plays a part in interactions between plants and insects. Plants can translate physical vibrations into biochemical signals that affect defense and growth thanks to mechanosensory perception, which is controlled by transcriptional processes and mechanosensitive ion channels. Sonication-assisted Agrobacterium-mediated transformation (SAAT) and ultrasound-assisted tissue culture are two sound-based biotechnologies that have demonstrated potential in improving regeneration and transformation efficiency in resistant crops. There is significant promise for creating high-yielding, stress-resistant cultivars using these non-invasive, environmentally benign techniques. Thus, through sound-based precision farming, early stress detection, and non-chemical crop promotion, plant bioacoustics creates new opportunities for sustainable agriculture. Current research confirms sound as a potent and ecologically significant signal in plant life, even though the molecular basis of these responses is still being investigated.",
+          "url": "https://openalex.org/W4412885925",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Ultrasound in Plant Life and Its Application Perspectives in Horticulture and Agriculture",
+          "doi": "https://doi.org/10.3390/horticulturae11030318",
+          "year": 2025,
+          "abstract": "Acoustic vibrations may induce different changes in plants that perceive them, and plants themselves can also emit acoustic signals. The aim of this review was to cover the past ten years of plant acoustic research and its shortcomings, with a focus on the reflecting, sensing, and emission of ultrasound by plants. Ultrasonication may alter plant growth and development, and an increasing number of studies are being carried out to investigate its effects on both in vitro plant culture and greenhouse or field plant production, as well as on the biochemical and molecular functions of plants. In this paper, we summarized the progress in the use of ultrasound in horticulture and agriculture for enhancing plant growth and development, either in vitro or in vivo, improving yield and crop quality and increasing stress tolerance, as well as for special methodological applications, like sonication-assisted Agrobacterium-mediated transformation. Some research gaps, such as the lack of a precise mechanism for plant ultrasound emission, the possible participation of some reactive radicals in ultrasound signaling, the effect of ultrasound on the epigenome, the role of ultrasound in plant-to-plant communication, and whether there is a specific, sound perceiving organ, etc., were also presented. In addition, a predictive vision is described of how ultrasonication of plants and ultrasound detection emitted by plants can be used in the future to develop green and sustainable agricultural and horticultural technologies. Furthermore, based on our current knowledge, a proposal is presented to combine them with machine learning and artificial intelligence for developing novel production technologies.",
+          "url": "https://openalex.org/W4408404472",
+          "type": "review",
+          "type_crossref": null
+        }
+      ],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "components": [
+          {
+            "claim_part": "نبات الطماطم والتبغ يقوم بإصدار ترددات صوتية عالية النقطة عندما يعاني من العطش أو يتم قطع سيقانه",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "explanation": "الملخصات المقدمة تناقش بشكل عام إصدار النباتات للأصوات والترددات فوق الصوتية تحت الإجهاد (مثل الجفاف أو التجويف الوعائي)، ولكنها عبارة عن مقالات مراجعة (Review articles) ولا توجد دراسة تجريبية أصلية تذكر بالاسم وتتحقق خصيصاً من نباتي الطماطم والتبغ في النصوص المقدمة.",
+            "evidence_titles": [],
+            "evidence_type": "REVIEW_ONLY"
+          }
+        ],
+        "explanation": "الادعاء يشير إلى نوعين محددين من النباتات (الطماطم والتبغ)، والمصادر المقدمة عبارة عن مقالات مراجعة وليست دراسات أصلية مباشرة تختبر هذين النوعين تحديداً وفقاً للقواعد الصارمة.",
+        "limitations": "تم الاعتماد فقط على الملخصات النصية المقدمة، والتي خلت من دراسات تجريبية أصلية على طماطم وتبغ بالذات."
+      }
+    },
+    {
+      "claim": "الأصوات التي تصدرها النباتات تتراوح تردداتها بين عشرين وعرضين ألف هرتز وهو ما يفوق قدرة الأذن البشرية على الالتقاط",
+      "status": "UNVERIFIED",
+      "research_candidates": [],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "explanation": "No research abstracts were available.",
+        "supporting_papers": [],
+        "contradicting_papers": [],
+        "limitations": "No abstracts available for evaluation."
+      }
+    },
+    {
+      "claim": "حشرات مثل العث وبعض الثدييات تستطيع سماع الأصوات التي تصدرها النباتات",
+      "status": "UNVERIFIED",
+      "research_candidates": [],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "explanation": "No research abstracts were available.",
+        "supporting_papers": [],
+        "contradicting_papers": [],
+        "limitations": "No abstracts available for evaluation."
+      }
+    },
+    {
+      "claim": "نشرت دراسة علمية حول إصدار النباتات لأصوات تحت الإجهاد في مجلة Cell عام 2023 للباحثين في جامعة تل أبيب",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "Sentience of Plants towards Bioacoustics",
+          "doi": "https://doi.org/10.9734/jabb/2025/v28i82745",
+          "year": 2025,
+          "abstract": "Plant bioacoustics is a multidisciplinary field that challenges the conventional wisdom that plants are static, unresponsive organisms by examining how they perceive, generate, and react to acoustic cues in their surroundings. There is mounting evidence that sound waves, especially those in the low-frequency (20 Hz–2 kHz) and ultrasonic (>20 kHz) ranges, can have a major impact on a number of physiological processes. Acoustic stimulation can boost biomass accumulation, delay fruit ripening, promote germination, speed up vegetative development, and increase resistance to biotic stressors (like infections and pests) and abiotic stressors (like drought), according to experimental studies. Measureable changes in hormone signaling pathways, gene expression, and oxidative stress indicators like reactive oxygen species (ROS) all support these reactions. One especially interesting feature is that plants under stress often emit ultrasonic noises, which are linked to xylem cavitation. These sounds can be used as early stress indicators and to help remotely monitor crops. Additionally, it has been discovered that plants react to mechanical vibrations from environmental stimuli like pollinators, herbivory, and water flow, suggesting that sound plays a part in interactions between plants and insects. Plants can translate physical vibrations into biochemical signals that affect defense and growth thanks to mechanosensory perception, which is controlled by transcriptional processes and mechanosensitive ion channels. Sonication-assisted Agrobacterium-mediated transformation (SAAT) and ultrasound-assisted tissue culture are two sound-based biotechnologies that have demonstrated potential in improving regeneration and transformation efficiency in resistant crops. There is significant promise for creating high-yielding, stress-resistant cultivars using these non-invasive, environmentally benign techniques. Thus, through sound-based precision farming, early stress detection, and non-chemical crop promotion, plant bioacoustics creates new opportunities for sustainable agriculture. Current research confirms sound as a potent and ecologically significant signal in plant life, even though the molecular basis of these responses is still being investigated.",
+          "url": "https://openalex.org/W4412885925",
+          "type": "article",
+          "type_crossref": null
+        }
+      ],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "components": [
+          {
+            "claim_part": "نشرت دراسة علمية حول إصدار النباتات لأصوات تحت الإجهاد في مجلة Cell عام 2023 للباحثين في جامعة تل أبيب",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "explanation": "الملخص المتاح لا يحتوي على أي معلومات تتعلق بنشر دراسة في مجلة Cell في عام 2023 أو للباحثين في جامعة تل أبيب، بل يتناول موضوعاً عاماً حول استجابة النباتات للأصوات الحيوية.",
+            "evidence_titles": [],
+            "evidence_type": "NO_CLEAR_EVIDENCE"
+          }
+        ],
+        "explanation": "لا توجد أدلة كافية في الملخصات المقدمة للتحقق من تفاصيل النشر المحددة في الادعاء (مجلة Cell، عام 2023، وباحثو جامعة تل أبيب).",
+        "limitations": "تم الاعتماد فقط على الملخصات المقدمة والتي خلت من البيانات الببليوجرافية المذكورة في الادعاء."
+      }
+    }
+  ]
+}
