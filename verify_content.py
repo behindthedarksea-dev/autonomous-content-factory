@@ -435,7 +435,7 @@ ABSTRACTS:
       if component.get("evidence_type") not in allowed_evidence_types:
           raise ValueError("Invalid evidence type")
 
-      if component.get("evidence_type") == "DIRECT_EVIDENCE":
+            if component.get("evidence_type") == "DIRECT_EVIDENCE":
 
           evidence_titles = component.get("evidence_titles", [])
 
@@ -448,11 +448,6 @@ ABSTRACTS:
               component["status"] = "INSUFFICIENT_EVIDENCE"
               component["evidence_type"] = "NO_CLEAR_EVIDENCE"
 
-         for paper in supporting_sources:
-              print("VALIDATING SOURCE:", paper["title"])
-              print("SOURCE TYPE:", paper.get("type"))
-              print("SOURCE ABSTRACT:", paper.get("abstract", "")[:1500])
-
           elif all(
               paper.get("type") in non_original_types
               for paper in supporting_sources
@@ -460,6 +455,11 @@ ABSTRACTS:
               component["status"] = "INSUFFICIENT_EVIDENCE"
               component["evidence_type"] = "REVIEW_ONLY"
 
+          for paper in supporting_sources:
+              print("VALIDATING SOURCE:", paper["title"])
+              print("SOURCE TYPE:", paper.get("type"))
+              print("SOURCE ABSTRACT:", paper.get("abstract", "")[:1500])
+              
       if not all(
           component["status"] == "SUPPORTED"
           for component in components
