@@ -6,12 +6,15 @@ import glob
 import time
 import urllib.request
 import urllib.parse
+import urllib.error
 
 from datetime import datetime, timezone
 from google import genai
 
 
 API_KEY = os.environ.get("GEMINI_API_KEY")
+
+SEARCH_CACHE = {}
 
 if not API_KEY:
     raise RuntimeError("GEMINI_API_KEY is missing")
@@ -28,6 +31,11 @@ def get_latest_content():
 
     with open(latest, "r", encoding="utf-8") as file:
         return latest, file.read()
+
+
+def normalize_query(query):
+
+    return " ".join(query.casefold().split())
 
 
 def extract_claims(content):
@@ -83,7 +91,6 @@ CONTENT:
     return data.get("claims", [])
 
 
-
 def generate_search_query(claim):
 
     client = genai.Client(api_key=API_KEY)
@@ -114,6 +121,12 @@ Arabic claim:
 
 def search_openalex(query):
 
+    cache_key = ("openalex", normalize_query(query))
+
+    if cache_key in SEARCH_CACHE:
+        print("OPENALEX: USING CACHED RESULTS")
+        return SEARCH_CACHE[cache_key]
+
     params = urllib.parse.urlencode({
         "search": query,
         "per-page": 15,
@@ -134,6 +147,7 @@ def search_openalex(query):
     for attempt in range(3):
 
         try:
+
             with urllib.request.urlopen(request, timeout=45) as response:
                 data = json.loads(response.read().decode("utf-8"))
 
@@ -152,12 +166,13 @@ def search_openalex(query):
                 time.sleep(wait_time)
 
             elif error.code >= 500:
-                time.sleep(10)
+                time.sleep(10 * (attempt + 1))
 
             else:
                 return []
 
         except Exception as error:
+
             print(f"OpenAlex attempt {attempt + 1} failed: {error}")
             time.sleep(10)
 
@@ -170,17 +185,21 @@ def search_openalex(query):
     for paper in data.get("results", []):
 
         title = paper.get("title") or "No title"
+
         doi = paper.get("doi")
 
         abstract = ""
+
         inverted_index = paper.get("abstract_inverted_index")
 
         if inverted_index:
+
             words = [""] * (
                 max(max(positions) for positions in inverted_index.values()) + 1
             )
 
             for word, positions in inverted_index.items():
+
                 for position in positions:
                     words[position] = word
 
@@ -196,12 +215,18 @@ def search_openalex(query):
             "type_crossref": paper.get("type_crossref")
         })
 
+    SEARCH_CACHE[cache_key] = results
+
     return results
 
 
-
-
 def search_europe_pmc(query):
+
+    cache_key = ("europe_pmc", normalize_query(query))
+
+    if cache_key in SEARCH_CACHE:
+        print("EUROPE PMC: USING CACHED RESULTS")
+        return SEARCH_CACHE[cache_key]
 
     params = urllib.parse.urlencode({
         "query": query,
@@ -209,26 +234,49 @@ def search_europe_pmc(query):
         "pageSize": 5
     })
 
-    url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?" + params
+    url = (
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?"
+        + params
+    )
 
     request = urllib.request.Request(
         url,
-        headers={"User-Agent": "AutonomousContentFactory/1.0"}
+        headers={
+            "User-Agent": "AutonomousContentFactory/1.0"
+        }
     )
 
     data = None
 
     for attempt in range(3):
+
         try:
+
             with urllib.request.urlopen(request, timeout=45) as response:
                 data = json.loads(response.read().decode("utf-8"))
+
             break
 
-        except Exception as error:
-            print(f"Europe PMC attempt {attempt + 1} failed: {error}")
+        except urllib.error.HTTPError as error:
 
-        if attempt < 2:
-            time.sleep(5)
+            print(
+                f"Europe PMC attempt {attempt + 1} failed: "
+                f"HTTP {error.code}"
+            )
+
+            if error.code == 429:
+                time.sleep(15 * (attempt + 1))
+
+            elif error.code >= 500:
+                time.sleep(10 * (attempt + 1))
+
+            else:
+                return []
+
+        except Exception as error:
+
+            print(f"Europe PMC attempt {attempt + 1} failed: {error}")
+            time.sleep(5 * (attempt + 1))
 
     if data is None:
         print("EUROPE PMC FAILED AFTER 3 ATTEMPTS")
@@ -243,13 +291,26 @@ def search_europe_pmc(query):
             "doi": paper.get("doi"),
             "year": paper.get("pubYear"),
             "abstract": paper.get("abstractText", ""),
-            "url": "https://europepmc.org/article/MED/" + str(paper.get("pmid", ""))
+            "url": (
+                "https://europepmc.org/article/MED/"
+                + str(paper.get("pmid", ""))
+            ),
+            "type": None,
+            "type_crossref": None
         })
+
+    SEARCH_CACHE[cache_key] = results
 
     return results
 
 
 def search_crossref(query):
+
+    cache_key = ("crossref", normalize_query(query))
+
+    if cache_key in SEARCH_CACHE:
+        print("CROSSREF: USING CACHED RESULTS")
+        return SEARCH_CACHE[cache_key]
 
     params = urllib.parse.urlencode({
         "query.bibliographic": query,
@@ -269,20 +330,32 @@ def search_crossref(query):
     data = None
 
     for attempt in range(3):
+
         try:
+
             with urllib.request.urlopen(request, timeout=45) as response:
                 data = json.loads(response.read().decode("utf-8"))
+
             break
 
         except urllib.error.HTTPError as error:
-            print(f"Crossref attempt {attempt + 1} failed: HTTP {error.code}")
 
-            if error.code == 429 or error.code >= 500:
+            print(
+                f"Crossref attempt {attempt + 1} failed: "
+                f"HTTP {error.code}"
+            )
+
+            if error.code == 429:
+                time.sleep(15 * (attempt + 1))
+
+            elif error.code >= 500:
                 time.sleep(10 * (attempt + 1))
+
             else:
                 return []
 
         except Exception as error:
+
             print(f"Crossref attempt {attempt + 1} failed: {error}")
             time.sleep(10)
 
@@ -295,14 +368,21 @@ def search_crossref(query):
     for paper in data.get("message", {}).get("items", []):
 
         titles = paper.get("title", [])
+
         title = titles[0] if titles else None
+
         doi = paper.get("DOI")
 
         if not title or not doi:
             continue
 
         published = paper.get("published", {}).get("date-parts", [])
-        year = published[0][0] if published and published[0] else None
+
+        year = (
+            published[0][0]
+            if published and published[0]
+            else None
+        )
 
         results.append({
             "title": title,
@@ -310,8 +390,11 @@ def search_crossref(query):
             "year": year,
             "abstract": paper.get("abstract", ""),
             "url": "https://doi.org/" + doi,
+            "type": None,
             "type_crossref": paper.get("type")
         })
+
+    SEARCH_CACHE[cache_key] = results
 
     return results
 
@@ -327,9 +410,8 @@ def evaluate_claim(claim, papers):
 
         return {
             "status": "INSUFFICIENT_EVIDENCE",
+            "components": [],
             "explanation": "No research abstracts were available.",
-            "supporting_papers": [],
-            "contradicting_papers": [],
             "limitations": "No abstracts available for evaluation."
         }
 
@@ -338,16 +420,16 @@ def evaluate_claim(claim, papers):
     for paper in usable_papers:
 
         evidence.append({
-           "title": paper["title"],
-           "year": paper["year"],
-           "doi": paper["doi"],
-           "publication_type": paper.get("type"),
-           "crossref_type": paper.get("type_crossref"),
-           "abstract": paper["abstract"][:5000]
+            "title": paper["title"],
+            "year": paper.get("year"),
+            "doi": paper.get("doi"),
+            "publication_type": paper.get("type"),
+            "crossref_type": paper.get("type_crossref"),
+            "abstract": paper["abstract"][:5000]
         })
+
     client = genai.Client(api_key=API_KEY)
 
-    
     prompt = f"""
 You are a strict scientific fact-checking assistant.
 
@@ -368,6 +450,7 @@ For EACH component:
   and do not assume the study type.
 
 Publication metadata alone must NEVER prove a scientific claim.
+
 4. Assign evidence_type using these strict rules:
 
 DIRECT_EVIDENCE:
@@ -393,6 +476,9 @@ Use when no meaningful supporting evidence is available.
    the component status must be INSUFFICIENT_EVIDENCE.
 9. Do not claim that a study is experimental unless its abstract
    clearly indicates an experiment or original investigation.
+10. Use ONLY the supplied abstracts and metadata.
+11. Never invent authors, papers, citations, findings, or references.
+12. Every evidence title must exactly match a supplied paper title.
 
 The overall claim can be SUPPORTED only if ALL components
 have DIRECT_EVIDENCE and are directly supported by the abstracts.
@@ -423,6 +509,7 @@ Allowed statuses:
 SUPPORTED
 CONTRADICTED
 INSUFFICIENT_EVIDENCE
+
 Allowed evidence types:
 DIRECT_EVIDENCE
 INDIRECT_EVIDENCE
@@ -435,7 +522,6 @@ CLAIM:
 ABSTRACTS:
 {json.dumps(evidence, ensure_ascii=False)}
 """
-
 
     result = client.interactions.create(
         model="gemini-3.5-flash-lite",
@@ -452,6 +538,19 @@ ABSTRACTS:
 
     assessment = json.loads(output)
 
+    allowed_statuses = [
+        "SUPPORTED",
+        "CONTRADICTED",
+        "INSUFFICIENT_EVIDENCE"
+    ]
+
+    allowed_evidence_types = [
+        "DIRECT_EVIDENCE",
+        "INDIRECT_EVIDENCE",
+        "REVIEW_ONLY",
+        "NO_CLEAR_EVIDENCE"
+    ]
+
     non_original_types = [
         "review",
         "book",
@@ -459,19 +558,6 @@ ABSTRACTS:
         "editorial",
         "letter",
         "erratum"
-    ]
-
-    allowed_statuses = [
-        "SUPPORTED",
-        "CONTRADICTED",
-        "INSUFFICIENT_EVIDENCE"
-    ]
-
-    
-    allowed_statuses = [
-        "SUPPORTED",
-        "CONTRADICTED",
-        "INSUFFICIENT_EVIDENCE"
     ]
 
     if assessment.get("status") not in allowed_statuses:
@@ -482,13 +568,6 @@ ABSTRACTS:
     if not isinstance(components, list) or not components:
         raise ValueError("No claim components returned")
 
-    allowed_evidence_types = [
-       "DIRECT_EVIDENCE",
-       "INDIRECT_EVIDENCE",
-       "REVIEW_ONLY",
-       "NO_CLEAR_EVIDENCE"
-    ]
-
     for component in components:
 
         if component.get("status") not in allowed_statuses:
@@ -497,7 +576,9 @@ ABSTRACTS:
         if component.get("evidence_type") not in allowed_evidence_types:
             raise ValueError("Invalid evidence type")
 
-        if component.get("evidence_type") == "DIRECT_EVIDENCE":
+        evidence_type = component.get("evidence_type")
+
+        if evidence_type == "DIRECT_EVIDENCE":
 
             evidence_titles = component.get("evidence_titles", [])
 
@@ -507,32 +588,68 @@ ABSTRACTS:
             ]
 
             if not supporting_sources:
+
                 component["status"] = "INSUFFICIENT_EVIDENCE"
                 component["evidence_type"] = "NO_CLEAR_EVIDENCE"
 
-            elif all(
-                paper.get("type") in non_original_types
-                for paper in supporting_sources
-            ):
-                component["status"] = "INSUFFICIENT_EVIDENCE"
-                component["evidence_type"] = "REVIEW_ONLY"
+            else:
 
-            for paper in supporting_sources:
-                print("VALIDATING SOURCE:", paper["title"])
-                print("SOURCE TYPE:", paper.get("type"))
-                print("SOURCE ABSTRACT:", paper.get("abstract", "")[:1500])
+                source_types = []
 
-    if not all(
-        component["status"] == "SUPPORTED"
+                for paper in supporting_sources:
+
+                    source_types.extend([
+                        str(paper.get("type") or "").casefold(),
+                        str(paper.get("type_crossref") or "").casefold()
+                    ])
+
+                    print("VALIDATING SOURCE:", paper["title"])
+                    print("SOURCE TYPE:", paper.get("type"))
+                    print("CROSSREF TYPE:", paper.get("type_crossref"))
+                    print(
+                        "SOURCE ABSTRACT:",
+                        paper.get("abstract", "")[:1500]
+                    )
+
+                if any(
+                    source_type in non_original_types
+                    for source_type in source_types
+                ):
+
+                    component["status"] = "INSUFFICIENT_EVIDENCE"
+                    component["evidence_type"] = "REVIEW_ONLY"
+
+        else:
+
+            component["status"] = "INSUFFICIENT_EVIDENCE"
+
+    if any(
+        component["status"] == "CONTRADICTED"
+        and component["evidence_type"] == "DIRECT_EVIDENCE"
         for component in components
     ):
+
+        assessment["status"] = "CONTRADICTED"
+
+    elif all(
+        component["status"] == "SUPPORTED"
+        and component["evidence_type"] == "DIRECT_EVIDENCE"
+        for component in components
+    ):
+
+        assessment["status"] = "SUPPORTED"
+
+    else:
+
         assessment["status"] = "INSUFFICIENT_EVIDENCE"
 
     return assessment
 
-    
 
 def filter_relevant_papers(claim, papers):
+
+    if not papers:
+        return []
 
     client = genai.Client(api_key=API_KEY)
 
@@ -556,12 +673,13 @@ Reject papers that:
 Do not treat indirect relevance as proof of the claim.
 
 Return ONLY valid JSON:
+
 {{
   "relevant_indices": []
 }}
 
 Use only the paper numbers provided.
-If no paper is directly relevant, return an empty list.
+If no paper is relevant, return an empty list.
 
 CLAIM:
 {claim}
@@ -597,12 +715,23 @@ PAPERS:
     print("FILTER RETURNED INDICES:", indices)
     print("INDEX TYPES:", [type(i).__name__ for i in indices])
 
-    return [
-        papers[i]
-        for i in indices
-        if isinstance(i, int) and 0 <= i < len(papers)
-    ]
-    
+    valid_indices = []
+    seen_indices = set()
+
+    for i in indices:
+
+        if (
+            isinstance(i, int)
+            and not isinstance(i, bool)
+            and 0 <= i < len(papers)
+            and i not in seen_indices
+        ):
+
+            valid_indices.append(i)
+            seen_indices.add(i)
+
+    return [papers[i] for i in valid_indices]
+
 
 def main():
 
@@ -642,13 +771,20 @@ def main():
             papers = search_openalex(search_query)
 
             if not papers:
-              print("OPENALEX: NO RESULTS. TRYING EUROPE PMC...")
-              papers = search_europe_pmc(search_query)
-            
+
+                print("OPENALEX: NO RESULTS. TRYING EUROPE PMC...")
+
+                papers = search_europe_pmc(search_query)
+
             if not papers:
-              print("OPENALEX AND EUROPE PMC: NO RESULTS. TRYING CROSSREF...")
-              papers = search_crossref(search_query)
-            
+
+                print(
+                    "OPENALEX AND EUROPE PMC: "
+                    "NO RESULTS. TRYING CROSSREF..."
+                )
+
+                papers = search_crossref(search_query)
+
             print("TOTAL RESEARCH CANDIDATES:", len(papers))
 
             papers = filter_relevant_papers(claim, papers)
@@ -656,44 +792,48 @@ def main():
             item["research_candidates"] = papers
 
             if papers:
+
                 print(f"RESEARCH CANDIDATES FOUND: {len(papers)}")
+
             else:
+
                 print("NO RESEARCH CANDIDATES FOUND")
 
             for paper in papers:
+
                 print("TITLE:", paper["title"])
                 print("PUBLICATION TYPE:", paper.get("type"))
                 print("CROSSREF TYPE:", paper.get("type_crossref"))
-                print("DOI:", paper["doi"])
+                print("DOI:", paper.get("doi"))
 
-            
             assessment = evaluate_claim(claim, papers)
 
             item["assessment"] = assessment
 
             print("\nSCIENTIFIC ASSESSMENT:")
             print("STATUS:", assessment["status"])
-            
+
             for component in assessment.get("components", []):
+
                 print("CLAIM PART:", component.get("claim_part"))
                 print("PART STATUS:", component.get("status"))
                 print("EVIDENCE TYPE:", component.get("evidence_type"))
                 print("PART EXPLANATION:", component.get("explanation"))
                 print("EVIDENCE:", component.get("evidence_titles"))
                 print("-" * 40)
-                
+
             print("EXPLANATION:", assessment["explanation"])
             print("LIMITATIONS:", assessment["limitations"])
-            
 
         except Exception as error:
 
             item["search_error"] = str(error)
+
             print("SEARCH ERROR:", error)
 
         report["claims"].append(item)
 
-        time.sleep(1)
+        time.sleep(5)
 
     os.makedirs("content", exist_ok=True)
 
@@ -704,6 +844,7 @@ def main():
     )
 
     with open(report_name, "w", encoding="utf-8") as file:
+
         json.dump(
             report,
             file,
@@ -716,6 +857,8 @@ def main():
     print("ALL CLAIMS REMAIN UNVERIFIED")
     print("REPORT:", report_name)
     print("=" * 55)
+
+    print("SEARCH CACHE ENTRIES:", len(SEARCH_CACHE))
 
 
 if __name__ == "__main__":
