@@ -393,12 +393,19 @@ You are a strict scientific research relevance filter.
 
 Compare the scientific claim with each research paper.
 
-Keep a paper ONLY if:
-1. It studies the same specific planet or object when one is named.
-2. It directly discusses the same scientific phenomenon.
-3. Its abstract contains relevant information.
+Keep a paper if:
+1. It studies the same specific object when one is named.
+2. It directly studies the claimed phenomenon OR provides
+   scientifically relevant evidence about one component of the claim.
+3. Its abstract contains information that can help evaluate
+   the claim, even if the evidence is indirect.
 
-Reject papers that only discuss similar planets or general topics.
+Reject papers that:
+1. Study a different object without a clear scientific connection.
+2. Mention only general topics without relevant evidence.
+3. Have no meaningful connection to the claim.
+
+Do not treat indirect relevance as proof of the claim.
 
 Return ONLY valid JSON:
 {{
