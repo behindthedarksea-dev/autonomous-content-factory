@@ -59,7 +59,10 @@ def validate_report(content, report):
                 f"{assessment.get('status', 'MISSING')} وليست SUPPORTED. "
                 f"سبب الرفض: {explanation}"
             )
-            for part_index, component in enumerate(assessment.get("components", []), 1):
+            feedback_components = assessment.get("components", [])
+            if not isinstance(feedback_components, list):
+                feedback_components = []
+            for part_index, component in enumerate(feedback_components, 1):
                 if isinstance(component, dict) and component.get("status") != "SUPPORTED":
                     errors.append(
                         f"تفاصيل الجزء {part_index}: "
