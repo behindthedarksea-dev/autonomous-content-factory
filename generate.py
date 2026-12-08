@@ -1,6 +1,7 @@
 
 import os
 import json
+import time
 import urllib.request
 import urllib.error
 from datetime import datetime, timezone
@@ -13,32 +14,29 @@ if not API_KEY:
 categories = [
     "لغز بصري يشجع المشاهد على اكتشاف شيء مخفي",
     "موقف صعب يختار فيه المشاهد بين قرارين",
-    "حقيقة علمية مدهشة، دقيقة ويمكن التحقق منها",
-    "تحقيق تفاعلي خيالي، مع توضيح أنه خيالي"
+    "حقيقة علمية مدهشة ودقيقة",
+    "تحقيق تفاعلي خيالي مع توضيح أنه خيالي"
 ]
 
 today = datetime.now(timezone.utc)
 category = categories[today.timetuple().tm_yday % len(categories)]
 
 prompt = f"""
-أنت كاتب محتوى محترف لقناة عربية ترفيهية تفاعلية.
+أنت كاتب محتوى محترف لقناة عربية تفاعلية.
 
 نوع محتوى اليوم: {category}
 
-اكتب محتوى فيديو قصير مدته من 40 إلى 60 ثانية.
-
-الجمهور: الشباب ومحبو الألغاز والغموض والحقائق.
-اللغة: عربية سهلة ومشوقة ومناسبة للتعليق الصوتي.
+اكتب فيديو قصير مدته 40 إلى 60 ثانية.
 
 الشروط:
-- ابدأ بخطاف قوي في أول ثانيتين.
-- اجعل المشاهد يريد إكمال الفيديو.
+- خطاف قوي في أول ثانيتين.
+- لغة عربية سهلة ومشوقة.
 - شجع المشاهد على التعليق والمشاركة.
-- لا تستخدم معلومات علمية غير مؤكدة.
-- لا تنسب قصصًا خيالية إلى أحداث حقيقية.
-- لا تكرر أفكارًا عامة أو مستهلكة.
+- لا تخترع حقائق علمية.
+- لا تنسب القصص الخيالية إلى أحداث حقيقية.
+- تجنب الأفكار المكررة.
 
-أخرج النتيجة بهذا الترتيب:
+رتب النتيجة هكذا:
 
 العنوان:
 نوع المحتوى:
@@ -47,50 +45,71 @@ prompt = f"""
 سؤال التفاعل:
 وصف المنشور:
 الهاشتاجات:
-
-اكتب بالعربية فقط.
 """
 
-url = "https://generativelanguage.googleapis.com/v1beta/interactions"
-
-payload = {
-    "model": "gemini-4-hydrogen",
-    "input": prompt
-}
-
-request = urllib.request.Request(
-    url,
-    data=json.dumps(payload).encode("utf-8"),
-    headers={
-        "Content-Type": "application/json",
-        "x-goog-api-key": API_KEY
-    },
-    method="POST"
+url = (
+    "https://generativelanguage.googleapis.com/"
+    "v1beta/models/gemini-3.5-flash-lite:generateContent"
 )
 
-try:
-    with urllib.request.urlopen(request, timeout=180) as response:
-        result = json.loads(response.read().decode("utf-8"))
+payload = {
+    "contents": [
+        {
+            "parts": [{"text": prompt}]
+        }
+    ],
+    "generationConfig": {
+        "temperature": 0.8,
+        "maxOutputTokens": 2048
+    }
+}
 
-    output = result.get("output_text", "")
+request_data = json.dumps(payload).encode("utf-8")
 
-    if not output:
-        raise RuntimeError("Gemini returned no text output")
+for attempt in range(5):
+    request = urllib.request.Request(
+        url,
+        data=request_data,
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": API_KEY
+        },
+        method="POST"
+    )
 
-    os.makedirs("content", exist_ok=True)
+    try:
+        with urllib.request.urlopen(request, timeout=180) as response:
+            result = json.loads(response.read().decode("utf-8"))
 
-    filename = today.strftime("content/%Y-%m-%d.md")
+        output = "\n".join(
+            part.get("text", "")
+            for candidate in result.get("candidates", [])
+            for part in candidate.get("content", {}).get("parts", [])
+        ).strip()
 
-    with open(filename, "w", encoding="utf-8") as file:
-        file.write("# محتوى اليوم\n\n")
-        file.write(output)
-        file.write("\n")
+        if not output:
+            raise RuntimeError("Gemini returned no text")
 
-    print(f"Content created successfully: {filename}")
+        break
 
-except urllib.error.HTTPError as error:
-    print(f"Gemini API error: HTTP {error.code}")
-    raise
-except Exception as error:
-    print(f"Generation failed: {error}")
-    raise
+    except urllib.error.HTTPError as error:
+        if error.code not in (429, 500, 502, 503, 504):
+            raise
+
+        if attempt == 4:
+            raise
+
+        wait = 5 * (2 ** attempt)
+        print(f"HTTP {error.code}. Retrying in {wait} seconds...")
+        time.sleep(wait)
+
+os.makedirs("content", exist_ok=True)
+
+filename = today.strftime("content/%Y-%m-%d.md")
+
+with open(filename, "w", encoding="utf-8") as file:
+    file.write("# محتوى اليوم\n\n")
+    file.write(output)
+    file.write("\n")
+
+print(f"SUCCESS: {filename}")
