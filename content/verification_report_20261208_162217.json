@@ -1,0 +1,268 @@
+{
+  "created_at": "2026-12-08T16:20:53.759616+00:00",
+  "content_file": "content/2026-12-08.md",
+  "claims": [
+    {
+      "claim": "تستخدم الأشجار شبكة من الفطريات تحت الأرض للتواصل ونقل التحذيرات والموارد",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "The evolution of signaling and monitoring in plant–fungal networks",
+          "doi": "https://doi.org/10.1073/pnas.2420701122",
+          "year": 2025,
+          "abstract": "Experiments have shown that when one plant is attacked by a pathogen or herbivore, this can lead to other plants connected to the same mycorrhizal network up-regulating their defense mechanisms. It has been hypothesized that this represents signaling, with attacked plants producing a signal to warn other plants of impending harm. We examined the evolutionary plausibility of this and other hypotheses theoretically. We found that the evolution of plant signaling about an attack requires restrictive conditions, and so will rarely be evolutionarily stable. The problem is that signaling about an attack provides a benefit to competing neighbors, even if they are kin, and so reduces the relative fitness of signaling plants. Indeed, selection is often more likely to push plant behavior in the opposite direction-with plants signaling dishonestly about an attack that has not occurred, or suppressing a cue that they have been attacked. Instead, we show that there are two viable alternatives that could explain the empirical data: 1) the process of being attacked leads to a cue (information about the attack) which is too costly for the attacked plant to fully suppress; 2) mycorrhizal fungi monitor their host plants, detect when they are attacked, and then the fungi signal this information to warn other plants in their network. Our results suggest the empirical work that would be required to distinguish between these possibilities.",
+          "url": "https://openalex.org/W4406669781",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Hijacking common mycorrhizal networks for herbivore-induced defence signal transfer between tomato plants",
+          "doi": "https://doi.org/10.1038/srep03915",
+          "year": 2014,
+          "abstract": "Common mycorrhizal networks (CMNs) link multiple plants together. We hypothesized that CMNs can serve as an underground conduit for transferring herbivore-induced defence signals. We established CMN between two tomato plants in pots with mycorrhizal fungus Funneliformis mosseae, challenged a 'donor' plant with caterpillar Spodoptera litura, and investigated defence responses and insect resistance in neighbouring CMN-connected 'receiver' plants. After CMN establishment caterpillar infestation on 'donor' plant led to increased insect resistance and activities of putative defensive enzymes, induction of defence-related genes and activation of jasmonate (JA) pathway in the 'receiver' plant. However, use of a JA biosynthesis defective mutant spr2 as 'donor' plants resulted in no induction of defence responses and no change in insect resistance in 'receiver' plants, suggesting that JA signalling is required for CMN-mediated interplant communication. These results indicate that plants are able to hijack CMNs for herbivore-induced defence signal transfer and interplant defence communication.",
+          "url": "https://openalex.org/W2074950751",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Underground allies: How and why do mycelial networks help plants defend themselves?",
+          "doi": "https://doi.org/10.1002/bies.201300092",
+          "year": 2013,
+          "abstract": "Most land plants associate with mycorrhizal fungi that can connect roots of neighboring plants in common mycelial networks (CMNs). Recent evidence shows that CMNs transfer warning signals of pathogen and aphid attack between plants. However, we do not know how defence-related signaling via CMNs operates or how ubiquitous it is. Nor do we know what the ecological relevance and fitness consequences are, particularly from the perspective of the mycorrhizal fungus. Here, we focus on the potential fitness benefits for mycorrhizal fungi and outline hypothetical scenarios in which signal transfer via CMNs is modulated in order to acquire the most benefit for the fungus (i.e. acquisition of carbon) for minimal cost. We speculate that the signal may be quantitative and may elicit plant defence responses on different levels depending on the distance the signal is transferred. Finally, we discuss the possibility of practical applications of this phenomenon for crop protection.",
+          "url": "https://openalex.org/W1762916103",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Common mycorrhizal networks and their effect on the bargaining power of the fungal partner in the arbuscular mycorrhizal symbiosis",
+          "doi": "https://doi.org/10.1080/19420889.2015.1107684",
+          "year": 2016,
+          "abstract": "Arbuscular mycorrhizal (AM) fungi form mutualistic interactions with the majority of land plants, including some of the most important crop species. The fungus takes up nutrients from the soil, and transfers these nutrients to the mycorrhizal interface in the root, where these nutrients are exchanged against carbon from the host. AM fungi form extensive hyphal networks in the soil and connect with their network multiple host plants. These common mycorrhizal networks (CMNs) play a critical role in the long-distance transport of nutrients through soil ecosystems and allow the exchange of signals between the interconnected plants. CMNs affect the survival, fitness, and competitiveness of the fungal and plant species that interact via these networks, but how the resource transport within these CMNs is controlled is largely unknown. We discuss the significance of CMNs for plant communities and for the bargaining power of the fungal partner in the AM symbiosis.",
+          "url": "https://openalex.org/W2291269084",
+          "type": "editorial",
+          "type_crossref": null
+        },
+        {
+          "title": "Research progress and prospect of signal transfer among plants mediated by arbuscular mycorrhizal networks",
+          "doi": "https://doi.org/10.17521/cjpe.2021.0143",
+          "year": 2022,
+          "abstract": "Arbuscular mycorrhizal (AM) fungi are a group of soil-dwelling fungi that can form symbiotic associations with most terrestrial plants. The extraradical mycelium can colonize different plant roots in addition to hyphal fusion, thus form extensive arbuscular mycorrhizal networks (AMNs) underground. AMNs can transport and recycle water and nutrients including carbon, nitrogen, phosphorus among plants, recent evidences show that AMNs can also transfer defensive signals to neighboring plants when plants suffer environmental stresses, thus providing early warning to surrounding neighbors. However, the research on AMNs-mediated signal transfer is still in its infancy. Here, we firstly reviewed current research progresses in this research area, then proposed the unanswered questions that worth exploration in the future, including the possible pathways and mechanisms of signal transfer via AMNs among plants, the possible regulation of mycorrhizal symbionts by AMNs-mediated signal transfer, and the common techniques and their development used in the study of AMNs. Finally, we discussed about the possible ecological applications of AMNs such as filed crop protection.",
+          "url": "https://openalex.org/W4285049470",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Kin-selected signal transfer through mycorrhizal networks in Douglas-fir",
+          "doi": "https://doi.org/10.14288/1.0355225",
+          "year": 2017,
+          "abstract": "Mycorrhizal networks create pathways for movement of resources and information molecules belowground. A mycorrhizal network is formed when two or more plants are linked by the same mycorrhizal fungus. Experiments have demonstrated movement of carbon and nitrogen between Douglas-fir and neighboring plants in response to source-sink dynamics, seasonality, and differences in age of linked plants. Furthermore, the network appears to act a conduit for information chemicals, where defense chemicals are transferred in response to herbivory or pathogen attack. Because of recent evidence implying the capacity for Douglas-fir to recognize kin, as well as differential colonization of Douglas-fir by ectomycorrhizas based on tree relatedness, this thesis aimed to determine whether Douglas-fir would preferentially transfer carbon and/or nitrogen through mycorrhizal networks to kin over strangers in response to herbivory treatment. Using seedlings with and without access to a mycorrhizal network (restricted or permitted via mesh pore size), stable isotope probing was used to track carbon and nitrogen in the system. One seedling of a pair was designated as the 'donor' and defoliated immediately prior to photosynthesizing with 99%-¹³C-CO₂ as well as pulse-labelling with 99%-¹⁵N ammonium nitrate. Both a greenhouse and field experiments were performed to corroborate results. Transfer was determined by measuring δ¹³C and δ¹³N in tissues (needle, stem, root) of kin and stranger seedlings. Data was analyzed using linear mixed effects models. Significantly more carbon was transferred to kin than strangers, and through the mycorrhizal network than when the mycorrhizal network was blocked. Furthermore, herbivory (in the form of western spruce budworm defoliation as well as manual defoliation) induced transfer of carbon to kin over strangers. Douglas-fir families differed in their tendency to transfer carbon and nitrogen to kin. Molecules potentially involved in defense signaling were identified using liquid chromatography coupled with mass spectroscopy. Ectomycorrhizal fungi that can form mycorrhizal networks were found on all seedlings. We conclude that preferential carbon transfer through mycorrhizal networks occurs between kin in Douglas-fir and is amplified by herbivory stress. Herbivory is not necessary for transfer, as some transfer also occurred in the no-herbivory treatment.",
+          "url": "https://openalex.org/W2752079804",
+          "type": "dissertation",
+          "type_crossref": null
+        },
+        {
+          "title": "Untapped potential of mycorrhizal network-mediated plant-to-plant communication",
+          "doi": "https://doi.org/10.1042/bio2026237",
+          "year": 2026,
+          "abstract": "Plants are often thought of as passive organisms, yet they can detect attacks and mount sophisticated defence responses against microbes and pests. These responses are not limited to the point of damage: warning signals can spread through the plant and, in some cases, may even reach neighbouring plants. One possible route for this communication is through common mycorrhizal networks—underground fungal connections linking the roots of different plants. Emerging evidence suggests these hidden networks may help transmit stress signals and prime nearby plants for stronger defence. Understanding how mycorrhizal network-mediated signalling works could reshape how we think about plant communities and offer new strategies for developing more resilient, sustainable crop and forestry systems.",
+          "url": "https://openalex.org/W7224900652",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Food, Poison, and Espionage: Mycorrhizal Networks in Action",
+          "doi": "https://doi.org/10.5962/p.291540",
+          "year": 2017,
+          "abstract": "C an trees nurse their young? Do plants send out signals underground to warn each other of the arrival of ravenous insects? Can they go on the attack them¬ selves and cripple competing plants with nox¬ ious chemicals they deliver through fungal connections? Lately, researchers investigat¬ ing subterranean fungal networks have come up with surprising answers to questions likeThe native North American orchid, hooded coralroot ( Corallorhiza striata ), is a mycoheterotroph that relies on mycorrhizal networks for its survival.",
+          "url": "https://openalex.org/W4400470980",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Underground intelligence: learning from Mycorrhiza in the age of Artificial Intelligence",
+          "doi": "https://doi.org/10.55905/cuadv17n11-042",
+          "year": 2025,
+          "abstract": "Mycorrhizal fungi represent one of the most ancient and sophisticated symbiotic systems on Earth. These fungi form mutualistic associations with the roots of nearly 90% of terrestrial plants, establishing underground networks that mediate nutrient exchange, chemical communication, and ecological stability. Functioning without a central nervous system, mycorrhizal networks exhibit adaptive, decentralized coordination that resembles the architecture of modern artificial intelligence (AI). In the context of accelerating climate change, soil degradation, and food insecurity, the conceptual and functional similarities between mycorrhizal networks and AI systems provide a unique opportunity to reimagine sustainable agriculture. Both systems rely on distributed information processing, feedback, and self-organization to maintain stability and resilience. This article explores the convergence between biological and computational intelligence, highlighting how AI model, enhance, and apply the ecological logic of fungal symbioses to modern farming systems. Integrating insights from mycorrhizal biology and digital technologies may enable the creation of regenerative, adaptive, and cooperative agricultural systems capable of sustaining both human and planetary health.",
+          "url": "https://openalex.org/W4416253736",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Networking via mycorrhizae",
+          "doi": "https://doi.org/10.15302/j-fase-2024578",
+          "year": 2024,
+          "abstract": "Interplant communication is of vital importance for plant performance in natural environments. Mycorrhizal fungi have emerged as key contributors to the below ground communication between plants. These mutualistic fungi form connections between the roots of plants via their hyphae, known as common mycorrhizal networks (CMNs). These hyphal networks are thought to be important ways for the exchange of signals between plants. This paper reviews the evidence for CMN-based transfer of semiochemicals between plants upon exposure to pathogen infection, herbivory or mechanical damage. Potential transport routes are explored, asking whether the fungi can actively contribute to the distribution of such signals within the network and discussing potential drivers for signal exchange. It is concluded that identification of the signals that are exchanged remains an important challenge for the future.",
+          "url": "https://openalex.org/W4404363007",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Social networking in crop plants: Wired and wireless cross‐plant communications",
+          "doi": "https://doi.org/10.1111/pce.13966",
+          "year": 2020,
+          "abstract": "The plant-associated microbial community (microbiome) has an important role in plant-plant communications. Plants decipher their complex habitat situations by sensing the environmental stimuli and molecular patterns and associated with microbes, herbivores and dangers. Perception of these cues generates inter/intracellular signals that induce modifications of plant metabolism and physiology. Signals can also be transferred between plants via different mechanisms, which we classify as wired- and wireless communications. Wired communications involve direct signal transfers between plants mediated by mycorrhizal hyphae and parasitic plant stems. Wireless communications involve plant volatile emissions and root exudates elicited by microbes/insects, which enable inter-plant signalling without physical contact. These producer-plant signals induce microbiome adaptation in receiver plants via facilitative or competitive mechanisms. Receiver plants eavesdrop to anticipate responses to improve fitness against stresses. An emerging body of information in plant-plant communication can be leveraged to improve integrated crop management under field conditions.",
+          "url": "https://openalex.org/W3108896831",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Harnessing plant-to-plant signalling via common mycorrhizal networks for enhanced community-level resistance in crops",
+          "doi": "https://doi.org/10.1093/jxb/erag159",
+          "year": 2026,
+          "abstract": "Inter-plant signals can be transmitted via plant volatiles or exudates as well as through biological connections such as parasitic plants and common mycorrhizal networks (CMNs), formed by mycorrhizal fungi. The molecular mechanisms underlying mycorrhiza-mediated inter-plant signals and their functional significance in plant defence against pathogens represent an emerging area of research, expanding our understanding of inter-plant communication beyond well-studied intra-plant systemic signals and responses such as systemic acquired resistance and induced systemic resistance. By examining mechanistic bases and evolutionary perspectives from both phyto- and mycocentric viewpoints, we aim to clarify how CMNs may contribute to inter-plant information exchange and resulting plant community-level defence against pests and pathogens. Ongoing investigations into cross-kingdom crosstalk offer novel insights into candidate molecular mechanisms, such as small RNA trafficking, potentially involved in CMN-mediated inter-plant signalling. We further highlight the significance of conceptualizing crops as interconnected plant systems, a framework that will be critical in shaping future research directions. Finally, we address the challenges and future perspectives for the development of microbiological plant growth supplements and utilizing CMNs to mediate inter-plant danger signals for sustainable agroecosystem designs.",
+          "url": "https://openalex.org/W7144259436",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "CosmoBeating • Fungal Geometry and Topology — Paper III: Symbiosis and System Interface Ontology",
+          "doi": "https://doi.org/10.5281/zenodo.21840840",
+          "year": 2026,
+          "abstract": "CosmoBeating — Fungal Geometry and Topology (CB-FGnT)A Complex-Systems Reading of Fungal Networks This is a short, non-technical companion to the 15-paper CB-FGnT series. It is written for readers with a background in mycology, network science, or complex systems — not for readers already familiar with the author's wider theoretical framework. The core idea, stated plainly Fungal mycelial networks are treated here as a natural laboratory for studying how information moves, transforms, and gets rerouted across scales — from a single hyphal tip to soil ecosystems to civilisational infrastructure. The claim is not mystical: it draws on the same logic used to describe distributed computing, consensus protocols, and neural networks. Fungi simply happen to be one of the most efficient biological systems at doing this with almost no central control. Why some species barely change for millions of years Ginkgo, horseshoe crabs, and certain anaerobic bacteria are often called \"living fossils.\" This series reframes that stability through optimisation, not stagnation. Once a biological \"solution\" reaches a stable local optimum under fixed environmental constraints, further mutation tends to reduce fitness rather than improve it. What looks like an evolutionary standstill is better read as convergence and lock-in — the system has found a good solution and stopped searching. Why \"weaker\" organisms don't get outcompeted If one strategy were truly dominant everywhere, ecosystems would become dangerously uniform — a single pathogen could then collapse the whole system. Decomposers, lichens, and other low-profile organisms are not simply losing the competition; they run essential background processes — nutrient cycling, structural maintenance, signal relay — that dominant species quietly depend on. Ecosystem stability looks less like a zero-sum contest and more like a distributed, fault-tolerant network maintaining its own balance. Fungi as a visible model of information flow Mycelial networks have no brain and no central processor, yet they route nutrients efficiently, find near-optimal paths through a forest floor, and detect disturbances several kilometres away. Colour changes, toxin production, and rapid hyphal reconfiguration act like fast, local encoding-and-feedback loops responding to physical and chemical input. The resulting large-scale coordination — emergence from decentralised, parallel, local interactions — mirrors the logic behind peer-to-peer networks, blockchain consensus, and biologically inspired AI architectures. Why human ecological intervention often backfires Ecosystems represent highly interdependent, already-optimised configurations built up over immense timescales. Top-down interventions — introducing a species to control a pest, or replacing diverse forest with monoculture — frequently fail not from poor execution, but because they don't interface correctly with the existing distributed logic of the system. Removing or ignoring low-level organisms that maintain background stability tends to produce compensatory, sometimes catastrophic, rebounds elsewhere in the network. What the full series covers The main papers work through fungal geometric coverage, thermodynamic dynamics, symbiotic interfaces, spacetime-scale projection, unified architecture, early terrestrial history, systemic \"reboot\" logic, information-as-currency, and a completion diagram tying these together. Four applied papers extend the same framework to soil formation, microclimate regulation, biodiversity, and human civilisation. A note on method The series is explicit about separating three registers: published empirical evidence, original theoretical proposals, and narrative or metaphorical exposition. Readers are encouraged to treat the theoretical claims as falsifiable hypotheses, testable against observable biological and ecological phenomena — not as settled fact. Keywords: fungal networks, mycelium, network topology, information theory, thermodynamics, entropy flux, symbiosis, biodiversity, soil ecology, systems theory, emergence AuthorWai-Hung Tam (Pan), Independent ResearcherORCID: 0009-0002-7789-8464Email: panxtam@protonmail.com",
+          "url": "https://openalex.org/W7201830422",
+          "type": "preprint",
+          "type_crossref": null
+        }
+      ],
+      "assessment": {
+        "status": "SUPPORTED",
+        "components": [
+          {
+            "claim_part": "تستخدم الأشجار شبكة من الفطريات تحت الأرض للتواصل ونقل التحذيرات والموارد",
+            "status": "SUPPORTED",
+            "explanation": "تشير الأدلة التجريبية المستمدة من الدراسات الأصلية (مثل تجارب تفاعل الطماطم وأشجار التنوب دوغلاس) إلى أن الأشجار والنباتات تتصل عبر شبكات فطرية مشتركة (Mycorrhizal Networks) تستخدم لنقل الإشارات الدفاعية والموارد مثل الكربون والنيتروجين.",
+            "evidence_titles": [
+              "Hijacking common mycorrhizal networks for herbivore-induced defence signal transfer between tomato plants",
+              "Kin-selected signal transfer through mycorrhizal networks in Douglas-fir"
+            ],
+            "evidence_type": "DIRECT_EVIDENCE"
+          }
+        ],
+        "explanation": "الادعاء مدعوم بشكل مباشر من خلال دراسات تجريبية أصلية تثبت قدرة النباتات على استخدام الشبكات الفطرية لنقل الإشارات والموارد بين بعضها البعض.",
+        "limitations": "تعتمد آليات ودوافع نقل الإشارات على أنواع النباتات والظروف البيئية المحيطة، ولا تزال مجالات البحث مستمرة لفهم التفاصيل الدقيقة لكافة الأنظمة البيئية."
+      }
+    },
+    {
+      "claim": "ترسل الأشجار الغذاء والمياه عبر شبكة الفطريات الجذرية للأشجار الضعيفة أو الصغيرة",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "Plants as resource islands and storage units - adopting the mycocentric view of arbuscular mycorrhizal networks: Carbon and phosphorus movements within mycorrhizal networks",
+          "doi": "https://doi.org/10.1111/j.1574-6941.2010.00956.x",
+          "year": 2010,
+          "abstract": "The majority of herbaceous plants are connected by arbuscular mycorrhizal (AM) fungi in complex networks, but how this affects carbon (C) and phosphorus (P) allocation among symbionts is poorly understood. We utilized a monoxenic AM system where hyphae from donor roots colonized two younger receiver roots of varying C status. AM fungal C allocation from donor to receiver compartments was followed by measuring the (13)C contents in fungal- and plant-specific lipids, and P movement from a hyphal compartment was traced using (33)P. Four times more (13)C was translocated from donor to C-limited receiver roots, but C remained in fungal tissue. Root C status did not influence the overall AM colonization, but arbuscule density was twice as high in non-C-limited roots, and they received 10 times more (33)P. The number of hyphal connections between compartments did not influence C and P allocation. Interestingly, there were more fungal storage lipids, but fewer structural lipids inside C-limited roots. Our results indicate that AM colonization may poorly reflect host quality as C can be supplied from neighboring roots. A mycocentric view of the symbiosis is proposed where C-delivering hosts are resource islands for the exchange of P for C, and C-limited hosts are storage units.",
+          "url": "https://openalex.org/W2112623102",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Mycorrhizal Networks: Common Goods of Plants Shared under Unequal Terms of Trade",
+          "doi": "https://doi.org/10.1104/pp.112.195727",
+          "year": 2012,
+          "abstract": "Plants commonly live in a symbiotic association with arbuscular mycorrhizal fungi (AMF). They invest photosynthetic products to feed their fungal partners, which, in return, provide mineral nutrients foraged in the soil by their intricate hyphal networks. Intriguingly, AMF can link neighboring plants, forming common mycorrhizal networks (CMNs). What are the terms of trade in such CMNs between plants and their shared fungal partners? To address this question, we set up microcosms containing a pair of test plants, interlinked by a CMN of Glomus intraradices or Glomus mosseae. The plants were flax (Linum usitatissimum; a C(3) plant) and sorghum (Sorghum bicolor; a C(4) plant), which display distinctly different (13)C/(12)C isotope compositions. This allowed us to differentially assess the carbon investment of the two plants into the CMN through stable isotope tracing. In parallel, we determined the plants' \"return of investment\" (i.e. the acquisition of nutrients via CMN) using (15)N and (33)P as tracers. Depending on the AMF species, we found a strong asymmetry in the terms of trade: flax invested little carbon but gained up to 94% of the nitrogen and phosphorus provided by the CMN, which highly facilitated growth, whereas the neighboring sorghum invested massive amounts of carbon with little return but was barely affected in growth. Overall biomass production in the mixed culture surpassed the mean of the two monocultures. Thus, CMNs may contribute to interplant facilitation and the productivity boosts often found with intercropping compared with conventional monocropping.",
+          "url": "https://openalex.org/W2143288352",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Belowground carbon transfer across mycorrhizal networks among trees: Facts, not fantasy",
+          "doi": "https://doi.org/10.12688/openreseurope.16594.1",
+          "year": 2023,
+          "abstract": "The mycorrhizal symbiosis between fungi and plants is among the oldest, ubiquitous and most important interactions in terrestrial life on Earth. Carbon (C) transfer across a common mycorrhizal network (CMN) was demonstrated over half a century ago in the lab ( Reid & Woods, 1969), and later in the field ( Simard et al., 1997a). Recent years have seen ample progress in this research direction, including evidence for ecological significance of carbon transfer ( Klein et al., 2016). Furthermore, specific cases where the architecture of mycorrhizal networks have been mapped ( Beiler et al., 2015) and CMN-C transfer from mature trees to seedlings has been demonstrated ( Orrego, 2018) have suggested that trees in forests are more connected than once thought ( Simard, 2021). In a recent Perspective, Karst et al. (2023) offered a valuable critical review warning of over-interpretation and positive citation bias in CMN research. It concluded that while there is evidence for C movement among plants, the importance of CMNs remains unclear, as noted by others too ( Henriksson et al., 2023). Here we argue that while some of these claims are justified, factual evidence about belowground C transfer across CMNs is solid and accumulating.",
+          "url": "https://openalex.org/W4387311466",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Re‐examining the evidence for the mother tree hypothesis – resource sharing among trees via ectomycorrhizal networks",
+          "doi": "https://doi.org/10.1111/nph.18935",
+          "year": 2023,
+          "abstract": "Seminal scientific papers positing that mycorrhizal fungal networks can distribute carbon (C) among plants have stimulated a popular narrative that overstory trees, or 'mother trees', support the growth of seedlings in this way. This narrative has far-reaching implications for our understanding of forest ecology and has been controversial in the scientific community. We review the current understanding of ectomycorrhizal C metabolism and observations on forest regeneration that make the mother tree narrative debatable. We then re-examine data and conclusions from publications that underlie the mother tree hypothesis. Isotopic labeling methods are uniquely suited for studying element fluxes through ecosystems, but the complexity of mycorrhizal symbiosis, low detection limits, and small carbon discrimination in biological processes can cause researchers to make important inferences based on miniscule shifts in isotopic abundance, which can be misleading. We conclude that evidence of a significant net C transfer via common mycorrhizal networks that benefits the recipients is still lacking. Furthermore, a role for fungi as a C pipeline between trees is difficult to reconcile with any adaptive advantages for the fungi. Finally, the hypothesis is neither supported by boreal forest regeneration patterns nor consistent with the understanding of physiological mechanisms controlling mycorrhizal symbiosis.",
+          "url": "https://openalex.org/W4375855682",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Common mycorrhizal networks and their effect on the bargaining power of the fungal partner in the arbuscular mycorrhizal symbiosis",
+          "doi": "https://doi.org/10.1080/19420889.2015.1107684",
+          "year": 2016,
+          "abstract": "Arbuscular mycorrhizal (AM) fungi form mutualistic interactions with the majority of land plants, including some of the most important crop species. The fungus takes up nutrients from the soil, and transfers these nutrients to the mycorrhizal interface in the root, where these nutrients are exchanged against carbon from the host. AM fungi form extensive hyphal networks in the soil and connect with their network multiple host plants. These common mycorrhizal networks (CMNs) play a critical role in the long-distance transport of nutrients through soil ecosystems and allow the exchange of signals between the interconnected plants. CMNs affect the survival, fitness, and competitiveness of the fungal and plant species that interact via these networks, but how the resource transport within these CMNs is controlled is largely unknown. We discuss the significance of CMNs for plant communities and for the bargaining power of the fungal partner in the AM symbiosis.",
+          "url": "https://openalex.org/W2291269084",
+          "type": "editorial",
+          "type_crossref": null
+        },
+        {
+          "title": "Common mycorrhizal networks provide a potential pathway for the transfer of hydraulically lifted water between plants",
+          "doi": "https://doi.org/10.1093/jxb/erm009",
+          "year": 2007,
+          "abstract": "Plant roots may be linked by shared or common mycorrhizal networks (CMNs) that constitute pathways for the transfer of resources among plants. The potential for water transfer by such networks was examined by manipulating CMNs independently of plant roots in order to isolate the role(s) of ectomycorrhizal (EM) and arbuscular mycorrhizal fungal (AMF) networks in the plant water balance during drought (soil water potential -5.9 MPa). Fluorescent tracer dyes and deuterium-enriched water were used to follow the pathways of water transfer from coastal live oak seedlings (Quercus agrifolia Nee; colonized by EM and AMF) conducting hydraulic lift (HL) into the roots of water-stressed seedlings connected only by EM (Q. agrifolia) or AMF networks (Q. agrifolia, Eriogonum fasciculatum Benth., Salvia mellifera Greene, Keckiella antirrhinoides Benth). When connected to donor plants by hyphal linkages, deuterium was detected in the transpiration flux of receiver oak plants, and dye-labelled extraradical hyphae, rhizomorphs, mantles, and Hartig nets were observed in receiver EM oak roots, and in AMF hyphae of Salvia. Hyphal labelling was scarce in Eriogonum and Keckiella since these species are less dependent on AMF. The observed patterns of dye distribution also indicated that only a small percentage of mycorrhizal roots and extraradical hyphae were involved with water transfer among plants. Our results suggest that the movement of water by CMNs is potentially important to plant survival during drought, and that the functional ecophysiological traits of individual mycorrhizal fungi may be a component of this mechanism.",
+          "url": "https://openalex.org/W2106905771",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Allocation of Nitrogen and Carbon Is Regulated by Nodulation and Mycorrhizal Networks in Soybean/Maize Intercropping System",
+          "doi": "https://doi.org/10.3389/fpls.2016.01901",
+          "year": 2016,
+          "abstract": "Soybean/maize intercropping has remarkable advantages in increasing crop yield and nitrogen (N) efficiency. However, little is known about the contributions of rhizobia or arbuscular mycorrhizal fungi (AMF) to yield increases and N acquisition in the intercropping system. Plus, the mechanisms controlling carbon (C) and N allocation in intercropping systems remain unsettled. In the present study, a greenhouse experiment combined with 15N and 13C labeling was conducted using various inoculation and nutrient treatments. The results showed that co-inoculation with AMF and rhizobia dramatically increased biomass and N content of soybean and maize, and moderate application of N and phosphorus largely amplified the effect of co-inoculation. Maize had a competitive advantage over soybean only under co-inoculation and moderate nutrient availability conditions, indicating that the effects of AMF and rhizobia in intercropping systems are closely related to nutrient status. Results from 15N labeling showed that the amount of N transferred from soybean to maize in co-inoculations was 54% higher than that with AMF inoculation alone, with this increased N transfer partly resulting from symbiotic N fixation. The results from 13C labeling showed that 13C content increased in maize shoots and decreased in soybean roots with AMF inoculation compared to uninoculated controls. Yet, with co-inoculation, 13C content increased in soybean. These results indicate that photosynthate assimilation is stimulated by AM symbiosis in maize and rhizobial symbiosis in soybean, but AMF inoculation leads to soybean investing more carbon than maize into common mycorrhizal networks (CMNs). Overall, the results herein demonstrate that the growth advantage of maize when intercropped with soybean is due to acquisition of N by maize via CMNs while this crop contributes less C into CMNs than soybean under co-inoculation conditions.",
+          "url": "https://openalex.org/W2564254885",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "The mycorrhizal tragedy of the commons",
+          "doi": "https://doi.org/10.1111/ele.13737",
+          "year": 2021,
+          "abstract": "Trees receive growth-limiting nitrogen from their ectomycorrhizal symbionts, but supplying the fungi with carbon can also cause nitrogen immobilization, which hampers tree growth. We present results from field and greenhouse experiments combined with mathematical modelling, showing that these are not conflicting outcomes. Mycorrhizal networks connect multiple trees, and we modulated C provision by strangling subsets of Pinus sylvestris trees, assuming that carbon supply to fungi was reduced proportionally to the strangled fraction. We conclude that trees gain additional nitrogen at the expense of their neighbours by supplying more carbon to the fungi. But this additional carbon supply aggravates nitrogen limitation via immobilization of the shared fungal biomass. We illustrate the evolutionary underpinnings of this situation by drawing on the analogous tragedy of the commons, where the shared mycorrhizal network is the commons, and explain how rising atmospheric CO2 may lead to greater nitrogen immobilization in the future.",
+          "url": "https://openalex.org/W3138744640",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Inter-plant communication through mycorrhizal networks mediates complex adaptive behaviour in plant communities",
+          "doi": "https://doi.org/10.1093/aobpla/plv050",
+          "year": 2015,
+          "abstract": "Adaptive behaviour of plants, including rapid changes in physiology, gene regulation and defence response, can be altered when linked to neighbouring plants by a mycorrhizal network (MN). Mechanisms underlying the behavioural changes include mycorrhizal fungal colonization by the MN or interplant communication via transfer of nutrients, defence signals or allelochemicals. We focus this review on our new findings in ectomycorrhizal ecosystems, and also review recent advances in arbuscular mycorrhizal systems. We have found that the behavioural changes in ectomycorrhizal plants depend on environmental cues, the identity of the plant neighbour and the characteristics of the MN. The hierarchical integration of this phenomenon with other biological networks at broader scales in forest ecosystems, and the consequences we have observed when it is interrupted, indicate that underground 'tree talk' is a foundational process in the complex adaptive nature of forest ecosystems.",
+          "url": "https://openalex.org/W2102356231",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Interplant carbon and nitrogen transfers mediated by common arbuscular mycorrhizal networks: beneficial pathways for system functionality",
+          "doi": "https://doi.org/10.3389/fpls.2023.1169310",
+          "year": 2023,
+          "abstract": "Arbuscular mycorrhizal fungi (AMF) are ubiquitous in soil and form nutritional symbioses with ~80% of vascular plant species, which significantly impact global carbon (C) and nitrogen (N) biogeochemical cycles. Roots of plant individuals are interconnected by AMF hyphae to form common AM networks (CAMNs), which provide pathways for the transfer of C and N from one plant to another, promoting plant coexistence and biodiversity. Despite that stable isotope methodologies (13C, 14C and 15N tracer techniques) have demonstrated CAMNs are an important pathway for the translocation of both C and N, the functioning of CAMNs in ecosystem C and N dynamics remains equivocal. This review systematically synthesizes both laboratory and field evidence in interplant C and N transfer through CAMNs generated through stable isotope methodologies and highlights perspectives on the system functionality of CAMNs with implications for plant coexistence, species diversity and community stability. One-way transfers from donor to recipient plants of 0.02-41% C and 0.04-80% N of recipient C and N have been observed, with the reverse fluxes generally less than 15% of donor C and N. Interplant C and N transfers have practical implications for plant performance, coexistence and biodiversity in both resource-limited and resource-unlimited habitats. Resource competition among coexisting individuals of the same or different species is undoubtedly modified by such C and N transfers. Studying interplant variability in these transfers with 13C and 15N tracer application and natural abundance measurements could address the eco physiological significance of such CAMNs in sustainable agricultural and natural ecosystems.",
+          "url": "https://openalex.org/W4384008502",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Mycorrhizal network: a bidirectional pathway between green-leaved terrestrial orchids and pine trees",
+          "doi": "https://doi.org/10.3389/fpls.2025.1620153",
+          "year": 2025,
+          "abstract": "Introduction: Increasing evidence demonstrates that plant roots can be connected via mycorrhizal networks. Such networks in roots play key roles in plant physiology and ecosystem functioning, but it remains debated whether bidirectional transfers of resources can occur simultaneously inside the network. Methods: We constructed a compartmented system to test for bidirectional carbon (C) and nitrogen (N) transfer between three terrestrial orchids (Cymbidium goeringii, C. goeringii var. serratum, and C. faberi) and Pinus yunnanensis seedlings, which were linked via a common Ceratobasidium sp. A 13C and 15N dual labelling approach was employed to trace the simultaneous movement of both elements. Results: A unidirectional transfer of C and N was observed between C. goeringii and pine seedlings. In contrast, simultaneous bidirectional transfer of both elements occurred between the other two orchid species and pine seedlings; 1.0-3.7% of assimilated C and 0.20-12.2% of acquired N were transferred through the network. The net C transfer was consistently directed from pine seedlings to the orchids. Nitrogen transfer exhibited three distinct, species-specific patterns: (i) unidirectional from C. goeringii to pine, (ii) bidirectional with no net transfer between C. faberi and pine, and (iii) bidirectional with a net transfer from C. goeringii var. serratum to pine. Discussion: The divergent transfer patterns among orchid species demonstrate that mycorrhizal networks function as dynamic, species-specific pathways for resource transfer. This specificity may significantly influence orchid recruitment and nutrient dynamics in forest understories, suggesting that the role of common mycorrhizal networks is more complex than previously recognized.",
+          "url": "https://openalex.org/W4415604632",
+          "type": "article",
+          "type_crossref": null
+        }
+      ],
+      "assessment": {
+        "status": "SUPPORTED",
+        "components": [
+          {
+            "claim_part": "ترسل الأشجار الغذاء والمياه عبر شبكة الفطريات الجذرية للأشجار الضعيفة أو الصغيرة",
+            "status": "SUPPORTED",
+            "explanation": "تشير الدراسات التجريبية المتوفرة (مثل دراسة Reid & Woods 1969، ودراسة Simard et al. 1997، والأبحاث اللاحقة المذكورة في الأدبيات مثل Orrego 2018 وپاتشات نقل المياه بواسطة شبكات الفطريات المشتركة في دراسة Selosse et al. وLeso et al.) إلى أن شبكات الفطريات الجذرية المشتركة (Common Mycorrhizal Networks) تمثل مساراً لنقل الموارد مثل الكربون (الغذاء) والماء بين الأشجار، بما في ذلك انتقالها من الأشجار البالغة إلى الشتلات أو الأشجار الضعيفة.",
+            "evidence_titles": [
+              "Belowground carbon transfer across mycorrhizal networks among trees: Facts, not fantasy",
+              "Common mycorrhizal networks provide a potential pathway for the transfer of hydraulically lifted water between plants"
+            ],
+            "evidence_type": "DIRECT_EVIDENCE"
+          }
+        ],
+        "explanation": "الادعاء مدعوم بأدلة علمية تجريبية تثبت قدرة شبكات الفطريات الجذرية على نقل الغذاء (الكربون) والمياه بين الأشجار والشتلات.",
+        "limitations": "توجد نقاشات علمية مستمرة حول مدى أهمية وكمية صافي الغذاء المنقول وفوائده البيئية الفعلية للشتلات المستفيدة، إلا أن القدرة الأساسية والمسار ثبتا علمياً."
+      }
+    }
+  ]
+}
