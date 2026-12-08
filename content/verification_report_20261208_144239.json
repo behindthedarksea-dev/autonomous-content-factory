@@ -1,0 +1,68 @@
+{
+  "created_at": "2026-12-08T14:40:58.049158+00:00",
+  "content_file": "content/2026-12-08.md",
+  "claims": [
+    {
+      "claim": "شجرة النخيل الساشية (Socratea exorrhiza) تُعرف شعبياً بالنخيل الماشي وتمتلك جذوراً فريدة تشبه الأقدام",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "Socratea exorrhiza: The Walking Palm",
+          "doi": "https://doi.org/10.5479/si.26880847",
+          "year": 2024,
+          "abstract": "Socratea exorrhiza (Mart.) H.Wendl, the Walking Palm, is a midsize palm with stilt roots. It is moderately common on Barro Colorado Island (BCI) but has declined steeply in abundance over recent decades. In this chapter, we review previous research on S. exorrhiza (also Socratea durissima H.Wendl., Iriartea exorrhiza Mart.) at BCI and nearby sites, discussing its morphology and physiology, biomass allometries, population dynamics, and interactions with other species. We provide new height and biomass allometry equations and new calculations for the standing biomass of this spe?cies on the BCI 50-ha Forest Dynamics Plot from 1982 to 2015. We close by recommend?ing future research taking advantage of mapped plots on BCI to further investigate the decline in population on the BCI 50-ha plot and the “walking” attributed to these palms.",
+          "url": "https://openalex.org/W4405486100"
+        },
+        {
+          "title": "The function of stilt roots in the growth strategy of Socratea exorrhiza (Arecaceae) at two neotropical sites",
+          "doi": "https://doi.org/10.15517/rbt.v55i3-4.5955",
+          "year": 2007,
+          "abstract": "Arboreal palms have developed a variety of structural root modifications and systems to adapt to the harsh abiotic conditions of tropical rain forests. Stilt roots have been proposed to serve a number of functions including the facilitation of rapid vertical growth to the canopy and enhanced mechanical stability. To examine whether stilt roots provide these functions, we compared stilt root characteristics of the neotropical palm tree Socratea exorrhiza on sloped (>20 degrees) and flat locations at two lowland neotropical sites. S. exorrhiza (n=80 trees) did not demonstrate differences in number of roots, vertical stilt root height, root cone circumference, root cone volume, or location of roots as related to slope. However, we found positive relationships between allocation to vertical growth and stilt root architecture including root cone circumference, number of roots, and root cone volume. Accordingly, stilt roots may allow S. exorrhiza to increase height and maintain mechanical stability without having to concurrently invest in increased stem diameter and underground root structure. This strategy likely increases the species ability to rapidly exploit light gaps as compared to non-stilt root palms and may also enhance survival as mature trees approach the theoretical limits of their mechanical stability.",
+          "url": "https://openalex.org/W2138410456"
+        },
+        {
+          "title": "Allometric Models to Estimate Carbon Content in Arecaceae Based on Seven Species of Neotropical Palms",
+          "doi": "https://doi.org/10.3389/ffgc.2022.867912",
+          "year": 2022,
+          "abstract": "We present allometric models for estimating total carbon content and above ground carbon (AGC) for the Arecaceae family, and for seven abundant neotropical palm species: the canopy species Socratea exorrhiza(n= 10) and Iriartea deltoidea(n= 10), the sub-canopy palm Euterpe precatoria(n= 10), and the understory species Asterogyne martiana(n= 15),Prestoea decurrens(n= 10),Geonoma interrupta(n= 10), and Chamaedorea tepejilote(n= 22). Understanding the allometry of functional groups such as palms is critical for improving carbon stocks estimates in tropical forests and determining how allometric differences affect species functional diversity. The research was carried out in the tropical rainforests of the Caribbean slope of Costa Rica. We harvested 87 palms of a wide range of sizes, and separated them into roots, stems, and leaves, measured their fresh and dry biomass, and calculated their carbon content, tissue density, and dry mass fraction (dmf). Our general palm model estimating total carbon content based on these seven species and 87 samples accounted for 92% of the variation across species. We generated a similar model to estimate AGC and explained 91% of the variation. We compared our AGC model with two models used to estimate palm carbon content: Goodman et al. (2013) ’s and Chave et al. (2014) ’s models and found that all three converged on the estimation of AGC although our model was the most parsimonious because it achieved the same efficiency with only two variables, stem diameter and stem height. To improve the accuracy of allometric models we need to incorporate more species, a greater diversity of growth forms, a wider range of sizes, a larger sample size, and more diversity of habitats dominated by palms. Estimating carbon content using allometric approaches could benefit from more consistency in data collection across plant groups.",
+          "url": "https://openalex.org/W4285042243"
+        }
+      ],
+      "assessment": {
+        "status": "SUPPORTED",
+        "explanation": "تؤكد الأبحاث العلمية أن شجرة Socratea exorrhiza تُعرف بالفعل شعبياً باسم \"النخيل الماشي\" (Walking Palm) وتمتلك جذوراً دعامية فريدة (stilt roots) تشبه الأقدام أو الركائز.",
+        "supporting_papers": [
+          "Socratea exorrhiza: The Walking Palm",
+          "The function of stilt roots in the growth strategy of Socratea exorrhiza (Arecaceae) at two neotropical sites",
+          "Allometric Models to Estimate Carbon Content in Arecaceae Based on Seven Species of Neotropical Palms"
+        ],
+        "contradicting_papers": [],
+        "limitations": "تتناول الأبستمولوجيا والدراسات خصائص الجذور ووظائفها الهيكلية، بينما تبقى الأسطورة الشعبية حول قدرتها على \"المشي\" الفعلي موضع نقاش علمي."
+      }
+    },
+    {
+      "claim": "تنمو جذور جديدة لشجرة النخيل الساشية بحثاً عن التربة الأفضل أو الضوء بينما تتعفن الجذور القديمة ببطء",
+      "status": "UNVERIFIED",
+      "research_candidates": [],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "explanation": "No research abstracts were available.",
+        "supporting_papers": [],
+        "contradicting_papers": [],
+        "limitations": "No abstracts available for evaluation."
+      }
+    },
+    {
+      "claim": "تتحرك شجرة النخيل الساشية مسافة تصل إلى أمتار قليلة كل عام بحثاً عن الضوء باستخدام جذورها",
+      "status": "UNVERIFIED",
+      "research_candidates": [],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "explanation": "No research abstracts were available.",
+        "supporting_papers": [],
+        "contradicting_papers": [],
+        "limitations": "No abstracts available for evaluation."
+      }
+    }
+  ]
+}
