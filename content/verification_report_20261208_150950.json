@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-12-08T15:09:25.997603+00:00",
+  "content_file": "content/2026-12-08.md",
+  "claims": [
+    {
+      "claim": "الضغط في أعمق نقطة في المحيطات يعادل قوة وقوف عشرة أفيال على الجسم.",
+      "status": "UNVERIFIED",
+      "research_candidates": [],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "explanation": "No research abstracts were available.",
+        "supporting_papers": [],
+        "contradicting_papers": [],
+        "limitations": "No abstracts available for evaluation."
+      }
+    },
+    {
+      "claim": "الماء في أعمق نقطة في المحيطات لا ينضغط بسهولة لأن جزيئاته متقاربة إلى أقصى حد ممكن.",
+      "status": "UNVERIFIED",
+      "research_candidates": [],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "explanation": "No research abstracts were available.",
+        "supporting_papers": [],
+        "contradicting_papers": [],
+        "limitations": "No abstracts available for evaluation."
+      }
+    },
+    {
+      "claim": "الكائنات الحية في الأعماق لا تحتوي على غازات قابلة للانضغاط، بل تملأ أجسامها سوائل مساوية تماماً لضغط المحيط.",
+      "status": "UNVERIFIED",
+      "research_candidates": [],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "explanation": "No research abstracts were available.",
+        "supporting_papers": [],
+        "contradicting_papers": [],
+        "limitations": "No abstracts available for evaluation."
+      }
+    }
+  ]
+}
