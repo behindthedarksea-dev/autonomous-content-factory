@@ -83,15 +83,43 @@ CONTENT:
     return data.get("claims", [])
 
 
-def search_crossref(claim):
+
+def generate_search_query(claim):
+
+    client = genai.Client(api_key=API_KEY)
+
+    prompt = f"""
+Translate this Arabic scientific claim into a precise English
+academic search query.
+
+Requirements:
+- Preserve the scientific meaning.
+- Identify the main scientific concept.
+- Use standard scientific terminology.
+- Do not add facts that are not in the claim.
+- Return ONLY the English search query.
+- Maximum 20 words.
+
+Arabic claim:
+{claim}
+"""
+
+    result = client.interactions.create(
+        model="gemini-3.5-flash-lite",
+        input=prompt
+    )
+
+    return result.output_text.strip()
+
+
+def search_openalex(query):
 
     params = urllib.parse.urlencode({
-        "query.bibliographic": claim,
-        "rows": 5,
-        "select": "DOI,title,published,author,type"
+        "search": query,
+        "per-page": 5
     })
 
-    url = "https://api.crossref.org/works?" + params
+    url = "https://api.openalex.org/works?" + params
 
     request = urllib.request.Request(
         url,
@@ -101,29 +129,39 @@ def search_crossref(claim):
     )
 
     with urllib.request.urlopen(request, timeout=30) as response:
-        data = json.loads(
-            response.read().decode("utf-8")
-        )
+        data = json.loads(response.read().decode("utf-8"))
 
     results = []
 
-    for paper in data["message"]["items"]:
+    for paper in data.get("results", []):
 
-        title = paper.get("title", ["No title"])[0]
-        doi = paper.get("DOI")
+        title = paper.get("title") or "No title"
+        doi = paper.get("doi")
 
-        date_info = paper.get("published", {})
-        date_parts = date_info.get("date-parts", [[None]])
-        year = date_parts[0][0] if date_parts else None
+        abstract = ""
+        inverted_index = paper.get("abstract_inverted_index")
+
+        if inverted_index:
+            words = [""] * (
+                max(max(positions) for positions in inverted_index.values()) + 1
+            )
+
+            for word, positions in inverted_index.items():
+                for position in positions:
+                    words[position] = word
+
+            abstract = " ".join(words)
 
         results.append({
             "title": title,
             "doi": doi,
-            "year": year,
-            "url": f"https://doi.org/{doi}" if doi else None
+            "year": paper.get("publication_year"),
+            "abstract": abstract,
+            "url": paper.get("id")
         })
 
     return results
+
 
 
 def main():
@@ -157,7 +195,11 @@ def main():
 
         try:
 
-            papers = search_crossref(claim)
+            search_query = generate_search_query(claim)
+
+            print("ENGLISH SEARCH QUERY:", search_query)
+
+            papers = search_openalex(search_query)
 
             item["research_candidates"] = papers
 
