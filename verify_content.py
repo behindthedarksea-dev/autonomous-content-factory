@@ -164,6 +164,40 @@ def search_openalex(query):
 
 
 
+
+def search_europe_pmc(query):
+
+    params = urllib.parse.urlencode({
+        "query": query,
+        "format": "json",
+        "pageSize": 5
+    })
+
+    url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?" + params
+
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": "AutonomousContentFactory/1.0"}
+    )
+
+    with urllib.request.urlopen(request, timeout=30) as response:
+        data = json.loads(response.read().decode("utf-8"))
+
+    results = []
+
+    for paper in data.get("resultList", {}).get("result", []):
+
+        results.append({
+            "title": paper.get("title", "No title"),
+            "doi": paper.get("doi"),
+            "year": paper.get("pubYear"),
+            "abstract": paper.get("abstractText", ""),
+            "url": "https://europepmc.org/article/MED/" + str(paper.get("pmid", ""))
+        })
+
+    return results
+
+
 def evaluate_claim(claim, papers):
 
     usable_papers = [
@@ -362,6 +396,12 @@ def main():
             print("ENGLISH SEARCH QUERY:", search_query)
 
             papers = search_openalex(search_query)
+
+if not papers:
+    print("OPENALEX: NO RESULTS. TRYING EUROPE PMC...")
+    papers = search_europe_pmc(search_query)
+
+print("TOTAL RESEARCH CANDIDATES:", len(papers))
 
             papers = filter_relevant_papers(claim, papers)
 
