@@ -1,25 +1,52 @@
 
 import json
+import re
 import urllib.request
-import urllib.parse
-import time
+from html.parser import HTMLParser
 
-# ادعاءات تجريبية لاختبار البحث العلمي
+
+# Remove HTML tags and extract readable page text
+class TextExtractor(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+    def get_text(self):
+        return " ".join(self.parts)
+
+
+# Trusted NASA sources for our first test
 claims = [
-    "The average orbital speed of the Moon around Earth is approximately 1.022 kilometers per second",
-    "Earth gravity keeps the Moon in orbit around Earth",
-    "The Moon is in continuous free fall around Earth"
+    {
+        "claim": "The Moon's average orbital speed is 1.022 km/s",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+        "required": [
+            "mean orbital velocity",
+            "1.022"
+        ]
+    },
+    {
+        "claim": "Earth gravity keeps the Moon in orbit",
+        "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-2/",
+        "required": [
+            "moon stays in orbit around earth",
+            "gravity"
+        ]
+    },
+    {
+        "claim": "The Moon is continuously falling around Earth",
+        "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-2/",
+        "required": [
+            "moon also is falling around earth"
+        ]
+    }
 ]
 
-def search_research(claim):
 
-    params = urllib.parse.urlencode({
-        "query.bibliographic": claim,
-        "rows": 5,
-        "select": "DOI,title,published-print,published-online,type"
-    })
-
-    url = "https://api.crossref.org/works?" + params
+def fetch_page(url):
 
     request = urllib.request.Request(
         url,
@@ -29,55 +56,68 @@ def search_research(claim):
     )
 
     with urllib.request.urlopen(request, timeout=30) as response:
-        data = json.loads(response.read().decode("utf-8"))
+        html = response.read().decode("utf-8", errors="replace")
 
-    return data["message"]["items"]
+    parser = TextExtractor()
+    parser.feed(html)
+
+    text = " ".join(parser.parts)
+    text = re.sub(r"\s+", " ", text)
+
+    return text.casefold()
 
 
 def main():
 
-    print("SCIENTIFIC RESEARCH SEARCH STARTED")
+    print("NASA EVIDENCE CHECK STARTED")
 
-    for index, claim in enumerate(claims, 1):
+    cache = {}
+
+    for index, item in enumerate(claims, 1):
 
         print("\n" + "=" * 55)
-        print(f"CLAIM {index}: {claim}")
+        print(f"CLAIM {index}: {item['claim']}")
         print("=" * 55)
 
         try:
-            papers = search_research(claim)
 
-            if not papers:
-                print("NO RESEARCH RESULTS FOUND")
-                continue
+            url = item["url"]
 
-            for number, paper in enumerate(papers, 1):
+            if url not in cache:
+                cache[url] = fetch_page(url)
 
-                title = paper.get("title", ["No title"])[0]
-                doi = paper.get("DOI", "No DOI")
+            page_text = cache[url]
 
-                date_info = (
-                    paper.get("published-print")
-                    or paper.get("published-online")
-                    or {}
-                )
+            missing = [
+                phrase for phrase in item["required"]
+                if phrase.casefold() not in page_text
+            ]
 
-                date_parts = date_info.get("date-parts", [[None]])
-                year = date_parts[0][0] if date_parts else "Unknown"
+            if not missing:
 
-                print(f"\nResearch {number}: {title}")
-                print(f"Year: {year}")
-                print(f"DOI: {doi}")
+                print("STATUS: EVIDENCE_FOUND")
+                print("SOURCE: " + url)
+                print("MATCHED EVIDENCE:")
+
+                for phrase in item["required"]:
+                    print("- " + phrase)
+
+            else:
+
+                print("STATUS: UNVERIFIED")
+                print("SOURCE: " + url)
+                print("Missing evidence:")
+                for phrase in missing:
+                    print("- " + phrase)
 
         except Exception as error:
-            print(f"SEARCH ERROR: {error}")
 
-        time.sleep(1)
+            print("STATUS: SOURCE_UNAVAILABLE")
+            print("ERROR: " + str(error))
 
     print("\n" + "=" * 55)
-    print("SEARCH COMPLETED")
-    print("IMPORTANT: Research discovery is NOT scientific verification.")
-    print("All claims remain UNVERIFIED until evidence is reviewed.")
+    print("NASA EVIDENCE CHECK COMPLETED")
+    print("A source match is not automatic scientific approval.")
     print("=" * 55)
 
 
