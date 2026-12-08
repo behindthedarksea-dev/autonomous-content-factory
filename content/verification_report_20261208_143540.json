@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-08T14:35:21.050211+00:00",
+  "content_file": "content/2026-12-08.md",
+  "claims": [
+    {
+      "claim": "تستهلك شجرة الكينا الواحدة مئات اللترات من الماء يومياً",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "Eucalyptus and Water Use in South Africa",
+          "doi": "https://doi.org/10.1155/2013/852540",
+          "year": 2013,
+          "abstract": "The Eucalyptus genus yields high rates of productivity and can be grown across a wide range of site types and climates for products such as pulp, fuelwood, or construction lumber. In addition, many eucalypts have the ability to coppice, making this genus an ideal candidate for use as a biofuel feedstock. However, the water use of Eucalyptus is a controversial issue, and the impacts of these fast-growing trees on water resources are well documented. Regardless, the demand for wood products and water continues to rise, providing a challenge to increase the productivity of forest plantations within water constraints. This is of particular relevance for water-limited countries such as South Africa which relies on exotic plantations to meet its timber needs. Research results from water use studies in South Africa are well documented and legislation restrictions limit further afforestation. This paper outlines techniques used to quantify the water use of eucalypt plantations and provides recommendations on where to focus future research efforts. Greater insights into the water use efficiency of clonal material are needed, as certain eucalypt clones show fast growth and low water use. To better understand water use efficiency, estimates should be combined with monitoring of stand canopy structure and measurements of physiological processes.",
+          "url": "https://openalex.org/W2088980259"
+        }
+      ],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "explanation": "الملخص المقدم يناقش استخدام شجرة الكينا (Eucalyptus) للمياه والجدل حول تأثيرها على الموارد المائية، ولكنه لا يقدم أرقاماً دقيقة أو محددة تدعم الادعاء القائل بأن الشجرة الواحدة تستهلك مئات اللترات من الماء يومياً.",
+        "supporting_papers": [],
+        "contradicting_papers": [],
+        "limitations": "البيانات المقدمة في الملخص عامة وتفتقر إلى القياسات الكمية المحددة لاستهلاك الشجرة الواحدة يومياً."
+      }
+    },
+    {
+      "claim": "استُخدمت أشجار الكينا تاريخياً لتجفيف المستنقعات الموبوءة بالملاريا",
+      "status": "UNVERIFIED",
+      "research_candidates": [],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "explanation": "No research abstracts were available.",
+        "supporting_papers": [],
+        "contradicting_papers": [],
+        "limitations": "No abstracts available for evaluation."
+      }
+    }
+  ]
+}
