@@ -1,0 +1,121 @@
+{
+  "created_at": "2026-12-08T14:57:37.047488+00:00",
+  "content_file": "content/2026-12-08.md",
+  "claims": [
+    {
+      "claim": "تصدر أجساد البشر، وخاصة وجوههم وعيونهم، طاقة ضوئية خافتة ناتجة عن التفاعلات الكيميائية الحيوية للخلية.",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "The application and trend of ultra-weak photon emission in biology and medicine",
+          "doi": "https://doi.org/10.3389/fchem.2023.1140128",
+          "year": 2023,
+          "abstract": "Ultra-weak bioluminescence, also known as ultra-weak photon emission (UPE), is one of the functional characteristics of biological organisms, characterized by specialized, low-energy level luminescence. Researchers have extensively studied UPE for decades, and the mechanisms by which UPE is generated and its properties have been extensively investigated. However, there has been a gradual shift in research focus on UPE in recent years toward exploring its application value. To better understand the application and trend of UPE in biology and medicine, we have conducted a review of relevant articles in recent years. Among the several topics covered in this review is UPE research in biology and medicine (including traditional Chinese medicine), primarily focused on UPE as a promising non-invasive tool for diagnosis and oxidative metabolism monitoring as well as a potential tool for traditional Chinese medicine research.",
+          "url": "https://openalex.org/W4321242749"
+        },
+        {
+          "title": "Human ultra-weak photon emission as non-invasive spectroscopic tool for diagnosis of internal states – A review",
+          "doi": "https://doi.org/10.1016/j.jphotobiol.2021.112141",
+          "year": 2021,
+          "abstract": "In the knowledge that human ultra-weak photon emission (UPE) is mainly due to the metabolic oxidative stress processes that the skin cells undergo in the presence of reactive oxygen species (ROS), external stressors (like UV radiation), but also internal stressors (like diseases or brain activity) might strongly influence the UPE. This manuscript revises the scientific advances focused on the influence of internal factors on the human UPE. According to literature, the UPE seems to be influenced by some diseases (including diabetes, hemiparesis, protoporphyria, or a typical cold), and even by the cerebral intention/relaxation (brain activity/meditation). These allow to consider UPE as a natural and promising non-invasive spectroscopic tool for helping during the diagnosis of a variety of illnesses or stress- / mood-state disorders. Nonetheless, further research is required for answering some still unresolved controversial points.",
+          "url": "https://openalex.org/W3126963047"
+        },
+        {
+          "title": "Effects of light exposure on human ultra-weak photon emission: Preliminary findings for a pioneering control tool in cosmetics",
+          "doi": "https://doi.org/10.1016/j.microc.2024.111351",
+          "year": 2024,
+          "abstract": "Currently, the cosmetic industry is developing several treatments based on the use of lights with different wavelengths for anti-ageing strategies and facial rejuvenation. Some lights have been proven to be beneficial for our skincare, but their actual effects require an in-depth analysis. Ultra-weak photon emission (UPE) is a spontaneous, low intensity emission from all living systems produced as a consequence of metabolic reactions (e.g., oxidative metabolism, cell division, photosynthesis, or carcinogenesis). However, it can also be induced by several factors, such as light exposure, wounds, thermal shock, and other stress elements. Thus, measuring human biophotonic emission can open new horizons to explore the real benefits of light therapies, particularly regarding the direct relationship between light exposure and free radicals, such as reactive oxygen species (ROS), which are the main cause of UPE. In this study, the ultra-weak photon emission from a sample of ten human beings after exposure to different lights was studied using red and green lights (artificially produced by an RGB LED lamp) and natural light (directly received from the sun), aiming to assess the UPE changes when directly focusing these types of lights on the skin. Hence, this technique could be proposed as a pioneering control tool in cosmetics, principally with phototherapies. Our preliminary results showed that the UPE response after light stimulation differed when a person was exposed to artificial lights compared to sunlight. Besides, there were relevant variations between women and men that should be deeply examined in further investigations by increasing the number of participating subjects in this experience. Furthermore, it was serendipitously discovered that the presence of certain unusual elements in our body, such as using hyaluronic acid fillers and having white hair (natural or dyed), could change the UPE intensity of our skin.",
+          "url": "https://openalex.org/W4401282046"
+        }
+      ],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "components": [
+          {
+            "claim_part": "تصدر أجساد البشر طاقة ضوئية خافتة ناتجة عن التفاعلات الكيميائية الحيوية للخلية (الإيضاح والتمثيل الغذائي التأكسدي).",
+            "status": "SUPPORTED",
+            "explanation": "تدعم الملخصات بشكل مباشر أن الكائنات الحية وأجساد البشر تصدر انبعاثات فوتونية فائقة الضعف (UPE) نتيجة للتفاعلات الأيضية وعمليات التمثيل الغذائي التأكسدي والإجهاد التأكسدي.",
+            "evidence_titles": [
+              "The application and trend of ultra-weak photon emission in biology and medicine",
+              "Human ultra-weak photon emission as non-invasive spectroscopic tool for diagnosis of internal states – A review",
+              "Effects of light exposure on human ultra-weak photon emission: Preliminary findings for a pioneering control tool in cosmetics"
+            ]
+          },
+          {
+            "claim_part": "تصدّر هذه الطاقة الخافتة وخاصة من الوجوه والعيون.",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "explanation": "تشير الملخصات إلى انبعاث الفوتونات من خلايا الجلد والأجساد عموماً، ولكنها لا تحتوي على أدلة كافية ومباشرة تخص الوجوه والعيون بالتحديد.",
+            "evidence_titles": []
+          }
+        ],
+        "explanation": "الادعاء بأن أجساد البشر تصدر طاقة ضوئية خافتة (انبعاثات فوتونية فائقة الضعف) ناتجة عن التفاعلات الأيضية مدعوم بالمستندات المقدمة، إلا أن تخصيص الذكر بأنها تصدر \"خاصة من الوجوه والعيون\" لا توجد له أدلة كافية في الملخصات المرفقة، مما يجعله غير مدعوم بالكامل.",
+        "limitations": "الملخصات المتاحة تتحدث عن انبعاث الفوتونات من خلايا الجلد وأجساد الكائنات الحية عموماً دون تخصيص دقيق ومفصل لكل جزء من أجزاء الوجه والعينين على حدة."
+      }
+    },
+    {
+      "claim": "تصدر الأجسام البشرية انبعاثات فوتونات تلقائية ضعيفة جداً تُعرف بالتلألؤ البيولوجي (Biophoton emission).",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "An Introduction to Human Biophoton Emission",
+          "doi": "https://doi.org/10.1159/000083763",
+          "year": 2005,
+          "abstract": "BACKGROUND: Biophoton emission is the spontaneous emission of ultraweak light emanating from all living systems, including man. The emission is linked to the endogenous production of excited states within the living system. The detection and characterisation of human biophoton emission has led to suggestions that it has potential future applications in medicine. OBJECTIVES: An overview is presented of studies on ultraweak photon emission (UPE, biophotons) from the human whole body. METHODS: Electronic searches of Medline, PsychLit, PubMed and references lists of relevant review articles and books were used to establish the literature database. Articles were then analysed for their main experimental setup and results. RESULTS: The, mostly, single case studies have resulted in a collection of observations. The collection presents information on the following fields of research: (1) influence of biological rhythms, age, and gender on emission, (2) the intensity of emission and its left-right symmetry in health and disease, (3) emission from the perspective of Traditional Chinese and Korean Medicine, (4) emission in different consciousness studies, (5) procedures for analysis of the photon signal from hands, (6) detection of peroxidative processes in the skin. Of each article the main findings are presented in a qualitative manner, quantitative data are presented where useful, and the technological or methodological limitations are discussed. CONCLUSION: Photon emission recording techniques have reached a stage that allows resolution of the signal in time and space. The published material is presented and includes aspects like spatial resolution of intensity, its relation to health and disease, the aspect of colour, and methods for analysis of the photon signal. The limited number of studies only allows first conclusions about the implications and significance of biophotons in relation to health and disease, or to mental states, or acupuncture. However, with the present data we consider that further research in the field is justified.",
+          "url": "https://openalex.org/W2163113324"
+        },
+        {
+          "title": "Anatomic Characterization of Human Ultra-Weak Photon Emission in Practitioners of Transcendental Meditation ™ and Control Subjects",
+          "doi": "https://doi.org/10.1089/acm.2006.12.31",
+          "year": 2006,
+          "abstract": "BACKGROUND: Research on human ultra-weak photon emission (UPE, biophoton emission) has raised the question whether a typical human emission anatomic percentage distribution pattern exists in addition to individual subject overall anatomic summation intensity differences. The lowest UPE intensities were observed in two subjects who regularly meditate. Spectral analysis of human UPE has suggested that ultra-weak emission is probably, at least in part, a reflection of free radical reactions in a living system. It has been documented that various physiologic and biochemical shifts follow the long-term practice of meditation and it is inferred that meditation may impact free radical activity. OBJECTIVE: To systematically quantify, in subjects with long-term transcendental meditation (TM) experience and subjects without this experience, the UPE emission of the anterior torso, head and neck plus the hands in an attempt to document the differences by the two groups. SUBJECTS: Subjects were 20 men reported to be healthy and nonsmokers. Each of the subjects in the meditation group had practiced TM twice daily for at least the past 10 years. METHODS: UPE in 20 subjects was recorded in a dark room using a highly sensitive, cooled photomultiplier system designed for manipulation in three directions. The protocol for multisite registration of spontaneous emission includes recording of 12 anatomic locations of anterior torso, head, and hands. RESULTS: Data demonstrate emission intensities that are lower in TM practitioners as compared to control subjects. The percent contribution of emission from most anatomic locations was not significantly different for TM practitioners and control subjects. Exceptions are the contributions of throat and palm. CONCLUSION: In subjects with long-term TM experience, the UPE emission is different from control subjects. Data support the hypothesis that free radical reactions can be influenced by TM.",
+          "url": "https://openalex.org/W2012048134"
+        },
+        {
+          "title": "Spontaneous Ultra-Weak Photon Emission from Human Hands Is Time Dependent",
+          "doi": null,
+          "year": 2007,
+          "abstract": "Ultra-weak photon emission in the visible range was measured on palm and dorsal side of left and right hand by means of a low noise photomultiplier system. To study the dynamics of this photon emission in a 24 h period photon emission was recorded in 2 h intervals in 5 experiments, utilizing strict protocols for dark adaptation and recording of subjects. Fluctuations in photon emission in the course of 24 h period were demonstrated for each anatomic location. Mean photon emission over the 24 h period differed both between subjects and hand locations. To detect a pattern in the fluctuations the mean value for each location of each subject in each experiment was utilized to calculate fluctuations during the course of 24 h for each anatomical location. The fluctuations in photon emission in the course of 24 h were more at dorsal sides than palm sides. The correlation between fluctuations in palm and dorsal side was not apparent. During the 24 h period a change in left-right symmetry occurred for the dorsal side but not for the palm of the hands. Photon emission at the left dorsal location was high at night, while the right dorsal side emitted most during the day. It is concluded that a daily rhythm in photon emission can be recorded from both the dorsal and palm sides of the hands.",
+          "url": "https://openalex.org/W2182257766"
+        }
+      ],
+      "assessment": {
+        "status": "SUPPORTED",
+        "components": [
+          {
+            "claim_part": "تصدر الأجسام البشرية انبعاثات فوتونات تلقائية ضعيفة جداً",
+            "status": "SUPPORTED",
+            "explanation": "تؤكد الملخصات العلمية أن الأجسام الحية، بما في ذلك البشر، تصدر انبعاثات تلقائية من الضوء فائق الضعف (ultraweak photon emission أو biophotons).",
+            "evidence_titles": [
+              "An Introduction to Human Biophoton Emission",
+              "Anatomic Characterization of Human Ultra-Weak Photon Emission in Practitioners of Transcendental Meditation ™ and Control Subjects",
+              "Spontaneous Ultra-Weak Photon Emission from Human Hands Is Time Dependent"
+            ]
+          },
+          {
+            "claim_part": "تُعرف بالتلألؤ البيولوجي (Biophoton emission)",
+            "status": "SUPPORTED",
+            "explanation": "تشير المراجع المقدمة بشكل صريح إلى أن هذه الانبعاثات الضوئية فائقة الضعف تُعرف باسم \"Biophoton emission\" أو \"ultra-weak photon emission\".",
+            "evidence_titles": [
+              "An Introduction to Human Biophoton Emission",
+              "Anatomic Characterization of Human Ultra-Weak Photon Emission in Practitioners of Transcendental Meditation ™ and Control Subjects"
+            ]
+          }
+        ],
+        "explanation": "تُظهر الملخصات العلمية المقدمة بوضوح أن الأجسام البشرية تصدر انبعاثات فوتونات تلقائية فائقة الضعف، ويُشار إليها علمياً بمصطلح التلألؤ البيولوجي (Biophoton emission)، وهو ما يدعم جميع أجزاء الادعاء بشكل مباشر.",
+        "limitations": "التقييم مقصور حصراً على النصوص الواردة في ملخصات الأبحاث المقدمة."
+      }
+    },
+    {
+      "claim": "الضوء الصادر عن الجسم البشري أضعف بكثير من أن تستطيع العين البشرية المجردة رؤيته.",
+      "status": "UNVERIFIED",
+      "research_candidates": [],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "explanation": "No research abstracts were available.",
+        "supporting_papers": [],
+        "contradicting_papers": [],
+        "limitations": "No abstracts available for evaluation."
+      }
+    }
+  ]
+}
