@@ -42,11 +42,11 @@ for path in recent_files:
         continue
 
     title_match = re.search(
-        r"(?m)^العنوان\\s*:\\s*(.+)$",
+        r"(?m)^العنوان\s*:\s*(.+)$",
         previous_content
     )
     type_match = re.search(
-        r"(?m)^نوع المحتوى\\s*:\\s*(.+)$",
+        r"(?m)^نوع المحتوى\s*:\s*(.+)$",
         previous_content
     )
 
@@ -59,7 +59,7 @@ for path in recent_files:
         break
 
 recent_topics_text = (
-    "\\n".join(recent_topics)
+    "\n".join(recent_topics)
     if recent_topics
     else "لا توجد موضوعات سابقة محفوظة."
 )
