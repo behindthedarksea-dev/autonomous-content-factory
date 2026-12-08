@@ -27,6 +27,9 @@ jobs:
 
       - name: Test Crossref connection
         run: python test_crossref.py
+       
+      - name: Test scientific research search
+        run: python verify_claims.py
         
       - name: Generate content
         env:
