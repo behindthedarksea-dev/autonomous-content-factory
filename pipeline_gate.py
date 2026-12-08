@@ -1,6 +1,7 @@
 import glob
 import json
 import os
+import re
 import sys
 
 
@@ -11,8 +12,10 @@ NON_ORIGINAL_TYPES = {
 
 
 def is_scientific_content(content):
-    normalized = " ".join(str(content).casefold().split())
-    return "حقيقة علمية" in normalized
+    return bool(re.search(
+        r"(?im)^\\s*نوع المحتوى\\s*:\\s*حقيقة علمية(?:\\s|$|[،!؟])",
+        str(content)
+    ))
 
 
 def validate_report(content, report):
