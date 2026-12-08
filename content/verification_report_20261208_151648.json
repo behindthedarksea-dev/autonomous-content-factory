@@ -1,0 +1,168 @@
+{
+  "created_at": "2026-12-08T15:15:53.819905+00:00",
+  "content_file": "content/2026-12-08.md",
+  "claims": [
+    {
+      "claim": "تتواصل النباتات والأشجار تحت الأرض عبر شبكة واسعة من الفطريات تُعرف بشبكة الميكوريزا.",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "Inter-plant communication through mycorrhizal networks mediates complex adaptive behaviour in plant communities",
+          "doi": "https://doi.org/10.1093/aobpla/plv050",
+          "year": 2015,
+          "abstract": "Adaptive behaviour of plants, including rapid changes in physiology, gene regulation and defence response, can be altered when linked to neighbouring plants by a mycorrhizal network (MN). Mechanisms underlying the behavioural changes include mycorrhizal fungal colonization by the MN or interplant communication via transfer of nutrients, defence signals or allelochemicals. We focus this review on our new findings in ectomycorrhizal ecosystems, and also review recent advances in arbuscular mycorrhizal systems. We have found that the behavioural changes in ectomycorrhizal plants depend on environmental cues, the identity of the plant neighbour and the characteristics of the MN. The hierarchical integration of this phenomenon with other biological networks at broader scales in forest ecosystems, and the consequences we have observed when it is interrupted, indicate that underground 'tree talk' is a foundational process in the complex adaptive nature of forest ecosystems.",
+          "url": "https://openalex.org/W2102356231"
+        },
+        {
+          "title": "Interplant Communication of Tomato Plants through Underground Common Mycorrhizal Networks",
+          "doi": "https://doi.org/10.1371/journal.pone.0013324",
+          "year": 2010,
+          "abstract": "Plants can defend themselves to pathogen and herbivore attack by responding to chemical signals that are emitted by attacked plants. It is well established that such signals can be transferred through the air. In theory, plants can also communicate with each other through underground common mycorrhizal networks (CMNs) that interconnect roots of multiple plants. However, until now research focused on plant-to-plant carbon nutrient movement and there is no evidence that defense signals can be exchanged through such mycorrhizal hyphal networks. Here, we show that CMNs mediate plant-plant communication between healthy plants and pathogen-infected tomato plants (Lycopersicon esculentum Mill.). After establishment of CMNs with the arbuscular mycorrhizal fungus Glomus mosseae between tomato plants, inoculation of 'donor' plants with the pathogen Alternaria solani led to increases in disease resistance and activities of the putative defensive enzymes, peroxidase, polyphenol oxidase, chitinase, β-1,3-glucanase, phenylalanine ammonia-lyase and lipoxygenase in healthy neighbouring 'receiver' plants. The uninfected 'receiver' plants also activated six defence-related genes when CMNs connected 'donor' plants challenged with A. solani. This finding indicates that CMNs may function as a plant-plant underground communication conduit whereby disease resistance and induced defence signals can be transferred between the healthy and pathogen-infected neighbouring plants, suggesting that plants can 'eavesdrop' on defence signals from the pathogen-challenged neighbours through CMNs to activate defences before being attacked themselves.",
+          "url": "https://openalex.org/W2055676835"
+        },
+        {
+          "title": "Untapped potential of mycorrhizal network-mediated plant-to-plant communication",
+          "doi": "https://doi.org/10.1042/bio2026237",
+          "year": 2026,
+          "abstract": "Plants are often thought of as passive organisms, yet they can detect attacks and mount sophisticated defence responses against microbes and pests. These responses are not limited to the point of damage: warning signals can spread through the plant and, in some cases, may even reach neighbouring plants. One possible route for this communication is through common mycorrhizal networks—underground fungal connections linking the roots of different plants. Emerging evidence suggests these hidden networks may help transmit stress signals and prime nearby plants for stronger defence. Understanding how mycorrhizal network-mediated signalling works could reshape how we think about plant communities and offer new strategies for developing more resilient, sustainable crop and forestry systems.",
+          "url": "https://openalex.org/W7224900652"
+        },
+        {
+          "title": "Exploring the Complex underground social networks between Plants and Mycorrhizal Fungi known as the Wood Wide Web",
+          "doi": "https://doi.org/10.51470/psa.2023.8.1.05",
+          "year": 2023,
+          "abstract": "Mycorrhizal fungi form symbiotic relationships with plant roots, connecting multiple plants through underground networks. This biologically based “wood wide web” facilitates resource transfers between plants and is hypothesized to act as an underground communication system. We explored mycorrhizal network dynamics in sub-tropical forests of northern Pakistan. Using isotopic tracing, DNA sequencing, and root imaging, we found mycorrhizal fungal networks transferred carbon, nitrogen, and phosphorus between trees and provided growth benefits to connected seedlings. Unexpectedly, we discovered single fungal genotypes linking trees across 2 km, demonstrating extensive network reach. Our results provide comprehensive field evidence that the World Wide Web functions as a cooperative conduit enabling plants to share resources, signaling chemicals, and defense compounds. Mycorrhizal networks appear critical for seedling establishment, kin recognition, and forest resilience. Further elucidating these complex dynamics will transform our understanding of belowground ecology and enable the application of nature’s symbiotic innovations",
+          "url": "https://openalex.org/W4403229130"
+        },
+        {
+          "title": "Mycorrhizal fungal networks as plant communication systems",
+          "doi": null,
+          "year": 2017,
+          "abstract": "The concept that plants can “communicate” with each other is not a new one (Baldwin and Schultz 1983), but until recently, research evidence pointed to interplant signaling via aerial pathways, which are driven by production of volatile organic compounds (VOCs) produced by plant leaves (Heil and Karban 2009), often in response to mechanical or herbivore-induced damage. In addition, there is now increasing recognition of root-to-root signaling via exudates released into the rhizosphere (Semchenko et al. 2014), and there is even evidence for kin recognition in both aerial (Karban et al. 2013) and root exudate signaling pathways (Lepik et al. 2012). These ›ndings raise intriguing questions concerning the evolutionary drivers of plant-to-plant signaling from the perspective of plants either sending or receiving signals and rede›ne how we consider competitive interactions in plant communities. However, recent exciting work has added a new and fascinating level of complexity to this research arena by providing compelling evidence that fungal mycelium can act as underground conduits for signals transferred from plant to plant in response to pests and pathogens (Figure 37.1; Babikova et al. 2013a,b; Song et al. 2010, 2014, 2015). Thus, the soil fungal community and, speci›cally, mycorrhizal fungi are now known to have a role in plant-to-plant signaling and in mediating plant-plant interactions and broader multitrophic interactions than hitherto thought. Such signaling processes rely on the formation of “common mycorrhizalnetworks” (CMNs), when mycorrhizal mycelia interact and form physical connections between the root systems of two or more host plants (Selosse et al. 2006). Common mycorrhizal networks are likely to be ubiquitous in nature, because most mycorrhizal fungi produce extra-radical mycelium. With the exception of ectomycorrhizal (ECM) fungi that are of the smooth contact type (Agerer 2001), most ECM fungi produce extra-radical mycelium, and some “long-distance” growth forms produce rhizomorphs that can grow many meters through soil, giving them potential to connect many roots (Taylor 2006). In addition, although ericoid mycorrhizal (ERM) fungi are often wrongly considered to produce small amounts of extra-radical mycelia, most ERM hyphae are concentrated in close proximity to host roots (Read 1984), so CMNs formed by ERM fungi are likely to operate only at a very localized spatial scale (Grelet et al. 2010). In contrast, the length of extra-radical mycelia of arbuscular mycorrhizal (AM) and ECM fungi vary considerably among ecosystems, and estimates frequently range from 10 to 100 m hyphae g−1soil or even up to hundreds of meters of hyphae per meter of root length (Leake et al. 2004).",
+          "url": "https://openalex.org/W3010241669"
+        }
+      ],
+      "assessment": {
+        "status": "SUPPORTED",
+        "components": [
+          {
+            "claim_part": "تتواصل النباتات والأشجار تحت الأرض",
+            "status": "SUPPORTED",
+            "explanation": "تدعم الأبحاث والمقالات المقدمة وجود نظام تواصلي ونقل للإشارات بين النباتات والأشجار تحت الأرض.",
+            "evidence_titles": [
+              "Inter-plant communication through mycorrhizal networks mediates complex adaptive behaviour in plant communities",
+              "Interplant Communication of Tomato Plants through Underground Common Mycorrhizal Networks",
+              "Exploring the Complex underground social networks between Plants and Mycorrhizal Fungi known as the Wood Wide Web"
+            ],
+            "evidence_type": "DIRECT_EVIDENCE"
+          },
+          {
+            "claim_part": "عبر شبكة واسعة من الفطريات تُعرف بشبكة الميكوريزا",
+            "status": "SUPPORTED",
+            "explanation": "تؤكد الأبحاث أن هذا التواصل يتم عبر شبكات الفطريات الجذرية التكافلية المشتركة (Common Mycorrhizal Networks).",
+            "evidence_titles": [
+              "Inter-plant communication through mycorrhizal networks mediates complex adaptive behaviour in plant communities",
+              "Interplant Communication of Tomato Plants through Underground Common Mycorrhizal Networks",
+              "Exploring the Complex underground social networks between Plants and Mycorrhizal Fungi known as the Wood Wide Web",
+              "Mycorrhizal fungal networks as plant communication systems"
+            ],
+            "evidence_type": "DIRECT_EVIDENCE"
+          }
+        ],
+        "explanation": "تؤكد المستندات المقدمة بشكل مباشر أن النباتات والأشجار تتواصل تحت الأرض عبر شبكات الفطريات المشتركة المعروفة بشبكات الميكوريزا (Mycorrhizal Networks)، حيث يتم تبادل الإشارات والمركبات الدفاعية والمغذيات.",
+        "limitations": "لا توجد قيود كبيرة، فالأدلة مستمدة من دراسات تجريبية ومراجعات علمية مباشرة."
+      }
+    },
+    {
+      "claim": "عند تعرض النبات لهجوم من الحشرات، يرسل إشارات كيميائية عبر الجذور والفطريات إلى النباتات المجاورة.",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "Interplant Communication of Tomato Plants through Underground Common Mycorrhizal Networks",
+          "doi": "https://doi.org/10.1371/journal.pone.0013324",
+          "year": 2010,
+          "abstract": "Plants can defend themselves to pathogen and herbivore attack by responding to chemical signals that are emitted by attacked plants. It is well established that such signals can be transferred through the air. In theory, plants can also communicate with each other through underground common mycorrhizal networks (CMNs) that interconnect roots of multiple plants. However, until now research focused on plant-to-plant carbon nutrient movement and there is no evidence that defense signals can be exchanged through such mycorrhizal hyphal networks. Here, we show that CMNs mediate plant-plant communication between healthy plants and pathogen-infected tomato plants (Lycopersicon esculentum Mill.). After establishment of CMNs with the arbuscular mycorrhizal fungus Glomus mosseae between tomato plants, inoculation of 'donor' plants with the pathogen Alternaria solani led to increases in disease resistance and activities of the putative defensive enzymes, peroxidase, polyphenol oxidase, chitinase, β-1,3-glucanase, phenylalanine ammonia-lyase and lipoxygenase in healthy neighbouring 'receiver' plants. The uninfected 'receiver' plants also activated six defence-related genes when CMNs connected 'donor' plants challenged with A. solani. This finding indicates that CMNs may function as a plant-plant underground communication conduit whereby disease resistance and induced defence signals can be transferred between the healthy and pathogen-infected neighbouring plants, suggesting that plants can 'eavesdrop' on defence signals from the pathogen-challenged neighbours through CMNs to activate defences before being attacked themselves.",
+          "url": "https://openalex.org/W2055676835"
+        },
+        {
+          "title": "Hijacking common mycorrhizal networks for herbivore-induced defence signal transfer between tomato plants",
+          "doi": "https://doi.org/10.1038/srep03915",
+          "year": 2014,
+          "abstract": "Common mycorrhizal networks (CMNs) link multiple plants together. We hypothesized that CMNs can serve as an underground conduit for transferring herbivore-induced defence signals. We established CMN between two tomato plants in pots with mycorrhizal fungus Funneliformis mosseae, challenged a 'donor' plant with caterpillar Spodoptera litura, and investigated defence responses and insect resistance in neighbouring CMN-connected 'receiver' plants. After CMN establishment caterpillar infestation on 'donor' plant led to increased insect resistance and activities of putative defensive enzymes, induction of defence-related genes and activation of jasmonate (JA) pathway in the 'receiver' plant. However, use of a JA biosynthesis defective mutant spr2 as 'donor' plants resulted in no induction of defence responses and no change in insect resistance in 'receiver' plants, suggesting that JA signalling is required for CMN-mediated interplant communication. These results indicate that plants are able to hijack CMNs for herbivore-induced defence signal transfer and interplant defence communication.",
+          "url": "https://openalex.org/W2074950751"
+        }
+      ],
+      "assessment": {
+        "status": "SUPPORTED",
+        "components": [
+          {
+            "claim_part": "عند تعرض النبات لهجوم من الحشرات، يرسل إشارات كيميائية عبر الجذور والفطريات إلى النباتات المجاورة.",
+            "status": "SUPPORTED",
+            "explanation": "تظهر الأبحاث (مثل دراسة Li et al., 2014) أن تعرض النبات المانح لهجوم من اليرقات (الحشرات) يؤدي إلى نقل إشارات دفاعية عبر شبكات الفطريات الجذرية المشتركة (CMNs) إلى النباتات المجاورة المستقبلة، مما يحفز استجابات دفاعية ومقاومة للحشرات فيها.",
+            "evidence_titles": [
+              "Hijacking common mycorrhizal networks for herbivore-induced defence signal transfer between tomato plants"
+            ],
+            "evidence_type": "DIRECT_EVIDENCE"
+          }
+        ],
+        "explanation": "الادعاء مدعوم بشكل مباشر من خلال الملخصات المقدمة، والتي تثبت أن النباتات المصابة بالحشرات ترسل إشارات دفاعية عبر شبكات الفطريات الجذرية المشتركة إلى النباتات المجاورة.",
+        "limitations": "الأدلة مستمدة من تجارب أجريت على نباتات الطماطم والفطريات الجذرية المذكورة في الدراسات."
+      }
+    },
+    {
+      "claim": "تستجيب النباتات المجاورة لتلك الإشارات الكيميائية عبر إنتاج مواد كيميائية سامة أو طاردة لحماية نفسها من الخطر.",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "Herbivore induced plant volatiles: Their role in plant defense for pest management",
+          "doi": "https://doi.org/10.4161/psb.6.12.18053",
+          "year": 2011,
+          "abstract": "Plants respond to herbivory through different defensive mechanisms. The induction of volatile emission is one of the important and immediate response of plants to herbivory. Herbivore-induced plant volatiles (HIPVs) are involved in plant communication with natural enemies of the insect herbivores, neighboring plants, and different parts of the damaged plant. Release of a wide variety of HIPVs in response to herbivore damage and their role in plant-plant, plant-carnivore and intraplant communications represents a new facet of the complex interactions among different trophic levels. HIPVs are released from leaves, flowers, and fruits into the atmosphere or into the soil from roots in response to herbivore attack. Moreover, HIPVs act as feeding and/or oviposition deterrents to insect pests. HIPVs also mediate the interactions between the plants and the microorganisms. This review presents an overview of HIPVs emitted by plants, their role in plant defense against herbivores and their implications for pest management.",
+          "url": "https://openalex.org/W2076479211"
+        },
+        {
+          "title": "Phenolic Compounds in the Plant Development and Defense: An Overview",
+          "doi": "https://doi.org/10.5772/intechopen.102873",
+          "year": 2022,
+          "abstract": "Phenolic compounds are produced by the plants mainly for their growth, development, and protection. These aromatic benzene ring compounds are very much essential during the plant’s biotic and abiotic stress interactions. They constitute an essential part of plant’s secondary metabolites and play a vital role in various physiological and mechanical activities. These diverse plant phenolic compounds act both as attractants and repellents toward various organisms in the environment. They could act as attractants toward the beneficial organisms and as toxicants against the invading pests and pathogens. These metabolite compounds often enhance during a plethora of stress conditions and act as the first line of defense to provide plant disease resistance. They are also known to influence the other plant metabolic pathways, namely phytoalexin biosynthesis and reactive oxygen species generation. These phenolic compounds participate both in the above- and below-ground plant defense systems. They are produced as root exudates and influence the soil diversity and the neighboring plants. The present review provides an overview of the roles of plant phenolic compounds in the plant kingdom as signaling compounds, pigment compounds, antimicrobials, and defense compounds.",
+          "url": "https://openalex.org/W4220886443"
+        },
+        {
+          "title": "Plant volatiles as cues and signals in plant communication",
+          "doi": "https://doi.org/10.1111/pce.13910",
+          "year": 2020,
+          "abstract": "Volatile organic compounds are important mediators of mutualistic interactions between plants and their physical and biological surroundings. Volatiles rapidly indicate competition or potential threat before these can take place, and they regulate and coordinate adaptation responses in neighbouring plants, fine-tuning them to match the exact stress encountered. Ecological specificity and context-dependency of plant-plant communication mediated by volatiles represent important factors that determine plant performance in specific environments. In this review, we synthesise the recent progress made in understanding the role of plant volatiles as mediators of plant interactions at the individual and community levels, highlighting the complexity of the plant receiver response to diverse volatile cues and signals and addressing how specific responses shape plant growth and survival. Finally, we outline the knowledge gaps and provide directions for future research. The complex dialogue between the emitter and receiver based on either volatile cues or signals determines the outcome of information exchange, which shapes the communication pattern between individuals at the community level and determines their ecological implications at other trophic levels.",
+          "url": "https://openalex.org/W3091782921"
+        }
+      ],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "components": [
+          {
+            "claim_part": "تستجيب النباتات المجاورة للإشارات الكيميائية",
+            "status": "SUPPORTED",
+            "explanation": "تشير الأدلة المسترجعة، وخاصة الأبحاث الخاصة بالمواد المتطايرة، إلى أن النباتات المجاورة تتلقى وتستجيب للإشارات الكيميائية (Volatile organic compounds و HIPVs) لتنسيق استجابات التكيف.",
+            "evidence_titles": [
+              "Herbivore induced plant volatiles: Their role in plant defense for pest management",
+              "Plant volatiles as cues and signals in plant communication"
+            ],
+            "evidence_type": "DIRECT_EVIDENCE"
+          },
+          {
+            "claim_part": "تقوم النباتات المجاورة بإنتاج مواد كيميائية سامة أو طاردة لحماية نفسها من الخطر",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "explanation": "على الرغم من أن الملخصات تذكر أن المركبات الفينولية والمرواد المتطايرة تعمل كطاردات ومضادات، إلا أن النصوص المقدمة لا تقدم دليلاً مباشراً ومفصلاً يثبت أن *النباتات المتلقية للإشارات* تقوم حصراً بإنتاج مواد سامة أو طاردة نتيجة لهذا التلقي تحديداً، حيث تركز المراجع المتاحة على كونها دراسات استعراضية عامة ولا تقدم تفاصيل كافية حول آلية الدفاع الناتجة عن الاستقبال بشكل قاطع ومباشر لجميع جوانب الادعاء.",
+            "evidence_titles": [
+              "Herbivore induced plant volatiles: Their role in plant defense for pest management",
+              "Phenolic Compounds in the Plant Development and Defense: An Overview",
+              "Plant volatiles as cues and signals in plant communication"
+            ],
+            "evidence_type": "INDIRECT_EVIDENCE"
+          }
+        ],
+        "explanation": "الادعاء يربط بين استجابة النباتات المجاورة للإشارات الكيميائية وبين إنتاجها لمواد سامة أو طاردة لحماية نفسها. في حين أن استجابة النباتات للإشارات وتأثير المركبات الدفاعية موثق في المراجع، إلا أن الأدلة المقدمة في الملخصات لا تغطي بشكل مباشر وتفصيلي الآلية الدقيقة لإنتاج المواد السامة أو الطاردة بواسطة النباتات المجاورة كنتيجة مباشرة لاستقبال هذه الإشارات بناءً على النصوص المتاحة وحدها.",
+        "limitations": "المستندات المقدمة عبارة عن مقالات مراجعة (Review articles) تقدم نظرة عامة دون تفاصيل تجريبية محددة تدعم كل جزء من الادعاء بشكل مباشر قاطع."
+      }
+    }
+  ]
+}
