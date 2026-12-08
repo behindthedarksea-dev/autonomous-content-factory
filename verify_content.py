@@ -198,6 +198,44 @@ def search_europe_pmc(query):
     return results
 
 
+def search_crossref(query):
+
+    params = urllib.parse.urlencode({
+        "query.bibliographic": query,
+        "rows": 5,
+        "select": "title,DOI,published,abstract"
+    })
+
+    url = "https://api.crossref.org/works?" + params
+
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": "AutonomousContentFactory/1.0"}
+    )
+
+    with urllib.request.urlopen(request, timeout=30) as response:
+        data = json.loads(response.read().decode("utf-8"))
+
+    results = []
+
+    for paper in data.get("message", {}).get("items", []):
+
+        titles = paper.get("title", [])
+        title = titles[0] if titles else "No title"
+
+        results.append({
+            "title": title,
+            "doi": paper.get("DOI"),
+            "year": None,
+            "abstract": paper.get("abstract", ""),
+            "url": "https://doi.org/" + paper["DOI"]
+            if paper.get("DOI") else None
+        })
+
+    return results
+
+
+
 def evaluate_claim(claim, papers):
 
     usable_papers = [
@@ -400,7 +438,11 @@ def main():
             if not papers:
               print("OPENALEX: NO RESULTS. TRYING EUROPE PMC...")
               papers = search_europe_pmc(search_query)
-
+            
+            if not papers:
+              print("OPENALEX AND EUROPE PMC: NO RESULTS. TRYING CROSSREF...")
+              papers = search_crossref(search_query)
+            
             print("TOTAL RESEARCH CANDIDATES:", len(papers))
 
             papers = filter_relevant_papers(claim, papers)
