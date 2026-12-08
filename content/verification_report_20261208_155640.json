@@ -1,0 +1,129 @@
+{
+  "created_at": "2026-12-08T15:55:53.511578+00:00",
+  "content_file": "content/2026-12-08.md",
+  "claims": [
+    {
+      "claim": "يوجد خزان هائل من المياه المحبوسة داخل صخرة تدعى رينغوودايت على عمق يقارب سبعمائة كيلومتر تحت سطح الأرض",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "Evidence for the stability of ultrahydrous stishovite in Earth’s lower mantle",
+          "doi": "https://doi.org/10.1073/pnas.1914295117",
+          "year": 2019,
+          "abstract": "The distribution and transportation of water in Earth's interior depends on the stability of water-bearing phases. The transition zone in Earth's mantle is generally accepted as an important potential water reservoir because its main constituents, wadsleyite and ringwoodite, can incorporate weight percent levels of H2O in their structures at mantle temperatures. The extent to which water can be transported beyond the transition zone deeper into the mantle depends on the water carrying capacity of minerals stable in subducted lithosphere. Stishovite is one of the major mineral components in subducting oceanic crust, yet the capacity of stishovite to incorporate water beyond at lower mantle conditions remains speculative. In this study, we combine in situ laser heating with synchrotron X-ray diffraction to show that the unit cell volume of stishovite synthesized under hydrous conditions is ∼2.3 to 5.0% greater than that of anhydrous stishovite at pressures of ∼27 to 58 GPa and temperatures of 1,240 to 1,835 K. Our results indicate that stishovite, even at temperatures along a mantle geotherm, can potentially incorporate weight percent levels of H2O in its crystal structure and has the potential to be a key phase for transporting and storing water in the lower mantle.",
+          "url": "https://openalex.org/W2994649007",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Influence of water on the physical properties of olivine, wadsleyite, and ringwoodite",
+          "doi": "https://doi.org/10.5194/ejm-33-39-2021",
+          "year": 2021,
+          "abstract": "The incorporation of water in nominally anhydrous minerals plays a crucial role in many geodynamic processes and evolution of the Earth and affects the physical and chemical properties of the main constituents of the Earth's mantle. Technological advances now allow the transport properties of minerals to be precisely measured under extreme conditions of pressure and temperature (P and T) that closely mimic the P – T conditions throughout much of the Earth's interior. This contribution provides an overview of the recent progress in the experimental studies on the influence of water on physical properties (i.e., diffusivity, electrical conductivity, thermal conductivity, sound velocity, and rheology) of olivine, wadsleyite, and ringwoodite together with their applications. In particular, consistency among various experimental data is investigated, discrepancies are evaluated, and confusions are clarified. With such progress in the experimental determination of transport properties of major mantle minerals, we can expect new insights into a broad range of geoscience problems. Many unresolved issues around water inside Earth require an integrated approach and concerted efforts from multiple disciplines.",
+          "url": "https://openalex.org/W3126643223",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Water incorporation in wadsleyite and ringwoodite",
+          "doi": "https://doi.org/10.14279/depositonce-3853",
+          "year": 2013,
+          "abstract": "Die vorliegende Arbeit behandelt den Einfluss des Wassereinbaus auf die Struktur und Phasenstabilitäten von Wadsleyit und Ringwoodit und ist eingegliedert in das DFG Schwerpunktprogramm 1236 mit dem Titel “Strukturen und Eigenschaften von Kristallen bei extrem hohen Drücken und Temperaturen”. Die dazugehörigen Forschungsarbeiten wurden am Helmholtz-Zentrum Potsdam, Deutsches GeoForschungsZentrum, GFZ, Department 3.3 Chemie und Physik der Geomaterialien durchgeführt. Seismische Profile, die die Struktur des Erdinneren abbilden, weisen in bestimmten Erdtiefen Unstetigkeiten in den p- und s-Wellengeschwindigkeiten auf. Die Diskontinuitäten in 410, 520 und 660 km Tiefe werden den Phasenumwandlungen der (Mg,Fe)2SiO4-Polymorphe Olivin (a-Polymorph) zu Wadsleyit (ß) und Ringwoodit (?) zugeordnet. Jedoch treten diese Unstetigkeiten global gesehen nicht exakt in der gleichen Tiefe auf, sondern weisen mitunter große Schwankungen auf. Dafür werden verschiedenste Gründe angeführt. Die vorliegende Arbeit soll in diesem Zusammenhang den Einfluss von Wasserstoff auf die Struktur und Phasenstabilitäten von Wadsleyit und Ringwoodit untersuchen sowie klären, ob der Einbau von Wasser in diese Minerale als Erklärung für die beobachteten Tiefenschwankungen der 520km-Diskontinuität herangezogen werden kann. Die experimentelle Herangehensweise an das Thema beinhaltete die Durchführung von Hochdrucksynthesen (veränderliche Parameter: Druck, Wassergehalt, chemische Zusammensetzung, Sauerstofffugazität) in einer Multi-Anvil-Apparatur sowie die anschließende ausführliche Untersuchung des synthetisierten Materials. Röntgenbeugungsanalysen sowie Mikrosondenuntersuchungen wurden angewendet, um die Phasen zu identifizieren und deren Struktur und chemische Zusammensetzung im Detail zu bestimmen. Das Hauptaugenmerk dieser Arbeit lag jedoch darin, Wasserstoff (und Eisen (Fe)) in der Struktur mit Hilfe von spektroskopischen Methoden zu lokalisieren, zu quantifizieren und den Einfluss der eingebauten Spezies auf die Struktur und Phasenstabilitäten von Wadsleyit und Ringwoodit zu bewerten. Im ersten Teil der Studie wurde daher das druckabhängige Verhalten von trockenem gegenüber wasserhaltigem Mg-Wadsleyit mittels IR-Spektroskopie untersucht. Dabei konnten wir zeigen, dass der Einbau von Wasserstoff die Phasenumwandlung vom orthorhombischen in den monoklinen Wadsleyit um etwa 1.6 GPa zu geringeren Drücken verschiebt. Im zweiten Teil wurde die genaue Positionierung von Wasserstoff innerhalb der Ringwooditstruktur untersucht. Der Hauptmechanismus konnte dabei oktaedrischen Leerstellen zugeordnet werden ([VMg(OH)2]x), der zweite wichtige Einbaumechanismus wird über die Hydrogranat-Substitution ([VSi(OH)4]x) vollzogen. Der dritte Teil der Arbeit befasste sich mit dem Effekt von nicht hydrostatischen Druckbedingungen auf die Struktur von wasserhaltigem Ringwoodit. Dabei konnten wir zeigen, dass derartige Bedingungen zu einer stress-induzierten Unordnung des Wasserstoffes führen kann. Im vierten Teil der Arbeit untersuchten wir den direkten Einfluss von Wasserstoff, Eisen und unterschiedlichen Sauerstofffugazitäten auf die Phasenbeziehungen zwischen Wadsleyit und Ringwoodit. Auf diese Weise war es uns möglich, zu beweisen, dass der Einbau von Wasserstoff das Stabilitätsfeld von Wadsleyit zu höheren Drücken hin erweitert und dass darüberhinaus dieser Effekt noch verstärkt auftritt, wenn die Bedingungen im Experiment eher oxidierend als reduzierend sind. Im letzten Teil der Studie wurden kalorimetrische Messungen am trockenen Wadsleyit durchgeführt. Die daraus gewonnenen Daten stellen die Grundlage für weitere Studien zum thermodynamischen Modellieren der Eigenschaften von trockenem und wasserhaltigem Wadsleyit und Ringwoodit dar. Anhand unserer Untersuchungen konnten wir zeigen, dass es tatsächlich einen Einfluss von eingebautem Wasser auf die Phasenbeziehungen zwischen Wadsleyit und Ringwoodit gibt, welcher die beobachteten Schwankungen bezüglich der Tiefe und Breite der 520km-Diskontinuität erklären kann.",
+          "url": "https://openalex.org/W2481783579",
+          "type": "dissertation",
+          "type_crossref": null
+        },
+        {
+          "title": "Seismic signature of a hydrous mantle transition zone",
+          "doi": "https://doi.org/10.1016/j.pepi.2015.11.005",
+          "year": 2015,
+          "abstract": "Although water has a major influence on tectonic and other geodynamic processes, little is known about its quantity and distribution within the deep Earth. In the last few decades, laboratory experiments on nominally anhydrous minerals (NAMs) of the transition zone have shown that these minerals can contain significant amounts of water, up to 3.3 wt%. In this study, we investigate if it is possible to use seismic observations to distinguish between a hydrous and anhydrous transition zone. We perform an extensive literature search of mineral experimental data, to generate a compilation of the water storage capacities, elastic parameters and phase boundary data for potentially hydrous minerals in the transition zone, and use thermodynamic modelling to compute synthetic seismic profiles of density, V P and V S at transition zone temperatures and pressures. We find that large uncertainties on the mineral phase equilibria (ca. 2 GPa) and elastic properties produce a wide range of seismic profiles. In particular, there is a lack of data at temperatures corresponding to those along a 1300 °C adiabat or hotter, which may be expected at transition zone pressures. Comparing our hydrous transition zone models with equivalent profiles at anhydrous conditions, we see that the depths of the 410 and 660 discontinuities cannot at present be used to map the water content of the transition zone due to these uncertainties. Further, while average velocities and densities inside the transition zone clearly decrease with increasing water content, there is a near-perfect trade-off with increases in temperature. It is therefore difficult to distinguish thermal from water effects, and the conventional view of a slow and thick transition zone for water and slow and thin transition zone for high temperature should be regarded with caution. A better diagnostic for water may be given by the average velocity gradients of the transition zone, which increase with increasing water content (but decrease for increasing temperature). However the significance of this effect depends on the degree of water saturation and partitioning between the NAMs. Since seismology is better able to constrain the thickness of the transition zone than velocity gradients, our study indicates that the most useful input from future mineral physics experiments would be to better constrain the phase relations between hydrous olivine and its high-pressure polymorphs, especially at high temperatures. Additionally, the uncertainties on the mineral seismic properties could be reduced significantly if the experimentally-observable correlations between bulk and shear moduli and their corresponding pressure derivatives would be published.",
+          "url": "https://openalex.org/W2192345410",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Constraining composition and temperature variations in the mantle transition zone",
+          "doi": "https://doi.org/10.1038/s41467-022-28709-7",
+          "year": 2022,
+          "abstract": "The mantle transition zone connects two major layers of Earth's interior that may be compositionally distinct: the upper mantle and the lower mantle. Wadsleyite is a major mineral in the upper mantle transition zone. Here, we measure the single-crystal elastic properties of hydrous Fe-bearing wadsleyite at high pressure-temperature conditions by Brillouin spectroscopy. Our results are then used to model the global distribution of wadsleyite proportion, temperature, and water content in the upper mantle transition zone by integrating mineral physics data with global seismic observations. Our models show that the upper mantle transition zone near subducted slabs is relatively cold, enriched in wadsleyite, and slightly more hydrated compared to regions where plumes are expected. This study provides direct evidence for the thermochemical heterogeneities in the upper mantle transition zone which is important for understanding the material exchange processes between the upper and lower mantle.",
+          "url": "https://openalex.org/W4214616847",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Water, Hydrous Melting, and Teleseismic Signature of the Mantle Transition Zone",
+          "doi": "https://doi.org/10.3390/geosciences9120505",
+          "year": 2019,
+          "abstract": "Recent geophysical and petrological observations indicate the presence of water and hydrous melts in and around the mantle transition zone (MTZ), for example, prominent low-velocity zones detected by seismological methods. Experimental data and computational predictions describe the influence of water on elastic properties of mantle minerals. Using thermodynamic relationships and published databases, we calculated seismic velocities and densities of mantle rocks in and around the MTZ in the presence of water for a plausible range of mantle potential temperatures. We then computed synthetic receiver functions to explore the influence of different water distribution patterns on the teleseismic signature. The results may improve our understanding and interpretation of seismic observations of the MTZ.",
+          "url": "https://openalex.org/W2994053243",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Sound Velocities of FeO‐Bearing Ringwoodite and Majorite: Implication for Martian Mantle Seismic Profiles",
+          "doi": "https://doi.org/10.1029/2025gl118991",
+          "year": 2026,
+          "abstract": "Compressional and shear wave velocities (Vp, Vs) of candidate Martian deep‐mantle minerals, FeO‐rich ringwoodite ((Mg 0.66 Fe 0.34) 2 SiO 4) and majorite (Mg 0.75 Fe 0.10 Al 0.26 Ca 0.07 Si 0.84 O 3), were measured up to 25 GPa and 700 K using Brillouin light scattering coupled with externally‐heated diamond anvil cells. Thermoelastic modeling of our results and literature data along a representative areotherm showed that Vp and Vs of FeO‐bearing ringwoodite are approximately 7.5% and 11.0% higher than that of the majorite. Our results reveal that velocity profiles of these Martian deep‐mantle minerals are more sensitive to variations in the ringwoodite/majorite (Mg/Si) ratio than to thermal and FeO chemical perturbations. Our best‐fit velocity model to a recent seismic model by Samuel et al. (2023, https://doi.org/10.1038/s41586‐023‐06601‐8) indicates the Martian mantle contains approximately 67 vol.% ringwoodite and 33 vol.% majorite, suggesting a ringwoodite‐rich aggregate in the Martian lowermost solid mantle. The ringwoodite‐majorite mantle likely co‐evolved with the FeO and other incompatible elements in the molten silicate layer above the Martian core‐mantle boundary.",
+          "url": "https://openalex.org/W7126188543",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Deep mantle melting, global water circulation and its implications for the stability of the ocean mass",
+          "doi": "https://doi.org/10.1186/s40645-020-00379-3",
+          "year": 2020,
+          "abstract": "Oceans on Earth are present as a result of dynamic equilibrium between degassing and regassing through the interaction with Earth’s interior. We review mineral physics, geophysical, and geochemical studies related to the global water circulation and conclude that the water content has a peak in the mantle transition zone (MTZ) with a value of 0.1–1 wt% (with large regional variations). When water-rich MTZ materials are transported out of the MTZ, partial melting occurs. Vertical direction of melt migration is determined by the density contrast between the melts and coexisting minerals. Because a density change associated with a phase transformation occurs sharply for a solid but more gradually for a melt, melts formed above the phase transformation depth are generally heavier than solids, whereas melts formed below the transformation depth are lighter than solids. Consequently, hydrous melts formed either above or below the MTZ return to the MTZ, maintaining its high water content. However, the MTZ water content cannot increase without limit. The melt-solid density contrast above the 410 km depends on the temperature. In cooler regions, melting will occur only in the presence of very water-rich materials. Melts produced in these regions have high water content and hence can be buoyant above the 410 km, removing water from the MTZ. Consequently, cooler regions of melting act as a water valve to maintain the water content of the MTZ near its threshold level (~ 0.1–1.0 wt%). Mass-balance considerations explain the observed near-constant sea-level despite large fluctuations over Earth history. Observations suggesting deep-mantle melting are reviewed including the presence of low-velocity anomalies just above and below the MTZ and geochemical evidence for hydrous melts formed in the MTZ. However, the interpretation of long-term sea-level change and the role of deep mantle melting in the global water circulation are non-unique and alternative models are reviewed. Possible future directions of studies on the global water circulation are proposed including geodynamic modeling, mineral physics and observational studies, and studies integrating results from different disciplines.",
+          "url": "https://openalex.org/W3113051064",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Water transport to the core–mantle boundary",
+          "doi": "https://doi.org/10.1093/nsr/nwab007",
+          "year": 2021,
+          "abstract": "Water is transported to Earth's interior in lithospheric slabs at subduction zones. Shallow dehydration fuels hydrous island arc magmatism but some water is transported deeper in cool slab mantle. Further dehydration at ∼700 km may limit deeper transport but hydrated phases in slab crust have considerable capacity for transporting water to the core-mantle boundary. Quantifying how much remains the challenge.",
+          "url": "https://openalex.org/W3139189065",
+          "type": "article",
+          "type_crossref": null
+        }
+      ],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "components": [
+          {
+            "claim_part": "يوجد خزان هائل من المياه المحبوسة داخل صخرة تدعى رينغوودايت على عمق يقارب سبعمائة كيلومتر تحت سطح الأرض",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "explanation": "تشير الأدبيات العلمية والأبحاث المتوفرة (مثل الدراسات حول الخصائص الفيزيائية ومحتوى الماء في معادن الوشاح مثل الوادسليت والرينغوودايت) إلى أن معادن مثل الرينغوودايت في منطقة الانتقال للوشاح قادرة على تخزين نسب مئوية من الماء في هياكلها البلورية وتلعب دوراً رئيسياً في تخزين ونقل المياه في الأعماق (بين حوالي 410 و 660 كم أو بالقرب من هذا النطاق)، إلا أن المستندات المقدمة لا تحتوي على دليل تجريبي مباشر ومحدد يثبت وجود \"خزان هائل من المياه المحبوسة\" بالحجم أو الوصف المطلق في العبارة على عمق سبعمائة كيلومتر بالضبط بطريقة توفر دليلاً مباشرًا شاملاً لكل جزء من الادعاء.",
+            "evidence_titles": [
+              "Evidence for the stability of ultrahydrous stishovite in Earth’s lower mantle",
+              "Influence of water on the physical properties of olivine, wadsleyite, and ringwoodite",
+              "Water incorporation in wadsleyite and ringwoodite",
+              "Seismic signature of a hydrous mantle transition zone",
+              "Constraining composition and temperature variations in the mantle transition zone",
+              "Water, Hydrous Melting, and Teleseismic Signature of the Mantle Transition Zone",
+              "Sound Velocities of FeO‐Bearing Ringwoodite and Majorite: Implication for Martian Mantle Seismic Profiles",
+              "Deep mantle melting, global water circulation and its implications for the stability of the ocean mass",
+              "Water transport to the core–mantle boundary"
+            ],
+            "evidence_type": "INDIRECT_EVIDENCE"
+          }
+        ],
+        "explanation": "الادعاء يشير إلى وجود خزان هائل من المياه داخل معدن الرينغوودايت على عمق يقارب 700 كيلومتر. على الرغم من أن الأبحاث المقدمة تناقش قدرة معادن الوشاح مثل الرينغوودايت (Ringwoodite) على دمج وتخزين الماء ضمن نطاق منطقة الانتقال في باطن الأرض (Mantle Transition Zone)، إلا أن الأدلة المتاحة في المستخلصات تُصنف كأدلة غير مباشر أو دراسات نظرية وتجريبية عامة للخصائص البلورية والمائية ولا تقدم إثباتًا مباشرًا كاملاً ومحددًا للادعاء بالصيغة المذكورة. بناءً على القواعد الصارمة، صنف الوضع كـ INSUFFICIENT_EVIDENCE.",
+        "limitations": "تعتمد هذه المراجعة حصراً على المستخلصات النصية المقدمة ولا تتضمن كافة الأدبيات الجيولوجية والجيوفيزيائية الكاملة المنشورة في هذا المجال."
+      }
+    },
+    {
+      "claim": "صخور رينغوودايت تعمل إسفنجاً يمتص الماء بفعل الضغط والحرارة في باطن الأرض",
+      "status": "UNVERIFIED",
+      "research_candidates": [],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "explanation": "No research abstracts were available.",
+        "supporting_papers": [],
+        "contradicting_papers": [],
+        "limitations": "No abstracts available for evaluation."
+      }
+    }
+  ]
+}
