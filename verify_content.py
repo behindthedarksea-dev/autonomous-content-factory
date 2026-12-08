@@ -497,6 +497,14 @@ def main():
 
             print("\nSCIENTIFIC ASSESSMENT:")
             print("STATUS:", assessment["status"])
+            
+            for component in assessment.get("components", []):
+                print("CLAIM PART:", component.get("claim_part"))
+                print("PART STATUS:", component.get("status"))
+                print("PART EXPLANATION:", component.get("explanation"))
+                print("EVIDENCE:", component.get("evidence_titles"))
+                print("-" * 40)
+                
             print("EXPLANATION:", assessment["explanation"])
             print("LIMITATIONS:", assessment["limitations"])
             
