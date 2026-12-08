@@ -397,11 +397,11 @@ def main():
 
             papers = search_openalex(search_query)
 
-if not papers:
-    print("OPENALEX: NO RESULTS. TRYING EUROPE PMC...")
-    papers = search_europe_pmc(search_query)
+            if not papers:
+              print("OPENALEX: NO RESULTS. TRYING EUROPE PMC...")
+              papers = search_europe_pmc(search_query)
 
-print("TOTAL RESEARCH CANDIDATES:", len(papers))
+            print("TOTAL RESEARCH CANDIDATES:", len(papers))
 
             papers = filter_relevant_papers(claim, papers)
 
