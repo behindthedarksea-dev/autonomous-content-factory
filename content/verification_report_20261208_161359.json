@@ -1,0 +1,59 @@
+{
+  "created_at": "2026-12-08T16:12:58.127338+00:00",
+  "content_file": "content/2026-12-08.md",
+  "claims": [
+    {
+      "claim": "أثبتت الدراسات الحديثة أن أوراق العديد من النباتات تتدلى وتنغلق تماماً عند غروب الشمس في ظاهرة تُعرف بـ 'نوم النباتات'، لتوفير الطاقة وإصلاح التلف",
+      "status": "UNVERIFIED",
+      "research_candidates": [],
+      "search_error": "The read operation timed out"
+    },
+    {
+      "claim": "تطلق النباتات إشارات كيميائية داخلية لتستيقظ قبل شروق الشمس بدقائق معدودة",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "The molecular interplay between the circadian clock and the plant immune signal, salicylic acid",
+          "doi": null,
+          "year": 2014,
+          "abstract": "Plants have evolved the circadian clock to anticipate environmental changes and coordinate internal biological processes. Recent studies unveiled the circadian regulation on plant immune responses as well as a reciprocal effect of immune activation on the clock activity. However, it is still largely unknown how the circadian clock interacts with specific immune signals. Plant hormone salicylic acid (SA) is a key immune signal. Its accumulation is sufficient to trigger immune responses and establish broad-spectrum resistance, known as systemic acquired resistance (SAR). My dissertation work studied whether SA could interact with the circadian clock and what potential mechanisms and the biological significance are. I first found that SA could reinforce the circadian clock through the modulation of redox state in an NONEXPRESSER OF PR 1 (NPR1)-dependent manner. The basal redox state manifested by the NADPH abundance is shown to display a circadian rhythm. Perturbation in this cellular redox rhythm caused by the immune signal SA is sensed by the master immune regulator NPR1. NPR1 then triggers defense genes expression to generate SAR as well as transcriptionally activates several clock genes to reinforce the circadian clock. Since the basal redox state, which reflects the cellular metabolic activities, is under the circadian control, the reinforced circadian clock may negate the SA-triggered redox perturbation to restore the normal redox rhythm. One of NPR1-regulated clock components is TIMMING OF CAB2 EXPRESSION 1 (TOC1). SA/NPR1-mediated increase in TOC1 expression alone could lead to dampening of SAR through direct transcriptional repression on defense genes. Since maintenance of the immune responses is an energy-costly process, the strength and duration of SAR, a preventative defense strategy, need to be fine-tuned to reduce unnecessary energy expenditure. Therefore, both SA-dependent circadian clock reinforcement and the specific clock component TOC1 induction help to ensure a proper immune induction and a balanced energy allocation between defense and normal metabolic activities. Besides the SA effects on the circadian clock, the circadian clock is found to reciprocally regulate SA biosynthesis. The clock gene, CCA1 HIKING EXPEDITION (CHE), and the major SA synthesis gene, ISOCHORISMATE SYNTHASE 1 (ICS1), show in-phase oscillatory rhythms, indicating that CHE may contribute to generation of the circadian rhythm of the basal SA level. I found that CHE, as a transcription factor, directly binds to the promoter of ICS1 to positively regulate its expression. After pathogen infection, CHE promotes endogenous SA biosynthesis and acts as a positive regulator of SAR. The function of the clock component CHE in activating ICS1 not only reveals a novel transcriptional regulatory mechanism of SA accumulation but also provides a new molecular link between the circadian clock and plant immunity. In summary, my dissertation studies identified previously unknown molecular mechanisms of how the circadian clock mediates SA biosynthesis and SA-triggered immune responses. The interplay between the circadian clock and SA achieves a balance between activation of immune responses and maintenance of normal metabolic activities. Further studies may explore how other plant immune signals affect the circadian clock as well as how different clock components coordinately regulate the plant immunity. These future directions will broaden our understanding about the clock-immunity crosstalk.",
+          "url": "https://openalex.org/W145553817",
+          "type": "dissertation",
+          "type_crossref": null
+        },
+        {
+          "title": "Genomic and Physiological Characterization of the Mutant time for coffee within the Arabidopsis thaliana Circadian Clock",
+          "doi": null,
+          "year": 2010,
+          "abstract": "ircadian clocks are internal timekeepers that provide organisms with a sense of time. These oscillators, which are entrained by external stimuli, predict the daily day/night transitions and have a periodicity of about 24 hours. The Arabidopsis thaliana circadian clock is composed of interconnected transcriptional-translational feedback loops. The morning expressed elements CCA1 and LHY, which are clock controlled and light inducible, repress the transcription of the evening element TOC1. At dusk, TOC1 repression is relieved as CCA1 and LHY protein diminish. Then TOC1 stimulates the expression of the morning components closing the loop. Still, how the light signal at dawn entrains this clock has remained elusive. time for coffee (tic) was originally reported as a circadian-clock mutant based on its early phase and a short period. It was found that tic is defective in sensing dawn because its clock incorrectly resets before morning light. Because TIC mRNA and protein were found to be constant through a diurnal cycle, an activation event could trigger TIC time-specific function within the oscillator. Therefore TIC action takes place before the expression of CCA1 and LHY and coincides in time with clock entrainment by light. In this thesis, I report the results from a microarray study that led to a detailed phenotypic analysis of tic in an effort to uncover the mechanism to clock entrainment. I could confirm and expand the defective clock-gene expression profile of tic. Interestingly tic showed increased transcriptional changes in response to the environment compared to wild type. Global transcriptomic analysis indicated that tic has altered redox homeostasis and defects in ABA signalling pathways. Furthermore GO enrichment analysis highlighted that stress and environmental responses were among the most abundant categories misexpressed in tic. In conclusion, TIC was found to be an essential component for global transcriptome reprogramming to a dawn light signal. The results obtained through the microarray analysis directed me to demonstrate that tic resulted in an array of pleiotropic phenotypes. Besides its clock defects, tic presented hypersensitivity to oxidative stress, altered ABA-related signalling and responses, such as drought tolerance, defects in iron homeostasis, alterations in starch metabolism and disrupted stress responses. Furthermore it is suggested that tic has a role in nucleotide and secondary metabolism. All together, I concluded that TIC functions in maintaining metabolic homeostasis through modulation of stress responses. In summary from the data presented here, I hypothesize that clock entrainment occurs through metabolic signals, probably derived from photosynthesis and cellular energy homeostasis. These signals would be integrated to the oscillator by TIC. In this way, TIC would promote the anticipation of the oncoming new day.",
+          "url": "https://openalex.org/W2099780608",
+          "type": "dissertation",
+          "type_crossref": null
+        },
+        {
+          "title": "Timing in plants – A rhythmic arrangement",
+          "doi": "https://doi.org/10.1016/j.febslet.2011.03.051",
+          "year": 2011,
+          "abstract": "The circadian clock regulates many aspects of plant physiology, growth and development. It produces daily rhythms of growth and metabolism, and interacts with signalling pathways controlling environmental responses over the course of a day or a year. Over the last decade, a combination of empirical research in molecular genetics and mathematical modelling, mostly utilising Arabidopsis thaliana, has led to the identification of many plant clock components and an understanding of their interlocking roles within the biochemical mechanism. The plant clock shares many characteristics of circadian clocks in other taxa, being temperature-compensated, capable of generating endogenous rhythms, of entraining to environmental cycles and regulated by means of transcription-translation feedback loops; however, few, if any, components of the plant clock appear to be shared with other organisms, indicating an independent evolutionary origin. In this review, we describe our current understanding of the central clockwork and how it receives input and regulates outputs. We also discuss the interaction between the clock and the environment, identifying areas, such as the integration of non-photic stimuli, where future work will lead to a fuller understanding of how the circadian system is embedded in plant physiology.",
+          "url": "https://openalex.org/W2020509277",
+          "type": "review",
+          "type_crossref": null
+        }
+      ],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "components": [
+          {
+            "claim_part": "تطلق النباتات إشارات كيميائية داخلية لتستيقظ قبل شروق الشمس بدقائق معدودة",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "explanation": "الملخصات المقدمة تناقش الساعة البيولوجية للنباتات وتوقعها للتغيرات البيئية والتنظيم اليومي، ولكنها لا تحتوي على دليل تجريبي مباشر يثبت أن النباتات تطلق إشارات كيميائية داخلية لتستيقظ قبل شروق الشمس بدقائق معدودة.",
+            "evidence_titles": [],
+            "evidence_type": "NO_CLEAR_EVIDENCE"
+          }
+        ],
+        "explanation": "الادعاء القائل بأن النباتات تطلق إشارات كيميائية لتستيقظ قبل شروق الشمس بدقائق معدودة لا يمتلك أدلة تجريبية مباشرة وكافية في الملخصات المتاحة لدعمه.",
+        "limitations": "تفتقر الملخصات المقدمة إلى بيانات تجريبية حول الإشارات الكيميائية المحددة التي تسبق شروق الشمس بدقائق للاستيقاظ."
+      }
+    }
+  ]
+}
