@@ -45,7 +45,6 @@ prompt = f"""
 """
 
 client = genai.Client(
-    enterprise=True,
     api_key=API_KEY
 )
 
