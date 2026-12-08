@@ -253,38 +253,67 @@ def search_crossref(query):
 
     params = urllib.parse.urlencode({
         "query.bibliographic": query,
-        "rows": 5,
-        "select": "title,DOI,published,abstract"
+        "rows": 15,
+        "select": "title,DOI,published,abstract,type"
     })
 
     url = "https://api.crossref.org/works?" + params
 
     request = urllib.request.Request(
         url,
-        headers={"User-Agent": "AutonomousContentFactory/1.0"}
+        headers={
+            "User-Agent": "AutonomousContentFactory/1.0"
+        }
     )
 
-    with urllib.request.urlopen(request, timeout=30) as response:
-        data = json.loads(response.read().decode("utf-8"))
+    data = None
+
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=45) as response:
+                data = json.loads(response.read().decode("utf-8"))
+            break
+
+        except urllib.error.HTTPError as error:
+            print(f"Crossref attempt {attempt + 1} failed: HTTP {error.code}")
+
+            if error.code == 429 or error.code >= 500:
+                time.sleep(10 * (attempt + 1))
+            else:
+                return []
+
+        except Exception as error:
+            print(f"Crossref attempt {attempt + 1} failed: {error}")
+            time.sleep(10)
+
+    if data is None:
+        print("CROSSREF FAILED AFTER 3 ATTEMPTS")
+        return []
 
     results = []
 
     for paper in data.get("message", {}).get("items", []):
 
         titles = paper.get("title", [])
-        title = titles[0] if titles else "No title"
+        title = titles[0] if titles else None
+        doi = paper.get("DOI")
+
+        if not title or not doi:
+            continue
+
+        published = paper.get("published", {}).get("date-parts", [])
+        year = published[0][0] if published and published[0] else None
 
         results.append({
             "title": title,
-            "doi": paper.get("DOI"),
-            "year": None,
+            "doi": doi,
+            "year": year,
             "abstract": paper.get("abstract", ""),
-            "url": "https://doi.org/" + paper["DOI"]
-            if paper.get("DOI") else None
+            "url": "https://doi.org/" + doi,
+            "type_crossref": paper.get("type")
         })
 
     return results
-
 
 
 def evaluate_claim(claim, papers):
