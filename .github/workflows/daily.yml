@@ -35,6 +35,9 @@ jobs:
       #- name: Test scientific research search
       #  run: python verify_claims.py
         
+      - name: Run pipeline unit tests
+        run: python -m unittest discover -s tests -v
+
       - name: Generate, verify, and automatically revise content
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -61,9 +64,6 @@ jobs:
             echo "CONTENT APPROVAL FAILED AFTER 3 ATTEMPTS"
             exit 1
           fi
-
-      - name: Run pipeline unit tests
-        run: python -m unittest discover -s tests -v
 
       - name: Save generated content
         run: |
