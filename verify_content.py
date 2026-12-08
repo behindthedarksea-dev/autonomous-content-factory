@@ -448,6 +448,11 @@ ABSTRACTS:
               component["status"] = "INSUFFICIENT_EVIDENCE"
               component["evidence_type"] = "NO_CLEAR_EVIDENCE"
 
+         for paper in supporting_sources:
+              print("VALIDATING SOURCE:", paper["title"])
+              print("SOURCE TYPE:", paper.get("type"))
+              print("SOURCE ABSTRACT:", paper.get("abstract", "")[:1500])
+
           elif all(
               paper.get("type") in non_original_types
               for paper in supporting_sources
