@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-12-08T15:27:48.370514+00:00",
+  "content_file": "content/2026-12-08.md",
+  "claims": [
+    {
+      "claim": "الغلاف الجوي يحيط بجسم الإنسان ويثقل عليه بوزن يعادل ضغط عود ثقاب على كل مليمتر مربع من البشرة",
+      "status": "UNVERIFIED",
+      "research_candidates": [],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "explanation": "No research abstracts were available.",
+        "supporting_papers": [],
+        "contradicting_papers": [],
+        "limitations": "No abstracts available for evaluation."
+      }
+    },
+    {
+      "claim": "الضغط الواقع على جسم الإنسان من الغلاف الجوي يوازي وزن سيارة صغيرة موزعة على الجسم بالكامل",
+      "status": "UNVERIFIED",
+      "research_candidates": [],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "explanation": "No research abstracts were available.",
+        "supporting_papers": [],
+        "contradicting_papers": [],
+        "limitations": "No abstracts available for evaluation."
+      }
+    },
+    {
+      "claim": "السوائل داخل جسم الإنسان تدفع إلى الخارج بنفس قوة الضغط الجوي لتصنع تعادلاً يحمي الجسم",
+      "status": "UNVERIFIED",
+      "research_candidates": [],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "explanation": "No research abstracts were available.",
+        "supporting_papers": [],
+        "contradicting_papers": [],
+        "limitations": "No abstracts available for evaluation."
+      }
+    }
+  ]
+}
