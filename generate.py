@@ -94,7 +94,8 @@ for attempt in range(5):
 
         except urllib.error.HTTPError as error:
         details = error.read().decode("utf-8", errors="replace")
-        print(f"HTTP ERROR: {error.code}")
+        print(f"ssssssssssssssssssssssssssssssssss: {error.code}")
+    print(f"HTTP ERROR: {error.code}")
         print(f"GOOGLE DETAILS: {details}")
 
         if error.code not in (429, 500, 502, 503, 504):
