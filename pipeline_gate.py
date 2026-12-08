@@ -10,6 +10,9 @@ def is_scientific_content(content):
 
 def validate_report(content, report):
     errors = []
+    if not is_scientific_content(content):
+        return errors
+
     claims = report.get("claims")
 
     if not isinstance(claims, list):
@@ -42,7 +45,7 @@ def validate_report(content, report):
         candidate_titles = {
             paper.get("title")
             for paper in item.get("research_candidates", [])
-            if isinstance(paper, dict) and paper.get("title")
+            if isinstance(paper, dict) and paper.get("title") and paper.get("doi") and paper.get("abstract", "").strip()
         }
 
         for part_index, component in enumerate(components, 1):
