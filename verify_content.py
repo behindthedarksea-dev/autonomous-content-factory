@@ -436,29 +436,28 @@ ABSTRACTS:
           raise ValueError("Invalid evidence type")
 
             if component.get("evidence_type") == "DIRECT_EVIDENCE":
+               evidence_titles = component.get("evidence_titles", [])
 
-          evidence_titles = component.get("evidence_titles", [])
+               supporting_sources = [
+                  paper for paper in usable_papers
+                  if paper.get("title") in evidence_titles
+               ]
 
-          supporting_sources = [
-              paper for paper in usable_papers
-              if paper.get("title") in evidence_titles
-          ]
+              if not supporting_sources:
+                component["status"] = "INSUFFICIENT_EVIDENCE"
+                component["evidence_type"] = "NO_CLEAR_EVIDENCE"
 
-          if not supporting_sources:
-              component["status"] = "INSUFFICIENT_EVIDENCE"
-              component["evidence_type"] = "NO_CLEAR_EVIDENCE"
+              elif all(
+                paper.get("type") in non_original_types
+                for paper in supporting_sources
+              ):
+                component["status"] = "INSUFFICIENT_EVIDENCE"
+                component["evidence_type"] = "REVIEW_ONLY"
 
-          elif all(
-              paper.get("type") in non_original_types
-              for paper in supporting_sources
-          ):
-              component["status"] = "INSUFFICIENT_EVIDENCE"
-              component["evidence_type"] = "REVIEW_ONLY"
-
-          for paper in supporting_sources:
-              print("VALIDATING SOURCE:", paper["title"])
-              print("SOURCE TYPE:", paper.get("type"))
-              print("SOURCE ABSTRACT:", paper.get("abstract", "")[:1500])
+             for paper in supporting_sources:
+                print("VALIDATING SOURCE:", paper["title"])
+                print("SOURCE TYPE:", paper.get("type"))
+                print("SOURCE ABSTRACT:", paper.get("abstract", "")[:1500])
               
       if not all(
           component["status"] == "SUPPORTED"
