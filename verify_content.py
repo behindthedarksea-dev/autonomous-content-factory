@@ -469,6 +469,9 @@ PAPERS:
 
     indices = data.get("relevant_indices", [])
 
+    print("FILTER RETURNED INDICES:", indices)
+    print("INDEX TYPES:", [type(i).__name__ for i in indices])
+
     return [
         papers[i]
         for i in indices
