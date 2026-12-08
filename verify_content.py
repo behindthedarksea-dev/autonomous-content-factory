@@ -115,9 +115,9 @@ Arabic claim:
 def search_openalex(query):
 
     params = urllib.parse.urlencode({
-      "search": query,
-      "per-page": 15,
-      "sort": "relevance_score:desc"
+        "search": query,
+        "per-page": 15,
+        "sort": "relevance_score:desc"
     })
 
     url = "https://api.openalex.org/works?" + params
@@ -129,8 +129,41 @@ def search_openalex(query):
         }
     )
 
-    with urllib.request.urlopen(request, timeout=30) as response:
-        data = json.loads(response.read().decode("utf-8"))
+    data = None
+
+    for attempt in range(3):
+
+        try:
+            with urllib.request.urlopen(request, timeout=45) as response:
+                data = json.loads(response.read().decode("utf-8"))
+
+            break
+
+        except urllib.error.HTTPError as error:
+
+            print(
+                f"OpenAlex attempt {attempt + 1} failed: "
+                f"HTTP {error.code}"
+            )
+
+            if error.code == 429:
+                wait_time = 20 * (attempt + 1)
+                print(f"Rate limited. Waiting {wait_time} seconds...")
+                time.sleep(wait_time)
+
+            elif error.code >= 500:
+                time.sleep(10)
+
+            else:
+                return []
+
+        except Exception as error:
+            print(f"OpenAlex attempt {attempt + 1} failed: {error}")
+            time.sleep(10)
+
+    if data is None:
+        print("OPENALEX FAILED AFTER 3 ATTEMPTS")
+        return []
 
     results = []
 
@@ -154,13 +187,13 @@ def search_openalex(query):
             abstract = " ".join(words)
 
         results.append({
-          "title": title,
-          "doi": doi,
-          "year": paper.get("publication_year"),
-          "abstract": abstract,
-          "url": paper.get("id"),
-          "type": paper.get("type"),
-          "type_crossref": paper.get("type_crossref")
+            "title": title,
+            "doi": doi,
+            "year": paper.get("publication_year"),
+            "abstract": abstract,
+            "url": paper.get("id"),
+            "type": paper.get("type"),
+            "type_crossref": paper.get("type_crossref")
         })
 
     return results
