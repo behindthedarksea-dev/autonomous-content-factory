@@ -183,8 +183,23 @@ def search_europe_pmc(query):
         headers={"User-Agent": "AutonomousContentFactory/1.0"}
     )
 
-    with urllib.request.urlopen(request, timeout=30) as response:
-        data = json.loads(response.read().decode("utf-8"))
+        data = None
+
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=45) as response:
+                data = json.loads(response.read().decode("utf-8"))
+            break
+
+        except Exception as error:
+            print(f"Europe PMC attempt {attempt + 1} failed: {error}")
+
+            if attempt < 2:
+                time.sleep(5)
+
+    if data is None:
+        print("EUROPE PMC FAILED AFTER 3 ATTEMPTS")
+        return []
 
     results = []
 
