@@ -153,11 +153,13 @@ def search_openalex(query):
             abstract = " ".join(words)
 
         results.append({
-            "title": title,
-            "doi": doi,
-            "year": paper.get("publication_year"),
-            "abstract": abstract,
-            "url": paper.get("id")
+          "title": title,
+          "doi": doi,
+          "year": paper.get("publication_year"),
+          "abstract": abstract,
+          "url": paper.get("id"),
+          "type": paper.get("type"),
+          "type_crossref": paper.get("type_crossref")
         })
 
     return results
@@ -537,6 +539,8 @@ def main():
 
             for paper in papers:
                 print("TITLE:", paper["title"])
+                print("PUBLICATION TYPE:", paper.get("type"))
+                print("CROSSREF TYPE:", paper.get("type_crossref"))
                 print("DOI:", paper["doi"])
 
             
