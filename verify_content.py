@@ -427,34 +427,35 @@ ABSTRACTS:
        "NO_CLEAR_EVIDENCE"
     ]
 
-    for component in components:
+        for component in components:
 
-      if component.get("status") not in allowed_statuses:
-          raise ValueError("Invalid component assessment status")
+        if component.get("status") not in allowed_statuses:
+            raise ValueError("Invalid component assessment status")
 
-      if component.get("evidence_type") not in allowed_evidence_types:
-          raise ValueError("Invalid evidence type")
+        if component.get("evidence_type") not in allowed_evidence_types:
+            raise ValueError("Invalid evidence type")
 
-            if component.get("evidence_type") == "DIRECT_EVIDENCE":
-               evidence_titles = component.get("evidence_titles", [])
+        if component.get("evidence_type") == "DIRECT_EVIDENCE":
 
-               supporting_sources = [
-                  paper for paper in usable_papers
-                  if paper.get("title") in evidence_titles
-               ]
+            evidence_titles = component.get("evidence_titles", [])
 
-              if not supporting_sources:
+            supporting_sources = [
+                paper for paper in usable_papers
+                if paper.get("title") in evidence_titles
+            ]
+
+            if not supporting_sources:
                 component["status"] = "INSUFFICIENT_EVIDENCE"
                 component["evidence_type"] = "NO_CLEAR_EVIDENCE"
 
-              elif all(
+            elif all(
                 paper.get("type") in non_original_types
                 for paper in supporting_sources
-              ):
+            ):
                 component["status"] = "INSUFFICIENT_EVIDENCE"
                 component["evidence_type"] = "REVIEW_ONLY"
 
-             for paper in supporting_sources:
+            for paper in supporting_sources:
                 print("VALIDATING SOURCE:", paper["title"])
                 print("SOURCE TYPE:", paper.get("type"))
                 print("SOURCE ABSTRACT:", paper.get("abstract", "")[:1500])
