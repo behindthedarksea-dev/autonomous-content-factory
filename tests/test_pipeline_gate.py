@@ -32,7 +32,8 @@ class PipelineGateTests(unittest.TestCase):
             "claims": [{
                 "research_candidates": [{
                     "title": "A directly relevant study",
-                    "doi": "10.1000/example"
+                    "doi": "10.1000/example",
+                    "abstract": "An original investigation directly testing the stated claim."
                 }],
                 "assessment": {
                     "status": "SUPPORTED",
