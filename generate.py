@@ -1,10 +1,8 @@
 
 import os
-import json
 import time
-import urllib.request
-import urllib.error
 from datetime import datetime, timezone
+from google import genai
 
 API_KEY = os.environ.get("GEMINI_API_KEY")
 
@@ -22,16 +20,19 @@ today = datetime.now(timezone.utc)
 category = categories[today.timetuple().tm_yday % len(categories)]
 
 prompt = f"""
-اكتب محتوى فيديو عربي قصير مدته 40 إلى 60 ثانية.
+أنت كاتب محتوى محترف لقناة عربية تفاعلية.
 
 نوع المحتوى: {category}
+
+اكتب فيديو مدته 40 إلى 60 ثانية.
 
 الشروط:
 - خطاف قوي في أول ثانيتين.
 - لغة عربية سهلة ومشوقة.
-- شجع المشاهد على التعليق.
+- شجع المشاهد على التعليق والمشاركة.
 - لا تخترع حقائق علمية.
-- وضح أن التحقيق خيالي إن كان خياليًا.
+- وضح أن التحقيق خيالي إذا كان خياليًا.
+- تجنب الأفكار المكررة.
 
 اكتب:
 العنوان:
@@ -43,61 +44,34 @@ prompt = f"""
 الهاشتاجات:
 """
 
-url = (
-    "https://generativelanguage.googleapis.com/"
-    "v1beta/models/gemini-2.5-flash:generateContent"
+client = genai.Client(
+    enterprise=True,
+    api_key=API_KEY
 )
-
-payload = {
-    "contents": [
-        {"parts": [{"text": prompt}]}
-    ]
-}
-
-request_data = json.dumps(payload).encode("utf-8")
 
 output = ""
 
 for attempt in range(5):
-    request = urllib.request.Request(
-        url,
-        data=request_data,
-        headers={
-            "Content-Type": "application/json",
-            "x-goog-api-key": API_KEY
-        },
-        method="POST"
-    )
-
     try:
-        with urllib.request.urlopen(request, timeout=180) as response:
-            result = json.loads(response.read().decode("utf-8"))
+        result = client.interactions.create(
+            model="gemini-3.5-flash-lite",
+            input=prompt
+        )
 
-        output = "\n".join(
-            part.get("text", "")
-            for candidate in result.get("candidates", [])
-            for part in candidate.get("content", {}).get("parts", [])
-        ).strip()
+        output = result.output_text.strip()
 
         if not output:
-            raise RuntimeError("Gemini returned no text")
+            raise RuntimeError("Gemini returned empty content")
 
         break
 
-    except urllib.error.HTTPError as error:
-        details = error.read().decode("utf-8", errors="replace")
-        print(f"HTTP ERROR: {error.code}")
-        print(f"GOOGLE DETAILS: {details}")
-
-        if error.code not in (429, 500, 502, 503, 504):
-            raise
+    except Exception as error:
+        print(f"Attempt {attempt + 1} failed: {error}")
 
         if attempt == 4:
             raise
 
-        wait = 5 * (2 ** attempt)
-        print(f"Retrying in {wait} seconds...")
-        time.sleep(wait)
+        time.sleep(5 * (2 ** attempt))
 
 os.makedirs("content", exist_ok=True)
 
