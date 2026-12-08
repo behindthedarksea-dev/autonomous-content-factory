@@ -297,7 +297,8 @@ Return ONLY valid JSON:
       "claim_part": "Specific factual component",
       "status": "INSUFFICIENT_EVIDENCE",
       "explanation": "Arabic explanation",
-      "evidence_titles": []
+      "evidence_titles": [],
+      "evidence_type": "NO_CLEAR_EVIDENCE"
     }}
   ],
   "explanation": "Overall explanation in Arabic",
@@ -308,6 +309,11 @@ Allowed statuses:
 SUPPORTED
 CONTRADICTED
 INSUFFICIENT_EVIDENCE
+Allowed evidence types:
+DIRECT_EVIDENCE
+INDIRECT_EVIDENCE
+REVIEW_ONLY
+NO_CLEAR_EVIDENCE
 
 CLAIM:
 {claim}
@@ -353,15 +359,25 @@ ABSTRACTS:
     if not isinstance(components, list) or not components:
         raise ValueError("No claim components returned")
 
+    allowed_evidence_types = [
+       "DIRECT_EVIDENCE",
+       "INDIRECT_EVIDENCE",
+       "REVIEW_ONLY",
+       "NO_CLEAR_EVIDENCE"
+    ]
+
     for component in components:
 
-        if component.get("status") not in allowed_statuses:
-            raise ValueError("Invalid component assessment status")
+      if component.get("status") not in allowed_statuses:
+          raise ValueError("Invalid component assessment status")
 
-    if not all(
-        component["status"] == "SUPPORTED"
-        for component in components
-    ):
+      if component.get("evidence_type") not in allowed_evidence_types:
+          raise ValueError("Invalid evidence type")
+
+      if not all(
+          component["status"] == "SUPPORTED"
+          for component in components
+      ):
         assessment["status"] = "INSUFFICIENT_EVIDENCE"
 
     return assessment
@@ -501,6 +517,7 @@ def main():
             for component in assessment.get("components", []):
                 print("CLAIM PART:", component.get("claim_part"))
                 print("PART STATUS:", component.get("status"))
+                print("EVIDENCE TYPE:", component.get("evidence_type"))
                 print("PART EXPLANATION:", component.get("explanation"))
                 print("EVIDENCE:", component.get("evidence_titles"))
                 print("-" * 40)
