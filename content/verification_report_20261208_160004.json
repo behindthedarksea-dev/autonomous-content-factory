@@ -1,0 +1,401 @@
+{
+  "created_at": "2026-12-08T15:58:47.316438+00:00",
+  "content_file": "content/2026-12-08.md",
+  "claims": [
+    {
+      "claim": "الدماغ لا يمتلك غرفة سيطرة مركزية واحدة للوعي",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "Large‐scale neurocognitive networks and distributed processing for attention, language, and memory",
+          "doi": "https://doi.org/10.1002/ana.410280502",
+          "year": 1990,
+          "abstract": "Cognition and comportment are subserved by interconnected neural networks that allow high-level computational architectures including parallel distributed processing. Cognitive problems are not resolved by a sequential and hierarchical progression toward predetermined goals but instead by a simultaneous and interactive consideration of multiple possibilities and constraints until a satisfactory fit is achieved. The resultant texture of mental activity is characterized by almost infinite richness and flexibility. According to this model, complex behavior is mapped at the level of multifocal neural systems rather than specific anatomical sites, giving rise to brain-behavior relationships that are both localized and distributed. Each network contains anatomically addressed channels for transferring information content and chemically addressed pathways for modulating behavioral tone. This approach provides a blueprint for reexploring the neurological foundations of attention, language, memory, and frontal lobe function.",
+          "url": "https://openalex.org/W2158090607",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Distributed processing and temporal codes in neuronal networks",
+          "doi": "https://doi.org/10.1007/s11571-009-9087-z",
+          "year": 2009,
+          "abstract": "The cerebral cortex presents itself as a distributed dynamical system with the characteristics of a small world network. The neuronal correlates of cognitive and executive processes often appear to consist of the coordinated activity of large assemblies of widely distributed neurons. These features require mechanisms for the selective routing of signals across densely interconnected networks, the flexible and context dependent binding of neuronal groups into functionally coherent assemblies and the task and attention dependent integration of subsystems. In order to implement these mechanisms, it is proposed that neuronal responses should convey two orthogonal messages in parallel. They should indicate (1) the presence of the feature to which they are tuned and (2) with which other neurons (specific target cells or members of a coherent assembly) they are communicating. The first message is encoded in the discharge frequency of the neurons (rate code) and it is proposed that the second message is contained in the precise timing relationships between individual spikes of distributed neurons (temporal code). It is further proposed that these precise timing relations are established either by the timing of external events (stimulus locking) or by internal timing mechanisms. The latter are assumed to consist of an oscillatory modulation of neuronal responses in different frequency bands that cover a broad frequency range from <2 Hz (delta) to >40 Hz (gamma) and ripples. These oscillations limit the communication of cells to short temporal windows whereby the duration of these windows decreases with oscillation frequency. Thus, by varying the phase relationship between oscillating groups, networks of functionally cooperating neurons can be flexibly configurated within hard wired networks. Moreover, by synchronizing the spikes emitted by neuronal populations, the saliency of their responses can be enhanced due to the coincidence sensitivity of receiving neurons in very much the same way as can be achieved by increasing the discharge rate. Experimental evidence will be reviewed in support of the coexistence of rate and temporal codes. Evidence will also be provided that disturbances of temporal coding mechanisms are likely to be one of the pathophysiological mechanisms in schizophrenia.",
+          "url": "https://openalex.org/W2139741681",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Neurocognitive networks and selectively distributed processing.",
+          "doi": null,
+          "year": 1994,
+          "abstract": "The association cortex of the human brain can be divided into unimodal and transmodal components. Unimodal (modality-specific) cortical areas are subdivided into upstream regions specialized for encoding unitary features of experience and downstream regions which are specialized for encoding composite features. Modality-specific features lead to multimodal knowledge through the mediation of transmodal areas in the brain. These transmodal areas include cortical regions that are conventionally designated as heteromodal, paralimbic and limbic cortex. Contrary to earlier formulations, it is no longer thought that these transmodal areas contain a convergent residue of knowledge. Instead, it appears that the role of these transmodal areas is to contain a road map for the multifocal binding and calling up of distributed information in multiple modalities. Knowledge can thus be encoded in a flexible distributed rather than rigid convergent form. Observations on patients with focal neurological lesions indicate that transmodal areas act like neural hubs (or gateways) for accessing critical domains of knowledge rather than as dedicated centers for specific cognitive functions. In the processes related to memory, a limbic structure such as the hippocampus does not act as a bank for specific memories but as a critical node for accessing distributed information related to recently acquired experience. Damage to a sufficient volume of the limbic system interferes with the coherence of recall and storage even though the constituent fragments of the corresponding experiences may remain stored quite well in other parts of the brain.(ABSTRACT TRUNCATED AT 250 WORDS)",
+          "url": "https://openalex.org/W2408579222",
+          "type": "article",
+          "type_crossref": null
+        }
+      ],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "components": [
+          {
+            "claim_part": "الدماغ لا يمتلك غرفة سيطرة مركزية واحدة للوعي",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "explanation": "الملخصات المقدمة تناقش المعالجة الموزعة والشبكات العصوية المعرفية (مثل المعالجة المتوازية الموزعة والنظم العصبية واسعة النطاق)، ولكنها لا تقدم أدلة تجريبية مباشرة تثبت بشكل قاطع وخاص عدم وجود «غرفة سيطرة مركزية واحدة للوعي»، كما أن بعض المصادر عبارة عن مقالات مراجعة.",
+            "evidence_titles": [],
+            "evidence_type": "REVIEW_ONLY"
+          }
+        ],
+        "explanation": "على الرغم من أن الأدبيات المقدمة تشير إلى أن الوظائف الإدراكية والوعي تعتمد على شبكات عصبية موزعة وليست مركزية، إلا أن الملخصات لا تحتوي على دراسات تجريبية مباشرة كافية ومصنفة بشكل يتيح اعتماد الادعاء بشكل كامل ومستقل وفقاً للقواعد الصارمة.",
+        "limitations": "تعتمد الأدلة المتاحة على مقالات مراجعة ومناقشات نظرية للشبكات العصبية الموزعة دون وجود دراسة تجريبية مباشرة تختبر وتثبت عدم وجود مركز واحد للوعي بشكل قاطع."
+      }
+    },
+    {
+      "claim": "مراكز البصر في الجزء الخلفي من رأس الإنسان هي التي تعالج الصور",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "Stereopsis-processing regions in the human parieto-occipital cortex",
+          "doi": "https://doi.org/10.1097/00001756-200107200-00043",
+          "year": 2001,
+          "abstract": "We performed fMRI on the human parieto-occipital cortex in order to identify the neural processing regions of stereopsis. Visual stimulation for stereopsis was performed with a random-dot stereogram displayed in the image guides of a new binocular visual stimulation device that we developed. Interestingly, regions from the dorsal portion of the occipital lobe to the superior parietal lobule were activated by binocular disparity, while the inferior parietal lobule was not activated. Moreover, these regions were shown as dominant in the right hemisphere. Functional brain mapping revealed that the processing regions of stereopsis were dorsally located in parieto-occipital cortex, and that the superior parietal lobule is an important region for neural processing of human stereopsis.",
+          "url": "https://openalex.org/W2021493865",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Object-related activity revealed by functional magnetic resonance imaging in human occipital cortex.",
+          "doi": "https://doi.org/10.1073/pnas.92.18.8135",
+          "year": 1995,
+          "abstract": "The stages of integration leading from local feature analysis to object recognition were explored in human visual cortex by using the technique of functional magnetic resonance imaging. Here we report evidence for object-related activation. Such activation was located at the lateral-posterior aspect of the occipital lobe, just abutting the posterior aspect of the motion-sensitive area MT/V5, in a region termed the lateral occipital complex (LO). LO showed preferential activation to images of objects, compared to a wide range of texture patterns. This activation was not caused by a global difference in the Fourier spatial frequency content of objects versus texture images, since object images produced enhanced LO activation compared to textures matched in power spectra but randomized in phase. The preferential activation to objects also could not be explained by different patterns of eye movements: similar levels of activation were observed when subjects fixated on the objects and when they scanned the objects with their eyes. Additional manipulations such as spatial frequency filtering and a 4-fold change in visual size did not affect LO activation. These results suggest that the enhanced responses to objects were not a manifestation of low-level visual processing. A striking demonstration that activity in LO is uniquely correlated to object detectability was produced by the \"Lincoln\" illusion, in which blurring of objects digitized into large blocks paradoxically increases their recognizability. Such blurring led to significant enhancement of LO activation. Despite the preferential activation to objects, LO did not seem to be involved in the final, \"semantic,\" stages of the recognition process. Thus, objects varying widely in their recognizability (e.g., famous faces, common objects, and unfamiliar three-dimensional abstract sculptures) activated it to a similar degree. These results are thus evidence for an intermediate link in the chain of processing stages leading to object recognition in human visual cortex.",
+          "url": "https://openalex.org/W2051697612",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "The kinetic occipital region in human visual cortex",
+          "doi": "https://doi.org/10.1093/cercor/7.3.283",
+          "year": 1997,
+          "abstract": "In the present study we showed that the kinetic occipital (KO) region, located laterally in occipital cortex approximately 20 mm behind human MT/V5, can be strongly and bilaterally activated under passive viewing conditions. We used continuous, randomly changing visual stimulation to compare kinetic gratings to uniform motion and kinetic gratings to luminance defined gratings. The KO activations under these passive conditions are stronger than those observed when the two types of gratings are compared under active conditions, i.e. while subjects perform a task (counting gratings of a given orientation). Region KO was shown to process both shape and motion information, the conjunction of which is typically present in kinetic contours. Area MT/V5 also processes these two aspects of visual stimulation but favors motion signals. Clear segregation of shape and motion processing was observed only in occipitotemporal and parietal regions respectively. Although neurons with properties similar to those derived from the conditions activating the KO region have been documented in the macaque monkey, their location seems inappropriate for them to correspond to the KO activation observed in humans.",
+          "url": "https://openalex.org/W2081139750",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Two Retinotopic Visual Areas in Human Lateral Occipital Cortex",
+          "doi": "https://doi.org/10.1523/jneurosci.1657-06.2006",
+          "year": 2006,
+          "abstract": "We describe two visual field maps, lateral occipital areas 1 (LO1) and 2 (LO2), in the human lateral occipital cortex between the dorsal part of visual area V3 and visual area V5/MT+. Each map contained a topographic representation of the contralateral visual hemifield. The eccentricity representations were shared with V1/V2/V3. The polar angle representation in LO1 extended from the lower vertical meridian (at the boundary with dorsal V3) through the horizontal to the upper vertical meridian (at the boundary with LO2). The polar angle representation in LO2 was the mirror-reversal of that in LO1. LO1 and LO2 overlapped with the posterior part of the object-selective lateral occipital complex and the kinetic occipital region (KO). The retinotopy and functional properties of LO1 and LO2 suggest that they correspond to two new human visual areas, which lack exact homologues in macaque visual cortex. The topography, stimulus selectivity, and anatomical location of LO1 and LO2 indicate that they integrate shape information from multiple visual submodalities in retinotopic coordinates.",
+          "url": "https://openalex.org/W2064073697",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "A sequence of object-processing stages revealed by fMRI in the human occipital lobe",
+          "doi": "https://doi.org/10.1002/(sici)1097-0193(1998)6:4<316::aid-hbm9>3.0.co;2-6",
+          "year": 1998,
+          "abstract": "Functional magnetic resonance imaging was used in combined functional selectivity and retinotopic mapping tests to reveal object-related visual areas in the human occipital lobe. Subjects were tested with right, left, up, or down hemivisual field stimuli which were composed of images of natural objects (faces, animals, man-made objects) or highly scrambled (1,024 elements) versions of the same images. In a similar fashion, the horizontal and vertical meridians were mapped to define the borders of these areas. Concurrently, the same cortical sites were tested for their sensitivity to image-scrambling by varying the number of scrambled picture fragments (from 16-1,024) while controlling for the Fourier power spectrum of the pictures and their order of presentation. Our results reveal a stagewise decrease in retinotopy and an increase in sensitivity to image-scrambling. Three main distinct foci were found in the human visual object recognition pathway (Ungerleider and Haxby [1994]: Curr Opin Neurobiol 4:157-165): 1) Retinotopic primary areas V1-3 did not exhibit significant reduction in activation to scrambled images. 2) Areas V4v (Sereno et al., [1995]: Science 268:889-893) and V3A (De Yoe et al., [1996]: Proc Natl Acad Sci USA 93:2382-2386; Tootell et al., [1997]: J Neurosci 71:7060-7078) manifested both retinotopy and decreased activation to highly scrambled images. 3) The essentially nonretinotopic lateral occipital complex (LO) (Malach et al., [1995]: Proc Natl Acad Sci USA 92:8135-8139; Tootell et al., [1996]: Trends Neurosci 19:481-489) exhibited the highest sensitivity to image scrambling, and appears to be homologous to macaque the infero-temporal (IT) cortex (Tanaka [1996]: Curr Opin Neurobiol 523-529). Breaking the images into 64, 256, or 1,024 randomly scrambled blocks reduced activation in LO voxels. However, many LO voxels remained significantly activated by mildly scrambled images (16 blocks). These results suggest the existence of object-fragment representation in LO.",
+          "url": "https://openalex.org/W2130737558",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Maps of Visual Space in Human Occipital Cortex Are Retinotopic, Not Spatiotopic",
+          "doi": "https://doi.org/10.1523/jneurosci.5476-07.2008",
+          "year": 2008,
+          "abstract": "We experience the visual world as phenomenally invariant to eye position, but almost all cortical maps of visual space in monkeys use a retinotopic reference frame, that is, the cortical representation of a point in the visual world is different across eye positions. It was recently reported that human cortical area MT (unlike monkey MT) represents stimuli in a reference frame linked to the position of stimuli in space, a \"spatiotopic\" reference frame. We used visuotopic mapping with blood oxygen level-dependent functional magnetic resonance imaging signals to define 12 human visual cortical areas, and then determined whether the reference frame in each area was spatiotopic or retinotopic. We found that all 12 areas, including MT, represented stimuli in a retinotopic reference frame. Although there were patches of cortex in and around these visual areas that were ostensibly spatiotopic, none of these patches exhibited reliable stimulus-evoked responses. We conclude that the early, visuotopically organized visual cortical areas in the human brain (like their counterparts in the monkey brain) represent stimuli in a retinotopic reference frame.",
+          "url": "https://openalex.org/W2023350789",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Representation of the Visual Field in the Human Occipital Cortex: A Magnetic Resonance Imaging and Perimetric Correlation",
+          "doi": "https://doi.org/10.1001/archopht.117.2.208",
+          "year": 1999,
+          "abstract": "OBJECTIVES: To evaluate the retinotopic map of the human occipital cortex by correlating magnetic resonance imaging (MRI) findings with visual field defects in patients with occipital lobe infarcts and to assess the compatibility between our cliniconeuroimaging findings and the location of lesions predicted by the classic Holmes map and a revised map. METHODS: Magnetic resonance images were obtained in 14 patients with occipital lobe infarcts. Visual field analysis was performed with tangent screen, the Goldmann perimeter, and the Humphrey Field Analyzer. Based on the pattern of visual field deficit, the location of the lesion in the mesial occipital lobe in each patient was predicted using the Holmes map and other retinotopic maps of the occipital cortex. The predicted location of the lesion was then compared with its actual location shown on MRI to assess the compatibility between our data and the other maps. These maps determine retinotopic correlates of the medial occipital lobe, but they cannot establish correlates of the striate cortex (V1). The medial occipital representation of central vision was evaluated by regression analysis. RESULTS: The MRI correlations in this study confirmed gross estimates of the retinotopic organization of the occipital cortex. However, our findings did not correlate exactly with the Holmes map. We determined that the central 15 degrees of vision occupies 37% of the total surface area of the human medial occipital lobe. Based on our data, a refined retinotopic map is presented. CONCLUSIONS: The resolution of conventional MRI testifies to its considerable value in localizing occipital lobe lesions. Our findings support, and refine, the Holmes map of the human occipital cortex.",
+          "url": "https://openalex.org/W2143680283",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Visual Size Processing in Early Visual Cortex Follows Lateral Occipital Cortex Involvement",
+          "doi": "https://doi.org/10.1523/jneurosci.2437-19.2020",
+          "year": 2020,
+          "abstract": "Neural activation in the early visual cortex (EVC) reflects the perceived rather than retinal size of stimuli, suggesting that feedback possibly from extrastriate regions modulates retinal size information in EVC. Meanwhile, the lateral occipital cortex (LOC) has been suggested to be critically involved in object size processing. To test for the potential contributions of feedback modulations on size representations in EVC, we investigated the dynamics of relevant processes using transcranial magnetic stimulation (TMS). Specifically, we briefly disrupted the neural activity of EVC and LOC at early, intermediate, and late time windows while participants performed size judgment tasks in either an illusory or neutral context. TMS over EVC and LOC allowed determining whether these two brain regions are relevant for generating phenomenological size impressions. Furthermore, the temporal order of TMS effects allowed inferences on the dynamics of information exchange between the two areas. Particularly, if feedback signals from LOC to EVC are crucial for generating altered size representations in EVC, then TMS effects over EVC should be observed simultaneously or later than the effects following LOC stimulation. The data from 20 humans (13 females) revealed that TMS over both EVC and LOC impaired illusory size perception. However, the strongest effects of TMS applied over EVC occurred later than those of LOC, supporting a functionally relevant feedback modulation from LOC to EVC for scaling size information. Our results suggest that context integration and the concomitant change of perceived size require LOC and result in modulating representations in EVC via recurrent processing. SIGNIFICANCE STATEMENT How we perceive an object's size is not entirely determined by its physical size or the size of its retinal representation but also the spatial context. Using transcranial magnetic stimulation, we investigated the role of the early visual cortex (EVC) and the higher-level visual area, lateral occipital cortex (LOC), known to be critically involved in object processing, in transforming an initial retinal representation into one that reflects perceived size. Transcranial magnetic stimulation altered size perception earlier over LOC compared with EVC, suggesting that context integration and the concomitant change in perceived size representations in EVC rely on feedback from LOC.",
+          "url": "https://openalex.org/W3021661984",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Cue-Invariant Activation in Object-Related Areas of the Human Occipital Lobe",
+          "doi": "https://doi.org/10.1016/s0896-6273(00)80526-7",
+          "year": 1998,
+          "abstract": "",
+          "url": "https://openalex.org/W2145668416",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "The Face-Processing Network Is Resilient to Focal Resection of Human Visual Cortex",
+          "doi": "https://doi.org/10.1523/jneurosci.4509-15.2016",
+          "year": 2016,
+          "abstract": "UNLABELLED: Human face perception requires a network of brain regions distributed throughout the occipital and temporal lobes with a right hemisphere advantage. Present theories consider this network as either a processing hierarchy beginning with the inferior occipital gyrus (occipital face area; IOG-faces/OFA) or a multiple-route network with nonhierarchical components. The former predicts that removing IOG-faces/OFA will detrimentally affect downstream stages, whereas the latter does not. We tested this prediction in a human patient (Patient S.P.) requiring removal of the right inferior occipital cortex, including IOG-faces/OFA. We acquired multiple fMRI measurements in Patient S.P. before and after a preplanned surgery and multiple measurements in typical controls, enabling both within-subject/across-session comparisons (Patient S.P. before resection vs Patient S.P. after resection) and between-subject/across-session comparisons (Patient S.P. vs controls). We found that the spatial topology and selectivity of downstream ipsilateral face-selective regions were stable 1 and 8 month(s) after surgery. Additionally, the reliability of distributed patterns of face selectivity in Patient S.P. before versus after resection was not different from across-session reliability in controls. Nevertheless, postoperatively, representations of visual space were typical in dorsal face-selective regions but atypical in ventral face-selective regions and V1 of the resected hemisphere. Diffusion weighted imaging in Patient S.P. and controls identifies white matter tracts connecting retinotopic areas to downstream face-selective regions, which may contribute to the stable and plastic features of the face network in Patient S.P. after surgery. Together, our results support a multiple-route network of face processing with nonhierarchical components and shed light on stable and plastic features of high-level visual cortex following focal brain damage. SIGNIFICANCE STATEMENT: Brain networks consist of interconnected functional regions commonly organized in processing hierarchies. Prevailing theories predict that damage to the input of the hierarchy will detrimentally affect later stages. We tested this prediction with multiple brain measurements in a rare human patient requiring surgical removal of the putative input to a network processing faces. Surprisingly, the spatial topology and selectivity of downstream face-selective regions are stable after surgery. Nevertheless, representations of visual space were typical in dorsal face-selective regions but atypical in ventral face-selective regions and V1. White matter connections from outside the face network may support these stable and plastic features. As processing hierarchies are ubiquitous in biological and nonbiological systems, our results have pervasive implications for understanding the construction of resilient networks.",
+          "url": "https://openalex.org/W2497694182",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Neuronal Generators of Visual Evoked Potentials in Humans: Visual Processing in the Human Cortex",
+          "doi": "https://doi.org/10.1111/j.1528-1157.1997.tb01146.x",
+          "year": 1997,
+          "abstract": "PURPOSE: We wished to define the localization of cortical generators of visual (pattern) evoked potentials (VEP) and the temporal sequence of activation in the occipital region. METHODS: In 4 candidates for epilepsy surgery, a large array of subdural electrodes was placed over occipital areas. Checkerboard pattern reversal stimuli were generated and the epileptogenic focus was localized and functionally mapped. Magnetic resonance imaging did not show any occipital lesions in any of the 4 patients. RESULTS: The area first activated was the lingual gyrus in the mesial occipital lobe (negative potential peaks at approximately 70 ms), followed by an area superior to the calcarine fissure (negative peaks at approximately 80 ms). Later (starting at approximately 90 ms), there were positive potentials over the occipital pole and lingual gyrus, followed by potentials at the lateral occipital lobe. CONCLUSIONS: These data support the idea that VEP are generated in the mesial and lateral occipital cortex by different circumscribed neuronal generators with different latencies of activation. The scalp-recorded N1 and P1 potential peaks most likely derive from the progressive activation of neuronal masses in different regions of the occipital lobe.",
+          "url": "https://openalex.org/W2168242579",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Hierarchical Processing of Face Viewpoint in Human Visual Cortex",
+          "doi": "https://doi.org/10.1523/jneurosci.4770-11.2012",
+          "year": 2012,
+          "abstract": "The ability to recognize objects across different viewpoints (view invariance) is a remarkable property of the primate visual system. According to a prominent theory, view information is represented by view-selective mechanisms at early stages of visual processing and gradually becomes view invariant in high-level visual areas. Single-cell recording studies have also reported an intermediate step of partial view invariance for mirror-symmetric face views. Nevertheless, similar evidence for this type of hierarchical processing for face view has not been reported yet in the human visual cortex. The present functional magnetic resonance imaging study used state-of-the-art multivariate pattern analysis to explore face-view tuning in the human visual cortex. Our results revealed that consistent with a view-selective representation, face view can be successfully decoded in face and object-selective regions as well as in early visual cortex. Critically, similar neural representations for mirror-symmetric views were found in high-level but not in low-level visual areas. Our results support the notion of gradual emergence of view-invariant representation with invariance for mirror-symmetric images as an intermediate step and propose putative neural correlates of mirror-image confusion in the human brain.",
+          "url": "https://openalex.org/W2054444784",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "A direct demonstration of functional specialization in human visual cortex",
+          "doi": "https://doi.org/10.1523/jneurosci.11-03-00641.1991",
+          "year": 1991,
+          "abstract": "We have used positron emission tomography (PET), which measures regional cerebral blood flow (rCBF), to demonstrate directly the specialization of function in the normal human visual cortex. A novel technique, statistical parametric mapping, was used to detect foci of significant change in cerebral blood flow within the prestriate cortex, in order to localize those parts involved in the perception of color and visual motion. For color, we stimulated the subjects with a multicolored abstract display containing no recognizable objects (Land color Mondrian) and contrasted the resulting blood flow maps with those obtained when subjects viewed an identical display consisting of equiluminous shades of gray. The comparison identified a unique area (area V4) located in the lingual and fusiform gyri of the prestriate cortex. For motion, blood flow maps when subjects viewed moving or stationary black and white random-square patterns were contrasted. The comparison identified a unique area located in the region of the temporo-parieto-occipital junction (area V5). We thus provide direct evidence to show that, just as in the macaque monkey, different areas of the human prestriate visual cortex are specialized for different attributes of vision. The striate cortex (V1) and the contiguous visual area (V2), which in the monkey brain feed both the homologous areas, were active in all 4 conditions. This pattern of activity allowed us to use an extension of the approach to assess the functional relationship between the 3 areas during color and motion stimulation. This is based on an hypothesis-led analysis of the covariance structure of the blood flow maps and promises to be a powerful tool for inferring anatomical pathways in the normal human brain.(ABSTRACT TRUNCATED AT 250 WORDS)",
+          "url": "https://openalex.org/W1578804663",
+          "type": "article",
+          "type_crossref": null
+        }
+      ],
+      "assessment": {
+        "status": "SUPPORTED",
+        "components": [
+          {
+            "claim_part": "مراكز البصر في الجزء الخلفي من رأس الإنسان هي التي تعالج الصور",
+            "status": "SUPPORTED",
+            "explanation": "تدعم الدراسات التجريبية المقدمة (مثل دراسات التصوير بالرنين المغناطيسي الوظيفي والتخطيط العصبي) حقيقة أن مناطق القشرة البصرية المسؤولة عن معالجة الصور ورؤية الأشياء والألوان والحركة تقع في القشرة القذالية (occipital cortex) في الجزء الخلفي من الدماغ البشري.",
+            "evidence_titles": [
+              "Stereopsis-processing regions in the human parieto-occipital cortex",
+              "Object-related activity revealed by functional magnetic resonance imaging in human occipital cortex.",
+              "The kinetic occipital region in human visual cortex",
+              "Two Retinotopic Visual Areas in Human Lateral Occipital Cortex",
+              "A sequence of object-processing stages revealed by fMRI in the human occipital lobe",
+              "Maps of Visual Space in Human Occipital Cortex Are Retinotopic, Not Spatiotopic",
+              "Representation of the Visual Field in the Human Occipital Cortex: A Magnetic Resonance Imaging and Perimetric Correlation",
+              "Visual Size Processing in Early Visual Cortex Follows Lateral Occipital Cortex Involvement",
+              "The Face-Processing Network Is Resilient to Focal Resection of Human Visual Cortex",
+              "Neuronal Generators of Visual Evoked Potentials in Humans: Visual Processing in the Human Cortex",
+              "Hierarchical Processing of Face Viewpoint in Human Visual Cortex",
+              "A direct demonstration of functional specialization in human visual cortex"
+            ],
+            "evidence_type": "DIRECT_EVIDENCE"
+          }
+        ],
+        "explanation": "الادعاء القائل بأن مراكز البصر في الجزء الخلفي من رأس الإنسان هي التي تعالج الصور مدعوم بشكل مباشر وقوي من قبل الأبحاث والدراسات التجريبية المتعددة المتوفرة في الملخصات والتي تثبت نشاط القشرة القذالية (Occipital cortex) في معالجة المعلومات البصرية.",
+        "limitations": "لا توجد قيود كبيرة نظراً لوجود أدلة تجريبية مباشرة وكافية تؤكد الموضع التشريحي والوظيفة."
+      }
+    },
+    {
+      "claim": "المشاعر والوظائف الإدراكية تذهب إلى الفص الجبهي في الدماغ",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "Adult Clinical Neuropsychology: Lessons from Studies of the Frontal Lobes",
+          "doi": "https://doi.org/10.1146/annurev.psych.53.100901.135220",
+          "year": 2002,
+          "abstract": "Clinical neuropsychologists have adopted numerous (and sometimes conflicting) approaches to the assessment of brain-behavior relationships. We review the historical development of these approaches and we advocate an approach to clinical neuropsychology that is informed by recent findings from cognitive neuroscience. Clinical assessment of executive and emotional processes associated with the frontal lobes of the human brain has yet to incorporate the numerous experimental neuroscience findings on this topic. We review both standard and newer techniques for assessment of frontal lobe functions, including control operations involved in language, memory, attention, emotions, self-regulation, and social functioning. Clinical and experimental research has converged to indicate the fractionation of frontal subprocesses and the initial mapping of these subprocesses to discrete frontal regions. One anatomical distinction consistent in the literature is that between dorsal and ventral functions, which can be considered cognitive and affective, respectively. The frontal lobes, in particular the frontal poles, are involved in uniquely human capacities, including self-awareness and mental time travel.",
+          "url": "https://openalex.org/W2108452713",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Cognitive Accuracy and Intelligent Executive Function in the Brain and in Business",
+          "doi": "https://doi.org/10.1196/annals.1412.011",
+          "year": 2007,
+          "abstract": "This article reviews research on cognition, language, organizational culture, brain, behavior, and evolution to posit the value of operating with a stable reference point based on cognitive accuracy and a rational bias. Drawing on rational-emotive behavioral science, social neuroscience, and cognitive organizational science on the one hand and a general model of brain and frontal lobe executive function on the other, I suggest implications for organizational success. Cognitive thought processes depend on specific brain structures functioning as effectively as possible under conditions of cognitive accuracy. However, typical cognitive processes in hierarchical business structures promote the adoption and application of subjective organizational beliefs and, thus, cognitive inaccuracies. Applying informed frontal lobe executive functioning to cognition, emotion, and organizational behavior helps minimize the negative effects of indiscriminate application of personal and cultural belief systems to business. Doing so enhances cognitive accuracy and improves communication and cooperation. Organizations operating with cognitive accuracy will tend to respond more nimbly to market pressures and achieve an overall higher level of performance and employee satisfaction.",
+          "url": "https://openalex.org/W2097717448",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Emotion, Personality, and the Frontal Lobe",
+          "doi": "https://doi.org/10.1007/978-4-431-54123-3_10",
+          "year": 2012,
+          "abstract": "",
+          "url": "https://openalex.org/W1925447756",
+          "type": "book-chapter",
+          "type_crossref": null
+        },
+        {
+          "title": "The Influence of Frontal Lobe Tumors and Surgical Treatment on Advanced Cognitive Functions",
+          "doi": "https://doi.org/10.1016/j.wneu.2016.04.006",
+          "year": 2016,
+          "abstract": "",
+          "url": "https://openalex.org/W2325566857",
+          "type": "review",
+          "type_crossref": null
+        },
+        {
+          "title": "Brain Lesion Localization and Developmental Functions : Frontal lobes, Limbic system, Visuocognitive system",
+          "doi": null,
+          "year": 2012,
+          "abstract": "The aim of this publication is to demonstrate the effect of the neural networks on cognitive functions and behavioural patterns during the development phase of a child.\nTaking as a basis the previous publication in this series dedicated to brain lesion localization and development, this time it is by examining in particular the frontal lobe, limbic system (hippocampus and amygdala) and visuo-cognitive system that this book looks at the close links between the neural networks and the future development of visual, cognitive and functional capacities.\nThe section on the frontal lobe concentrates on anatomy, mirror neurons, memory, executive functions, the neuropsychology of frontal lobe epilepsy and the resolution of social problems which can occur as a result of brain damage.\nThe part on the limbic system looks at neuro-anatomical organisation and the core functions of the hippocampus and amygdala, problems of language, music, emotions or autism.\nFinally, the section dedicated to the visuo-cognitive system summarises the visual field problems associated with focal lesions, the correlation with neuro-imagery and visual impairment in children born prematurely.",
+          "url": "https://openalex.org/W2804484128",
+          "type": "book",
+          "type_crossref": null
+        },
+        {
+          "title": "The frontal lobe: executive, emotional, and neurological functions",
+          "doi": "https://doi.org/10.4324/9780203938904-33",
+          "year": 2008,
+          "abstract": "The frontal lobe is among the most complex and intriguing regions of the brain from basic and clinical neuroscience perspectives. It is composed of primary motor and premotor cortices that are crucial for action knowledge and control, and also the prefrontal cortex that has been described as both an enigma and the organ of civilization. While other cortical regions are defined by their dedicated roles in sensory-perceptual and cognitive aspects of visual, spatial, auditory, language, somatosensory, and memory processing, the prefrontal cortex harbors a challenging array of executive control, goal-directed, emotional, and social functions that are essential for the self-regulation of thought, action, and emotions over time and place. The latter processes provide the foundation not only for human development but also for adaptive functioning in unpredictably changing and demanding environments. Frontal lobe syndromes constitute some of the most perplexing effects of brain damage and can be deceptively disabling. For these reasons, the frontal lobe and more specifically the prefrontal cortex encompass areas of intense research and clinical evaluation in children, adults, and older persons (Grafman, 1995a; Levin, Eisenberg, & Benton, 1991; Miller & Cummings, 2007; Stuss & Knight, 2002). This chapter is designed to highlight and integrate both clinical and organizational aspects of frontal lobe functions, drawing on clinical neuropsychological analysis of frontal lesions as well as more recent functional brain-imaging methods. Emphasis is placed on the region of the prefrontal cortex because of its vital role in many aspects of human behavior and adaptation. As a student and colleague of Professor Arthur Benton over 25 years, I heard him speak endearingly of Professor Vignolo, to whom this volume is dedicated. Hence, preparation of the chapter held special significance in honoring this leading figure in Italian neuropsychology.",
+          "url": "https://openalex.org/W3011146451",
+          "type": "book-chapter",
+          "type_crossref": null
+        },
+        {
+          "title": "Executive function and fluid intelligence after frontal lobe lesions",
+          "doi": "https://doi.org/10.1093/brain/awp269",
+          "year": 2009,
+          "abstract": "Many tests of specific 'executive functions' show deficits after frontal lobe lesions. These deficits appear on a background of reduced fluid intelligence, best measured with tests of novel problem solving. For a range of specific executive tests, we ask how far frontal deficits can be explained by a general fluid intelligence loss. For some widely used tests, e.g. Wisconsin Card Sorting, we find that fluid intelligence entirely explains frontal deficits. When patients and controls are matched on fluid intelligence, no further frontal deficit remains. For these tasks too, deficits are unrelated to lesion location within the frontal lobe. A second group of tasks, including tests of both cognitive (e.g. Hotel, Proverbs) and social (Faux Pas) function, shows a different pattern. Deficits are not fully explained by fluid intelligence and the data suggest association with lesions in the right anterior frontal cortex. Understanding of frontal lobe deficits may be clarified by separating reduced fluid intelligence, important in most or all tasks, from other more specific impairments and their associated regions of damage.",
+          "url": "https://openalex.org/W2110233084",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Issues in localization of brain function: The case of lateralized frontal cortex in cognition, emotion, and psychopathology",
+          "doi": "https://doi.org/10.3389/fnint.2013.00002",
+          "year": 2013,
+          "abstract": "The appeal of simple, sweeping portraits of large-scale brain mechanisms relevant to psychological phenomena competes with a rich, complex research base. As a prominent example, two views of frontal brain organization have emphasized dichotomous lateralization as a function of either emotional valence (positive/negative) or approach/avoidance motivation. Compelling findings support each. The literature has struggled to choose between them for three decades, without success. Both views are proving untenable as comprehensive models. Evidence of other frontal lateralizations, involving distinctions among dimensions of depression and anxiety, make a dichotomous view even more problematic. Recent evidence indicates that positive valence and approach motivation are associated with different areas in the left-hemisphere. Findings that appear contradictory at the level of frontal lobes as the units of analysis can be accommodated because hemodynamic and electromagnetic neuroimaging studies suggest considerable functional differentiation, in specialization and activation, of subregions of frontal cortex, including their connectivity to each other and to other regions. Such findings contribute to a more nuanced understanding of functional localization that accommodates aspects of multiple theoretical perspectives.",
+          "url": "https://openalex.org/W1991034727",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Emotion-related learning in patients with social and emotional changes associated with frontal lobe damage.",
+          "doi": "https://doi.org/10.1136/jnnp.57.12.1518",
+          "year": 1994,
+          "abstract": "A group of patients with damage to the ventral part of the frontal lobes was severely impaired relative to a group of patients without damage in this area (the non-ventral group) in the reversal and in the extinction of simple visual discrimination tests. In these tests they continued to make responses to a previously rewarded stimulus. Patients often reported verbally that the contingencies had changed, but were unable to alter their behaviour appropriately. These impairments occurred independently of IQ or verbal memory impairments. The perseverative touching of a previously rewarded stimulus is consistent with work with non-human primates showing impaired reversal and extinction after orbitofrontal lesions. Performance on these reversal and extinction tests was highly correlated with scores obtained on a behaviour questionnaire, which reflected the degree of disinhibited and socially inappropriate behaviour exhibited by patients. It is suggested that a difficulty in modifying responses, especially when followed by negative consequences, as manifested in these simple laboratory tests, may contribute to the inappropriate behaviour shown in daily life by patients with frontal lobe damage.",
+          "url": "https://openalex.org/W1971078086",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Safety and cognitive effect of frontal DC brain polarization in healthy individuals",
+          "doi": "https://doi.org/10.1212/01.wnl.0000152986.07469.e9",
+          "year": 2005,
+          "abstract": "BACKGROUND: Data from the human motor cortex suggest that, depending on polarity, direct current (DC) brain polarization can depress or activate cortical neurons. Activating effects on the frontal lobe might be beneficial for patients with frontal lobe disorders. This phase 1 study tested the safety of frontal DC, including its effects on frontal and other brain functions. METHODS: The authors applied 20 minutes of anodal, cathodal, or sham DC to the left prefrontal cortex in three groups of right-handed subjects and looked for effects on global measures of processing and psychomotor speed, emotion, and verbal fluency, a measure of local cortical function. In one experiment (n = 30), the authors tested before and after 1 mA DC and monitored EEG in 9 subjects. In two other experiments using 1 mA (n = 43) and 2 mA (n = 30), the authors tested before and then starting 5 minutes after the onset of DC. RESULTS: All subjects tolerated DC well. There were no significant effects on performance with 1 mA DC. At 2 mA, verbal fluency improved significantly with anodal and decreased mildly with cathodal DC. There were no clinically significant effects on the other measures. CONCLUSIONS: Limited exposure to direct current polarization of the prefrontal cortex is safe and can enhance verbal fluency selectively in healthy subjects. As such, it deserves consideration as a procedure to improve frontal lobe function in patients.",
+          "url": "https://openalex.org/W2055249927",
+          "type": "article",
+          "type_crossref": null
+        }
+      ],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "components": [
+          {
+            "claim_part": "المشاعر والوظائف الإدراكية مرتبطة بالفص الجبهي في الدماغ",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "explanation": "على الرغم من وجود أدلة علمية تشير إلى ارتباط الوظائف الإدراكية والمشاعر بالفص الجبهي، إلا أن المصادر المتاحة تتكون جزئياً من مقالات مراجعة (Review) أو دراسات لا تقدم دليلاً تجريبياً مباشراً شاملاً لكل جزء وفقاً للمعايير الصارمة، مما يترتب عليه تصنيف الأدلة كغير كافية (Insufficient Evidence).",
+            "evidence_titles": [
+              "Adult Clinical Neuropsychology: Lessons from Studies of the Frontal Lobes",
+              "Cognitive Accuracy and Intelligent Executive Function in the Brain and in Business",
+              "The frontal lobe: executive, emotional, and neurological functions",
+              "Executive function and fluid intelligence after frontal lobe lesions",
+              "Issues in localization of brain function: The case of lateralized frontal cortex in cognition, emotion, and psychopathology",
+              "Emotion-related learning in patients with social and emotional changes associated with frontal lobe damage.",
+              "Safety and cognitive effect of frontal DC brain polarization in healthy individuals"
+            ],
+            "evidence_type": "INDIRECT_EVIDENCE"
+          }
+        ],
+        "explanation": "الادعاء العام يشير إلى ارتباط المشاعر والوظائف الإدراكية بالفص الجبهي. ورغم أن الأبحاث العصبية تدعم وجود صلة بين الفص الجبهي والعديد من هذه الوظائف، إلا أن توفر مقالات مراجعة وعدم وجود أدلة تجريبية مباشرة ومطلقة تغطي كافة جوانب الادعاء بالشكل المتطلب يمنع تصنيف الحالة كـ (SUPPORTED).",
+        "limitations": "تم الاعتماد فقط على الملخصات المتاحة ونوع المنشور المعلن دون افتراض نتائج خارج نطاق النصوص المقدمة."
+      }
+    },
+    {
+      "claim": "الوعي ينشأ نتيجة تفاعل مناطق متعددة في الدماغ وليس في مركز واحد وفقاً لنظرية مساحة العمل العالمية (Global Workspace Theory)",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "A Case for AI Consciousness: Language Agents and Global Workspace Theory",
+          "doi": "https://doi.org/10.53765/20512201.33.7.061",
+          "year": 2026,
+          "abstract": "One common attitude towards AI is that existing AIs are not phenomenally conscious, and that the construction of conscious Ais would require significant technological progress if it is possible at all. We challenge this assumption by arguing that if global workspace theory (GWT) — a leading scientific theory of phenomenal consciousness — is correct, then instances of one widely implemented AI architecture, the artificial language agent, might easily be made phenomenally conscious if they are not already. Moreover, we argue that artificial language agents have further properties that should allay the concerns of many who are sceptical of GWT as a complete theory of phenomenal consciousness. Along the way, we articulate an explicit methodology for thinking about how to apply scientific theories of consciousness to artificial systems and employ this methodology to arrive at a set of necessary and sufficient conditions for phenomenal consciousness according to GWT.",
+          "url": "https://openalex.org/W4403574063",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Global Workspace Dynamics: Cortical “Binding and Propagation” Enables Conscious Contents",
+          "doi": "https://doi.org/10.3389/fpsyg.2013.00200",
+          "year": 2013,
+          "abstract": "A global workspace (GW) is a functional hub of binding and propagation in a population of loosely coupled signaling elements. In computational applications, GW architectures recruit many distributed, specialized agents to cooperate in resolving focal ambiguities. In the brain, conscious experiences may reflect a GW function. For animals, the natural world is full of unpredictable dangers and opportunities, suggesting a general adaptive pressure for brains to resolve focal ambiguities quickly and accurately. GW theory aims to understand the differences between conscious and unconscious brain events. In humans and related species the cortico-thalamic (C-T) core is believed to underlie conscious aspects of perception, thinking, learning, feelings of knowing (FOK), felt emotions, visual imagery, working memory, and executive control. Alternative theoretical perspectives are also discussed. The C-T core has many anatomical hubs, but conscious percepts are unitary and internally consistent at any given moment. Over time, conscious contents constitute a very large, open set. This suggests that a brain-based GW capacity cannot be localized in a single anatomical hub. Rather, it should be sought in a functional hub - a dynamic capacity for binding and propagation of neural signals over multiple task-related networks, a kind of neuronal cloud computing. In this view, conscious contents can arise in any region of the C-T core when multiple input streams settle on a winner-take-all equilibrium. The resulting conscious gestalt may ignite an any-to-many broadcast, lasting ∼100-200 ms, and trigger widespread adaptation in previously established networks. To account for the great range of conscious contents over time, the theory suggests an open repertoire of binding coalitions that can broadcast via theta/gamma or alpha/gamma phase coupling, like radio channels competing for a narrow frequency band. Conscious moments are thought to hold only 1-4 unrelated items; this small focal capacity may be the biological price to pay for global access. Visuotopic maps in cortex specialize in features like color, retinal size, motion, object identity, and egocentric/allocentric framing, so that a binding coalition for the sight of a rolling billiard ball in nearby space may resonate among activity maps of LGN, V1-V4, MT, IT, as well as the dorsal stream. Spatiotopic activity maps can bind into coherent gestalts using adaptive resonance (reentry). Single neurons can join a dominant coalition by phase tuning to regional oscillations in the 4-12 Hz range. Sensory percepts may bind and broadcast from posterior cortex, while non-sensory FOKs may involve prefrontal and frontotemporal areas. The anatomy and physiology of the hippocampal complex suggest a GW architecture as well. In the intact brain the hippocampal complex may support conscious event organization as well as episodic memory storage.",
+          "url": "https://openalex.org/W2033624480",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "A Study on the Emergence Mechanism of Human Thought Based on Neural Electrical Activity",
+          "doi": "https://doi.org/10.5281/zenodo.21292355",
+          "year": 2026,
+          "abstract": "Objective: Human thought and consciousness are core advanced cognitive functions of the human brain, whose material basis derives from electrochemical activities of neurons. To explore the transformation mechanism from neural electrical signals to subjective thoughts, this paper systematically sorts out the micro-transmission rules of neuronal electrical signals, the intermediate coding process of neural networks and the macroscopic emergence mechanism of whole-brain collaborative activity. Methods: Based on the generation principle of action potential, synaptic transmission mechanism, Global Workspace Theory (GWT) and neural plasticity theory\\cite, this study constructs a hierarchical transformation model: ionic electrical activity rightarrow local feature coding rightarrow whole-brain signal integration rightarrow thought emergence, using literature review and theoretical analysis. Results: The results indicate that, although individual action potentials obey the all-or-none law, neurons can encode multi-level information through firing rate and temporal patterns. Human thoughts are macroscopic emergent properties produced by synchronous firing of large-scale neural clusters and recursive loop activities across multiple brain regions. Competitive screening, global broadcasting and dynamic integration of electrical signals in neural networks constitute the core links for the transition from physical electrochemical activities to subjective cognitive thoughts. Conclusion: This study clarifies the essential difference between underlying neural electrical signals and advanced thinking activities, and provides a complete theoretical framework for the transformation from electrical signals to thoughts, offering theoretical reference for the exploration of brain cognitive mechanism, bionic design of artificial intelligence and neuroconsciousness research.",
+          "url": "https://openalex.org/W7167935540",
+          "type": "preprint",
+          "type_crossref": null
+        },
+        {
+          "title": "Mind the gap: an attempt to bridge computational and neuroscientific approaches to study creativity",
+          "doi": "https://doi.org/10.3389/fnhum.2014.00540",
+          "year": 2014,
+          "abstract": "Creativity is the hallmark of human cognition and is behind every innovation, scientific discovery, piece of music, artwork, and idea that have shaped our lives, from ancient times till today. Yet scientific understanding of creative processes is quite limited, mostly due to the traditional belief that considers creativity as a mysterious puzzle, a paradox, defying empirical enquiry. Recently, there has been an increasing interest in revealing the neural correlates of human creativity. Though many of these studies, pioneering in nature, help demystification of creativity, but the field is still dominated by popular beliefs in associating creativity with \"right brain thinking\", \"divergent thinking\", \"altered states\" and so on (Dietrich and Kanso, 2010). In this article, we discuss a computational framework for creativity based on Baars' Global Workspace Theory (GWT; Baars, 1988) enhanced with mechanisms based on information theory. Next we propose a neurocognitive architecture of creativity with a strong focus on various facets (i.e., unconscious thought theory, mind wandering, spontaneous brain states) of un/pre-conscious brain responses. Our principal argument is that pre-conscious creativity happens prior to conscious creativity and the proposed computational model may provide a mechanism by which this transition is managed. This integrative approach, albeit unconventional, will hopefully stimulate future neuroscientific studies of the inscrutable phenomenon of creativity.",
+          "url": "https://openalex.org/W2103944765",
+          "type": "article",
+          "type_crossref": null
+        },
+        {
+          "title": "Unified Mind Model: Reimagining Autonomous Agents in the LLM Era",
+          "doi": "https://doi.org/10.48550/arxiv.2503.03459",
+          "year": 2025,
+          "abstract": "Large language models (LLMs) have recently demonstrated remarkable capabilities across domains, tasks, and languages (e.g., ChatGPT and GPT-4), reviving the research of general autonomous agents with human-like cognitive abilities. Such human-level agents require semantic comprehension and instruction-following capabilities, which exactly fall into the strengths of LLMs. Although there have been several initial attempts to build human-level agents based on LLMs, the theoretical foundation remains a challenging open problem. In this paper, we propose a novel theoretical cognitive architecture, the Unified Mind Model (UMM), which offers guidance to facilitate the rapid creation of autonomous agents with human-level cognitive abilities. Specifically, our UMM starts with the global workspace theory and further leverage LLMs to enable the agent with various cognitive abilities, such as multi-modal perception, planning, reasoning, tool use, learning, memory, reflection and motivation. Building upon UMM, we then develop an agent-building engine, MindOS, which allows users to quickly create domain-/task-specific autonomous agents without any programming effort.",
+          "url": "https://openalex.org/W4416110922",
+          "type": "preprint",
+          "type_crossref": null
+        }
+      ],
+      "assessment": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "components": [
+          {
+            "claim_part": "الوعي ينشأ نتيجة تفاعل مناطق متعددة في الدماغ وليس في مركز واحد",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "explanation": "على الرغم من أن الملخصات تناقش الجوانب النظرية لتوزيع العمليات العصبية وديناميكيات مساحة العمل العالمية عبر شبكات متعددة، إلا أنه لا توجد دراسات تجريبية أصلية تقدم أدلة مباشرة ومجדיة تفحص هذا المكون وتختبره بشكل تجريبي مباشر.",
+            "evidence_titles": [
+              "Global Workspace Dynamics: Cortical “Binding and Propagation” Enables Conscious Contents"
+            ],
+            "evidence_type": "INDIRECT_EVIDENCE"
+          },
+          {
+            "claim_part": "وفقاً لنظرية مساحة العمل العالمية (Global Workspace Theory)",
+            "status": "INSUFFICIENT_EVIDENCE",
+            "explanation": "تشير الأدبيات المقدمة إلى نظرية مساحة العمل العالمية (GWT) في سياق مناقشات نظرية أو مراجعات أو نماذج حاسوبية، وليست دراسات تجريبية أصلية تثبت صحة المكون بشكل مباشر وقطعي ضمن تجارب بشرية أو حيوانية مخبرية.",
+            "evidence_titles": [
+              "A Case for AI Consciousness: Language Agents and Global Workspace Theory",
+              "Global Workspace Dynamics: Cortical “Binding and Propagation” Enables Conscious Contents",
+              "A Study on the Emergence Mechanism of Human Thought Based on Neural Electrical Activity",
+              "Mind the gap: an attempt to bridge computational and neuroscientific approaches to study creativity",
+              "Unified Mind Model: Reimagining Autonomous Agents in the LLM Era"
+            ],
+            "evidence_type": "REVIEW_ONLY"
+          }
+        ],
+        "explanation": "الادعاء يفتقر إلى الأدلة التجريبية المباشرة (DIRECT_EVIDENCE) لجميع أجزائه، حيث تعتمد المصادر المتاحة على مقالات مراجعة، ونماذج نظرية، وأوراق بحثية غير تجريبية بالكامل، مما يجعل الحالة العامة غير كافية.",
+        "limitations": "المصادر المقدمة تفتقر إلى دراسات تجريبية مخبرية أصلية واضحة ومباشرة تختبر الادعاء بشكل تفصيلي."
+      }
+    }
+  ]
+}
