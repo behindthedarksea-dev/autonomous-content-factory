@@ -459,12 +459,12 @@ ABSTRACTS:
                 print("VALIDATING SOURCE:", paper["title"])
                 print("SOURCE TYPE:", paper.get("type"))
                 print("SOURCE ABSTRACT:", paper.get("abstract", "")[:1500])
-              
+
     if not all(
         component["status"] == "SUPPORTED"
         for component in components
     ):
-    assessment["status"] = "INSUFFICIENT_EVIDENCE"
+        assessment["status"] = "INSUFFICIENT_EVIDENCE"
 
     return assessment
 
