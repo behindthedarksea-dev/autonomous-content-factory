@@ -1,0 +1,47 @@
+{
+  "created_at": "2026-12-08T13:51:02.962626+00:00",
+  "content_file": "content/2026-12-08.md",
+  "claims": [
+    {
+      "claim": "حاسة الشم تظل نشطة ومعالِجة للمعلومات أثناء مرحلة نوم الحركة السريعة للعين (REM).",
+      "status": "UNVERIFIED",
+      "research_candidates": [
+        {
+          "title": "State-dependent olfactory processing in freely behaving mice",
+          "doi": "https://doi.org/10.1016/j.celrep.2022.110450",
+          "year": 2022,
+          "abstract": "Decreased responsiveness to sensory stimuli during sleep is presumably mediated via thalamic gating. Without an obligatory thalamic relay in the olfactory system, the anterior piriform cortex (APC) is suggested to be a gate in anesthetized states. However, olfactory processing in natural sleep states remains undetermined. Here, we simultaneously record local field potentials (LFPs) in hierarchical olfactory regions (olfactory bulb [OB], APC, and orbitofrontal cortex) while optogenetically activating olfactory sensory neurons, ensuring consistent peripheral inputs across states in behaving mice. Surprisingly, evoked LFPs in sleep states (both non-rapid eye movement [NREM] and rapid eye movement [REM]) are larger and contain greater gamma-band power and cross-region coherence (compared to wakefulness) throughout the olfactory pathway, suggesting the lack of a central gate. Single-unit recordings from the OB and APC reveal a higher percentage of responsive neurons during sleep with a higher incidence of suppressed firing. Additionally, nasal breathing is slower and shallower during sleep, suggesting a partial peripheral gating mechanism.",
+          "url": "https://openalex.org/W4214508926"
+        },
+        {
+          "title": "Regulation of REM and Non-REM Sleep by Periaqueductal GABAergic Neurons",
+          "doi": "https://doi.org/10.1038/s41467-017-02765-w",
+          "year": 2018,
+          "abstract": "Mammalian sleep consists of distinct rapid eye movement (REM) and non-REM (NREM) states. The midbrain region ventrolateral periaqueductal gray (vlPAG) is known to be important for gating REM sleep, but the underlying neuronal mechanism is not well understood. Here, we show that activating vlPAG GABAergic neurons in mice suppresses the initiation and maintenance of REM sleep while consolidating NREM sleep, partly through their projection to the dorsolateral pons. Cell-type-specific recording and calcium imaging reveal that most vlPAG GABAergic neurons are strongly suppressed at REM sleep onset and activated at its termination. In addition to the rapid changes at brain state transitions, their activity decreases gradually between REM sleep and is reset by each REM episode in a duration-dependent manner, mirroring the accumulation and dissipation of REM sleep pressure. Thus, vlPAG GABAergic neurons powerfully gate REM sleep, and their firing rate modulation may contribute to the ultradian rhythm of REM/NREM alternation.",
+          "url": "https://openalex.org/W2804381908"
+        },
+        {
+          "title": "Olfactory impairment in the rotenone model of Parkinson’s disease is associated with bulbar dopaminergic D2 activity after REM sleep deprivation",
+          "doi": "https://doi.org/10.3389/fncel.2014.00383",
+          "year": 2014,
+          "abstract": "Olfactory and rapid eye movement (REM) sleep deficits are commonly found in untreated subjects with a recent diagnosis of Parkinson's disease (PD). Additionally, different studies report declines in olfactory performance during a short period of sleep deprivation. Mechanisms underlying these clinical manifestations are poorly understood, and impairment of dopamine (DA) neurotransmission in the olfactory bulb and the nigrostriatal pathway may have important roles in olfaction and REM sleep disturbances. Therefore, we hypothesized that modulation of the dopaminergic D2 receptors in the olfactory bulb could provide a more comprehensive understanding of the olfactory deficits in PD and REM sleep deprivation (REMSD). We decided to investigate the olfactory, neurochemical, and histological alterations generated through the administration of piribedil (a selective D2 agonist) or raclopride (a selective D2 antagonist) within the glomerular layer of the olfactory bulb, in rats subjected to intranigral rotenone and REMSD. Our findings provide evidence of the occurrence of a negative correlation (r = -0.52, P = 0.04) between the number of periglomerular TH-ir neurons and the bulbar levels of DA in the rotenone, but not sham, groups. A significant positive correlation (r = 0.34, P = 0.03) was observed between nigrostriatal DA levels and olfactory discrimination index (DI) for the sham groups, indicating that increased DA levels in the substantia nigra pars compacta (SNpc) are associated with enhanced olfactory discrimination performance. Also, increased levels in bulbar and striatal DA were induced by piribedil in the rotenone control and rotenone REMSD groups, consistent with reductions in the DI. The present evidence reinforce the idea that DA produced by periglomerular neurons, particularly the bulbar dopaminergic D2 receptors, is an essential participant in olfactory discrimination processes, as the SNpc, and the striatum.",
+          "url": "https://openalex.org/W2027096666"
+        },
+        {
+          "title": "Alpha-synuclein seeds in olfactory mucosa of patients with isolated REM sleep behaviour disorder",
+          "doi": "https://doi.org/10.1093/brain/awab005",
+          "year": 2021,
+          "abstract": "Isolated REM sleep behaviour disorder (RBD) is an early-stage α-synucleinopathy in most, if not all, affected subjects. Detection of pathological α-synuclein in peripheral tissues of patients with isolated RBD may identify those progressing to Parkinson's disease, dementia with Lewy bodies or multiple system atrophy, with the ultimate goal of testing preventive therapies. Real-time quaking-induced conversion (RT-QuIC) provided evidence of α-synuclein seeding activity in CSF and olfactory mucosa of patients with α-synucleinopathies. The aim of this study was to explore RT-QuIC detection of α-synuclein aggregates in olfactory mucosa of a large cohort of subjects with isolated RBD compared to patients with Parkinson's disease and control subjects. This cross-sectional case-control study was performed at the Medical University of Innsbruck, Austria, the Hospital Clinic de Barcelona, Spain, and the University of Verona, Italy. Olfactory mucosa samples obtained by nasal swab in 63 patients with isolated RBD, 41 matched Parkinson's disease patients and 59 matched control subjects were analysed by α-synuclein RT-QuIC in a blinded fashion at the University of Verona, Italy. Median age of patients with isolated RBD was 70 years, 85.7% were male. All participants were tested for smell, autonomic, cognitive and motor functions. Olfactory mucosa was α-synuclein RT-QuIC positive in 44.4% isolated RBD patients, 46.3% Parkinson's disease patients and 10.2% control subjects. While the sensitivity for isolated RBD plus Parkinson's disease versus controls was 45.2%, specificity was high (89.8%). Among isolated RBD patients with positive α-synuclein RT-QuIC, 78.6% had olfactory dysfunction compared to 21.4% with negative α-synuclein RT-QuIC (P < 0.001). The extent of olfactory dysfunction was more severe in isolated RBD patients positive than negative for olfactory mucosa a-synuclein RT-QuIC (P < 0.001). We provide evidence that the α-synuclein RT-QuIC assay enables the molecular detection of neuronal α-synuclein aggregates in olfactory mucosa of patients with isolated RBD and Parkinson's disease. Although the overall sensitivity was moderate in this study, nasal swabbing is attractive as a simple, non-invasive test and might be useful as part of a screening battery to identify subjects in the prodromal stages of α-synucleinopathies. Further studies are needed to enhance sensitivity, and better understand the temporal dynamics of α-synuclein seeding in the olfactory mucosa and spreading to other brain areas during the progression from isolated RBD to overt α-synucleinopathy, as well the impact of timing, disease subgroups and sampling technique on the overall sensitivity.",
+          "url": "https://openalex.org/W3156241108"
+        },
+        {
+          "title": "Olfactory deficit in idiopathic rapid eye movements sleep behavior disorder",
+          "doi": "https://doi.org/10.1016/j.brainresbull.2006.07.008",
+          "year": 2006,
+          "abstract": "",
+          "url": "https://openalex.org/W1982920679"
+        }
+      ]
+    }
+  ]
+}
