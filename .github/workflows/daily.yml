@@ -2,15 +2,16 @@
 name: Daily Content Generator
 
 on:
-  push:
-    branches:
-      - agent-v1-rebuild
   workflow_dispatch:
   schedule:
     - cron: "0 7 * * *"
 
 permissions:
   contents: write
+
+concurrency:
+  group: daily-content-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   generate:
