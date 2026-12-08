@@ -266,35 +266,42 @@ def evaluate_claim(claim, papers):
 
     client = genai.Client(api_key=API_KEY)
 
+    
     prompt = f"""
-You are a cautious scientific evidence evaluator.
+You are a strict scientific fact-checking assistant.
 
-Your task is to compare one scientific claim with the
-actual abstracts of academic research papers.
+Evaluate the claim by splitting it into separate factual components.
 
-IMPORTANT RULES:
-- Evaluate the abstract content, not just paper titles.
-- Never invent findings or experimental results.
-- Do not assume that a related topic proves the claim.
-- Distinguish direct evidence from indirect relevance.
-- Do not treat animal studies as automatic proof of
-  the same effect in humans.
-- If the evidence is incomplete or indirect, use
-  INSUFFICIENT_EVIDENCE.
-- Use SUPPORTED only when the abstracts directly
-  support the main claim.
-- Use CONTRADICTED only when the abstracts directly
-  contradict the main claim.
-- If evidence is mixed, use INSUFFICIENT_EVIDENCE.
+For EACH component:
+1. Identify the exact scientific statement.
+2. Check whether the research abstracts directly support it.
+3. Check whether the evidence contradicts it.
+4. Do not assume that evidence for one component proves another.
+5. Do not use paper titles alone as evidence.
+6. If evidence is indirect or incomplete, mark it INSUFFICIENT_EVIDENCE.
 
-Return ONLY valid JSON in this exact format:
+The overall claim can be SUPPORTED only if ALL components
+are directly supported by the abstracts.
+
+The overall claim can be CONTRADICTED only if at least one
+component is directly contradicted by strong evidence.
+
+Otherwise, use INSUFFICIENT_EVIDENCE.
+
+Return ONLY valid JSON:
 
 {{
-  "status": "SUPPORTED",
-  "explanation": "Short explanation in Arabic.",
-  "supporting_papers": ["Exact paper title"],
-  "contradicting_papers": [],
-  "limitations": "Limitations in Arabic."
+  "status": "INSUFFICIENT_EVIDENCE",
+  "components": [
+    {{
+      "claim_part": "Specific factual component",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "explanation": "Arabic explanation",
+      "evidence_titles": []
+    }}
+  ],
+  "explanation": "Overall explanation in Arabic",
+  "limitations": "Limitations in Arabic"
 }}
 
 Allowed statuses:
@@ -302,12 +309,13 @@ SUPPORTED
 CONTRADICTED
 INSUFFICIENT_EVIDENCE
 
-SCIENTIFIC CLAIM:
+CLAIM:
 {claim}
 
-RESEARCH ABSTRACTS:
-{json.dumps(evidence, ensure_ascii=False, indent=2)}
+ABSTRACTS:
+{json.dumps(evidence, ensure_ascii=False)}
 """
+
 
     result = client.interactions.create(
         model="gemini-3.5-flash-lite",
@@ -330,10 +338,34 @@ RESEARCH ABSTRACTS:
         "INSUFFICIENT_EVIDENCE"
     ]
 
+    
+    allowed_statuses = [
+        "SUPPORTED",
+        "CONTRADICTED",
+        "INSUFFICIENT_EVIDENCE"
+    ]
+
     if assessment.get("status") not in allowed_statuses:
         raise ValueError("Invalid scientific assessment status")
 
+    components = assessment.get("components", [])
+
+    if not isinstance(components, list) or not components:
+        raise ValueError("No claim components returned")
+
+    for component in components:
+
+        if component.get("status") not in allowed_statuses:
+            raise ValueError("Invalid component assessment status")
+
+    if not all(
+        component["status"] == "SUPPORTED"
+        for component in components
+    ):
+        assessment["status"] = "INSUFFICIENT_EVIDENCE"
+
     return assessment
+
     
 
 def filter_relevant_papers(claim, papers):
