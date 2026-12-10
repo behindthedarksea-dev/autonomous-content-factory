@@ -14,7 +14,7 @@ REQUIRED = [
 SCENE_FIELDS = ["التوقيت:", "الوصف البصري:", "Leonardo image prompt:", "النص على الشاشة:", "الصوت والمؤثرات:"]
 
 def section(content, start, end=None):
-    match = re.search(r"(?ms)^" + re.escape(start) + r"\\s*(.*?)(?=^" + re.escape(end) + r"|\\Z)", content) if end else re.search(r"(?ms)^" + re.escape(start) + r"\\s*(.*)\\Z", content)
+    match = re.search(r"(?ms)^" + re.escape(start) + r"\s*(.*?)(?=^" + re.escape(end) + r"|\Z)", content) if end else re.search(r"(?ms)^" + re.escape(start) + r"\s*(.*)\Z", content)
     return match.group(1).strip() if match else ""
 
 def validate_content(content):
@@ -26,13 +26,13 @@ def validate_content(content):
         errors.append("الحزمة قصيرة جدًا ولا تحتوي تفاصيل إنتاج كافية.")
 
     voice = section(content, "النص الصوتي:", "المشاهد:")
-    words = re.findall(r"[^\\W_]+", voice, re.UNICODE)
+    words = re.findall(r"[^\W_]+", voice, re.UNICODE)
     if len(words) < 75 or len(words) > 190:
         errors.append(f"طول النص الصوتي غير مناسب: {len(words)} كلمة؛ المطلوب تقريبًا 75-190 كلمة.")
-    if re.search(r"مركز\\s+مركزة|لن\\s+تصدق", voice):
+    if re.search(r"مركز\s+مركزة|لن\s+تصدق", voice):
         errors.append("النص الصوتي يحتوي تركيبًا لغويًا متضاربًا أو افتتاحية مستهلكة؛ راجعه.")
 
-    scenes = list(re.finditer(r"(?m)^المشهد\\s+(\\d+)\\s*:", content))
+    scenes = list(re.finditer(r"(?m)^المشهد\s+(\d+)\s*:", content))
     if len(scenes) < 5 or len(scenes) > 7:
         errors.append("يجب توفير 5 إلى 7 مشاهد بالضبط.")
     expected = 1
@@ -45,10 +45,10 @@ def validate_content(content):
         end = scenes[i + 1].start() if i + 1 < len(scenes) else content.find("لحظة التفاعل:", match.end())
         block = content[match.start():end if end >= 0 else len(content)]
         for field in SCENE_FIELDS:
-            found = re.search(r"(?m)^" + re.escape(field) + r"\\s*(.+)$", block)
+            found = re.search(r"(?m)^" + re.escape(field) + r"\s*(.+)$", block)
             if not found or len(found.group(1).strip()) < 5:
                 errors.append(f"المشهد {number}: حقل {field} فارغ أو ناقص.")
-        timing = re.search(r"(?m)^التوقيت:\\s*(\\d{1,2}):(\\d{2})\\s*[-–]\\s*(\\d{1,2}):(\\d{2})", block)
+        timing = re.search(r"(?m)^التوقيت:\s*(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})", block)
         if not timing:
             errors.append(f"المشهد {number}: التوقيت يجب أن يكون بصيغة MM:SS - MM:SS.")
         else:
@@ -57,10 +57,10 @@ def validate_content(content):
             if end_sec <= start_sec or end_sec > 90:
                 errors.append(f"المشهد {number}: نطاق التوقيت غير منطقي أو يتجاوز 90 ثانية.")
 
-    kind = re.search(r"(?m)^نوع المحتوى:\\s*(.+)$", content)
+    kind = re.search(r"(?m)^نوع المحتوى:\s*(.+)$", content)
     kind_text = kind.group(1).strip() if kind else ""
     fiction = bool(re.search(r"خيالي|تحقيق تفاعلي", kind_text, re.I))
-    if fiction and not re.search(r"هذا\\s+(?:سيناريو|تحقيق|قصة)\\s+خيالي|هذه\\s+قصة\\s+خيالية|عمل\\s+خيالي|قصة\\s+خيالية", content, re.I):
+    if fiction and not re.search(r"هذا\s+(?:سيناريو|تحقيق|قصة)\s+خيالي|هذه\s+قصة\s+خيالية|عمل\s+خيالي|قصة\s+خيالية", content, re.I):
         errors.append("يجب التصريح بوضوح أن القصة/التحقيق خيالي وليس واقعة حقيقية.")
 
     reveal = section(content, "الحل أو الكشف النهائي:", "الموسيقى:")
@@ -79,7 +79,7 @@ def validate_content(content):
         errors.append("دعوة المتابعة يجب أن تكون جملة مباشرة ومحددة.")
 
     tags = section(content, "الهاشتاجات:", "المصادر:")
-    if len(re.findall(r"#[\\w\\u0600-\\u06FF]+", tags)) < 3:
+    if len(re.findall(r"#[\w\u0600-\u06FF]+", tags)) < 3:
         errors.append("أضف ثلاثة هاشتاجات مناسبة على الأقل.")
     if "#خدعة_نصرية" in tags:
         errors.append("يوجد خطأ إملائي في الهاشتاج: استخدم #خدعة_بصرية.")
