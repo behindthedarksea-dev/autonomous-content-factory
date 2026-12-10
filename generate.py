@@ -154,9 +154,9 @@ if not any(line.strip().startswith("هدف التفاعل:") for line in lines):
         if line.strip().startswith("نوع المحتوى:"):
             lines.insert(i + 1, "هدف التفاعل: تشجيع المشاهد على المشاركة بإجابة واضحة في التعليقات.")
             break
-scene_indices = [i for i, line in enumerate(lines) if re.match(r"^المشهد\\s+\\S+\\s*:", line.strip())]
+scene_indices = [i for i, line in enumerate(lines) if re.match(r"^المشهد\s+\S+\s*:", line.strip())]
 for number, index in enumerate(scene_indices, 1):
-    lines[index] = re.sub(r"^المشهد\\s+\\S+\\s*:", f"المشهد {number}:", lines[index].strip())
+    lines[index] = re.sub(r"^المشهد\s+\S+\s*:", f"المشهد {number}:", lines[index].strip())
     block_end = scene_indices[scene_indices.index(index) + 1] if scene_indices.index(index) + 1 < len(scene_indices) else len(lines)
     block = lines[index:block_end]
     if not any(x.strip().startswith("الصوت والمؤثرات:") and len(x.split(":", 1)[-1].strip()) >= 5 for x in block):
@@ -164,7 +164,7 @@ for number, index in enumerate(scene_indices, 1):
             if lines[j].strip().startswith("الصوت والمؤثرات:"):
                 lines[j] = "الصوت والمؤثرات: مؤثر انتقال خفيف مع خلفية توتر منخفضة."
                 break
-output = "\\n".join(lines).strip()
+output = "\n".join(lines).strip()
 os.makedirs("content", exist_ok=True)
 filename = today.strftime("content/%Y-%m-%d.md")
 with open(filename, "w", encoding="utf-8") as handle:
