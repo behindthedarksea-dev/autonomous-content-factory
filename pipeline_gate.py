@@ -36,7 +36,7 @@ def validate_content(content):
         reveal = re.search(r"(?ms)^الحل أو الكشف النهائي:\s*(.*?)(?=^الموسيقى:)", content)
         if not reveal or len(reveal.group(1).strip()) < 25:
             errors.append("اللغز أو الاختبار يحتاج حلًا وتفسيرًا واضحين في قسم الكشف النهائي.")
-    if not re.search(r"(?m)^دعوة المتابعة:\s*\S", content):
+    if not re.search(r"(?m)^دعوة المتابعة:[ \t]*\S[^\n]*$", content):
         errors.append("دعوة متابعة محددة مفقودة.")
     tags = re.search(r"(?m)^الهاشتاجات:\s*(.+)$", content)
     if not tags or len(re.findall(r"#\w+", tags.group(1))) < 3:
