@@ -1,0 +1,22 @@
+{
+  "created_at": "2026-12-10T03:05:38.725218+00:00",
+  "content_file": "content/2026-12-10.md",
+  "content_sha256": "3c314953d3d8c690dbc326cdc8c7d96c23f9b17e3029ff7b27d183e5628290a0",
+  "mode": "creative_quality_review",
+  "status": "rejected",
+  "checks_passed": false,
+  "errors": [
+    "المحتوى يقدم معلومة واقعية/علمية لكن قسم المصادر يقول لا ينطبق."
+  ],
+  "checks": [
+    "required_sections",
+    "voiceover_length",
+    "scene_fields_and_timing",
+    "fiction_disclosure",
+    "solution_quality",
+    "cta",
+    "hashtags",
+    "factual_source_sanity",
+    "common_language_and_claim_lints"
+  ]
+}

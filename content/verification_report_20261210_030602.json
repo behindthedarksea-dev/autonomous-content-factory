@@ -1,0 +1,20 @@
+{
+  "created_at": "2026-12-10T03:06:02.556508+00:00",
+  "content_file": "content/2026-12-10.md",
+  "content_sha256": "4a90360788a0fae327519844fd4b6b508e0f65bbac4cc6383b123706610fa508",
+  "mode": "creative_quality_review",
+  "status": "passed",
+  "checks_passed": true,
+  "errors": [],
+  "checks": [
+    "required_sections",
+    "voiceover_length",
+    "scene_fields_and_timing",
+    "fiction_disclosure",
+    "solution_quality",
+    "cta",
+    "hashtags",
+    "factual_source_sanity",
+    "common_language_and_claim_lints"
+  ]
+}
