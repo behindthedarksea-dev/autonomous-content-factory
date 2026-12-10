@@ -54,6 +54,7 @@ jobs:
               break
             fi
             echo "$gate_output"
+            rm -f content/verification_report_*.json
             export VERIFICATION_FEEDBACK="$gate_output"
             echo "Regenerating with quality feedback."
           done
