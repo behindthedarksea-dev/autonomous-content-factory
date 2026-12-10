@@ -45,7 +45,7 @@ def validate_content(content):
         end = scenes[i + 1].start() if i + 1 < len(scenes) else content.find("لحظة التفاعل:", match.end())
         block = content[match.start():end if end >= 0 else len(content)]
         for field in SCENE_FIELDS:
-            found = re.search(r"(?m)^" + re.escape(field) + r"\s*(.+)$", block)
+            found = re.search(r"(?m)^" + re.escape(field) + r"[ \t]*(.*)$", block)
             if not found or len(found.group(1).strip()) < 5:
                 errors.append(f"المشهد {number}: حقل {field} فارغ أو ناقص.")
         timing = re.search(r"(?m)^التوقيت:\s*(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})", block)
