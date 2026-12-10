@@ -1,4 +1,3 @@
-
 name: Daily Content Generator
 
 on:
@@ -16,7 +15,6 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-
     steps:
       - name: Get project files
         uses: actions/checkout@v4
@@ -25,20 +23,14 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          
+
       - name: Install Google SDK
         run: pip install "google-genai>=2.3.0"
 
-      #- name: Test Crossref connection
-      #  run: python test_crossref.py
-       
-      #- name: Test scientific research search
-      #  run: python verify_claims.py
-        
       - name: Run pipeline unit tests
         run: python -m unittest discover -s tests -v
 
-      - name: Generate, verify, and automatically revise content
+      - name: Generate and quality-check engaging content
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         shell: bash
@@ -48,20 +40,17 @@ jobs:
             echo "CONTENT GENERATION ATTEMPT: $attempt"
             python generate.py
             python verify_content.py
-
             if gate_output="$(python pipeline_gate.py 2>&1)"; then
               echo "$gate_output"
               approved=1
               break
-            else
-              echo "$gate_output"
-              export VERIFICATION_FEEDBACK="$gate_output"
-              echo "Content was rejected. Feedback will be sent to the next generation attempt."
             fi
+            echo "$gate_output"
+            export VERIFICATION_FEEDBACK="$gate_output"
+            echo "Regenerating with quality feedback."
           done
-
           if [ "$approved" -ne 1 ]; then
-            echo "CONTENT APPROVAL FAILED AFTER 3 ATTEMPTS"
+            echo "CONTENT QUALITY CHECK FAILED AFTER 3 ATTEMPTS"
             exit 1
           fi
 
@@ -71,7 +60,7 @@ jobs:
           git config user.email "actions@github.com"
           git add content/
           if ! git diff --cached --quiet; then
-            git commit -m "Generate daily content"
+            git commit -m "Generate daily engaging content"
             git push
           else
             echo "No new content to save"
