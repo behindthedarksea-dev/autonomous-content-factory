@@ -2,6 +2,7 @@ import unittest
 from pipeline_gate import validate_content, validate_report
 
 def sample(kind="لغز ذكاء له حل عادل"):
+    fiction_line = "هذا سيناريو خيالي بالكامل وليس واقعة حقيقية.\n" if "خيالي" in kind else ""
     return """العنوان: هل تقدر تكتشف السر؟
 نوع المحتوى: """ + kind + """
 هدف التفاعل: التعليقات
@@ -10,7 +11,7 @@ def sample(kind="لغز ذكاء له حل عادل"):
 النص الصوتي:
 ركز في الصورة جيدًا. أمامك ثلاثة أشخاص وكل واحد يقول جملة مختلفة. لديك دليل واحد فقط. فكر قبل أن تسمع الإجابة. اكتب اختيارك الآن ولا تستعجل. الشخص الأول يقول إنه كان خارج المكان. الثاني يقول إنه لم ير شيئًا. الثالث يقول إن الباب كان مفتوحًا. لكن هناك تفصيلة صغيرة تكشف الحقيقة. هل لاحظتها؟ خذ ثانية أخيرة ثم شاهد الحل.
 المشاهد:
-""" + "\n".join([
+""" + fiction_line + "\n".join([
 f"المشهد {i}:\nالتوقيت: 0{i}:00\nالوصف البصري: وصف مشهد واضح ومحدد\nLeonardo image prompt: cinematic mystery scene, vertical 9:16, no text\nالنص على الشاشة: ركز جيدًا\nالصوت والمؤثرات: subtle suspense hit"
 for i in range(1, 6)
 ]) + """
@@ -27,34 +28,33 @@ for i in range(1, 6)
 class PipelineGateTests(unittest.TestCase):
     def test_complete_entertainment_package_passes(self):
         self.assertEqual(validate_content(sample()), [])
-
     def test_missing_cta_fails(self):
         self.assertTrue(validate_content(sample().replace("دعوة المتابعة: تابعنا لتحديات جديدة كل يوم", "دعوة المتابعة:")))
-
     def test_too_few_scenes_fails(self):
         content = sample()
         content = content[:content.index("المشهد 5:")]
         self.assertTrue(validate_content(content))
-
     def test_short_voiceover_fails(self):
         content = sample().replace(
             "ركز في الصورة جيدًا. أمامك ثلاثة أشخاص وكل واحد يقول جملة مختلفة. لديك دليل واحد فقط. فكر قبل أن تسمع الإجابة. اكتب اختيارك الآن ولا تستعجل. الشخص الأول يقول إنه كان خارج المكان. الثاني يقول إنه لم ير شيئًا. الثالث يقول إن الباب كان مفتوحًا. لكن هناك تفصيلة صغيرة تكشف الحقيقة. هل لاحظتها؟ خذ ثانية أخيرة ثم شاهد الحل.",
             "ركز. هل عرفت؟"
         )
         self.assertTrue(validate_content(content))
-
-    def test_fiction_must_be_labeled(self):
-        content = sample("تحقيق تفاعلي خيالي")
-        content = content.replace("سيناريو خيالي", "حادثة")
+    def test_fiction_must_be_explicitly_labeled(self):
+        content = sample("تحقيق تفاعلي خيالي").replace(
+            "هذا سيناريو خيالي بالكامل وليس واقعة حقيقية.", "هذه واقعة حقيقية."
+        )
         self.assertTrue(validate_content(content))
-
+    def test_labeled_fiction_passes(self):
+        self.assertEqual(validate_content(sample("تحقيق تفاعلي خيالي")), [])
     def test_puzzle_requires_solution(self):
-        content = sample().replace("الحل أو الكشف النهائي: الحل هو الشخص الثالث لأن وصفه للباب يناقض الدليل الظاهر في المشهد، وهذا يفسر القرائن السابقة.", "الحل أو الكشف النهائي:")
+        content = sample().replace(
+            "الحل أو الكشف النهائي: الحل هو الشخص الثالث لأن وصفه للباب يناقض الدليل الظاهر في المشهد، وهذا يفسر القرائن السابقة.",
+            "الحل أو الكشف النهائي:"
+        )
         self.assertTrue(validate_content(content))
-
     def test_report_must_match_content_file(self):
         self.assertTrue(validate_report("content/a.md", {"content_file": "content/b.md", "mode": "creative_quality_review"}))
-
     def test_report_mode_required(self):
         self.assertTrue(validate_report("content/a.md", {"content_file": "content/a.md", "claims": []}))
 
