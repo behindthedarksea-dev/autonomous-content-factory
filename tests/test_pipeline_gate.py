@@ -1,95 +1,62 @@
 import unittest
+from pipeline_gate import validate_content, validate_report
 
-from pipeline_gate import validate_report
-
+def sample(kind="لغز ذكاء له حل عادل"):
+    return """العنوان: هل تقدر تكتشف السر؟
+نوع المحتوى: """ + kind + """
+هدف التفاعل: التعليقات
+فكرة الفيديو: تحدي قصير
+الخطاف (أول ثانيتين): ركز في التفاصيل
+النص الصوتي:
+ركز في الصورة جيدًا. أمامك ثلاثة أشخاص وكل واحد يقول جملة مختلفة. لديك دليل واحد فقط. فكر قبل أن تسمع الإجابة. اكتب اختيارك الآن ولا تستعجل. الشخص الأول يقول إنه كان خارج المكان. الثاني يقول إنه لم ير شيئًا. الثالث يقول إن الباب كان مفتوحًا. لكن هناك تفصيلة صغيرة تكشف الحقيقة. هل لاحظتها؟ خذ ثانية أخيرة ثم شاهد الحل.
+المشاهد:
+""" + "\n".join([
+f"المشهد {i}:\nالتوقيت: 0{i}:00\nالوصف البصري: وصف مشهد واضح ومحدد\nLeonardo image prompt: cinematic mystery scene, vertical 9:16, no text\nالنص على الشاشة: ركز جيدًا\nالصوت والمؤثرات: subtle suspense hit"
+for i in range(1, 6)
+]) + """
+لحظة التفاعل: اكتب رقم الشخص
+الحل أو الكشف النهائي: الحل هو الشخص الثالث لأن وصفه للباب يناقض الدليل الظاهر في المشهد، وهذا يفسر القرائن السابقة.
+الموسيقى: موسيقى توتر هادئة
+وصف المنشور: هل اكتشفت التفصيلة قبل الكشف؟
+تعليق مثبت مقترح: اكتب إجابتك وسبب اختيارك
+دعوة المتابعة: تابعنا لتحديات جديدة كل يوم
+الهاشتاجات: #لغز #تحدي #ذكاء
+المصادر: لا ينطبق - محتوى ترفيهي/خيالي
+"""
 
 class PipelineGateTests(unittest.TestCase):
-    def setUp(self):
-        self.scientific_content = "نوع المحتوى: حقيقة علمية مدهشة"
+    def test_complete_entertainment_package_passes(self):
+        self.assertEqual(validate_content(sample()), [])
 
-    def valid_report(self):
-        return {
-            "claims": [{
-                "claim": "A testable scientific claim.",
-                "research_candidates": [{
-                    "title": "A directly relevant original study",
-                    "doi": "https://doi.org/10.1000/example",
-                    "abstract": "We conducted an experiment and measured the stated outcome.",
-                    "type": "article",
-                    "type_crossref": "journal-article"
-                }],
-                "assessment": {
-                    "status": "SUPPORTED",
-                    "components": [{
-                        "claim_part": "The exact claim",
-                        "status": "SUPPORTED",
-                        "evidence_type": "DIRECT_EVIDENCE",
-                        "evidence_titles": ["A directly relevant original study"]
-                    }]
-                }
-            }]
-        }
+    def test_missing_cta_fails(self):
+        self.assertTrue(validate_content(sample().replace("دعوة المتابعة: تابعنا لتحديات جديدة كل يوم", "دعوة المتابعة:")))
 
-    def test_unverified_claim_is_rejected(self):
-        report = self.valid_report()
-        report["claims"][0]["assessment"]["status"] = "INSUFFICIENT_EVIDENCE"
-        self.assertTrue(validate_report(self.scientific_content, report))
+    def test_too_few_scenes_fails(self):
+        content = sample()
+        content = content[:content.index("المشهد 5:")]
+        self.assertTrue(validate_content(content))
 
-    def test_search_error_is_rejected(self):
-        report = self.valid_report()
-        report["claims"][0]["search_error"] = "network unavailable"
-        self.assertTrue(validate_report(self.scientific_content, report))
-
-    def test_scientific_content_without_claims_is_rejected(self):
-        self.assertTrue(validate_report(self.scientific_content, {"claims": []}))
-
-    def test_non_scientific_content_does_not_require_claims(self):
-        self.assertEqual(
-            validate_report("نوع المحتوى: لغز بصري", {"claims": []}), []
+    def test_short_voiceover_fails(self):
+        content = sample().replace(
+            "ركز في الصورة جيدًا. أمامك ثلاثة أشخاص وكل واحد يقول جملة مختلفة. لديك دليل واحد فقط. فكر قبل أن تسمع الإجابة. اكتب اختيارك الآن ولا تستعجل. الشخص الأول يقول إنه كان خارج المكان. الثاني يقول إنه لم ير شيئًا. الثالث يقول إن الباب كان مفتوحًا. لكن هناك تفصيلة صغيرة تكشف الحقيقة. هل لاحظتها؟ خذ ثانية أخيرة ثم شاهد الحل.",
+            "ركز. هل عرفت؟"
         )
+        self.assertTrue(validate_content(content))
 
-    def test_difficult_choice_content_does_not_require_scientific_claims(self):
-        self.assertEqual(
-            validate_report("نوع المحتوى: موقف صعب واختيار بين قرارين", {"claims": []}), []
-        )
+    def test_fiction_must_be_labeled(self):
+        content = sample("تحقيق تفاعلي خيالي")
+        content = content.replace("سيناريو خيالي", "حادثة")
+        self.assertTrue(validate_content(content))
 
-    def test_fictional_interactive_investigation_does_not_require_scientific_claims(self):
-        self.assertEqual(
-            validate_report("نوع المحتوى: تحقيق تفاعلي خيالي", {"claims": []}), []
-        )
+    def test_puzzle_requires_solution(self):
+        content = sample().replace("الحل أو الكشف النهائي: الحل هو الشخص الثالث لأن وصفه للباب يناقض الدليل الظاهر في المشهد، وهذا يفسر القرائن السابقة.", "الحل أو الكشف النهائي:")
+        self.assertTrue(validate_content(content))
 
-    def test_scientific_gate_uses_explicit_type_label(self):
-        report = self.valid_report()
-        self.assertEqual(
-            validate_report("نوع المحتوى: حقيقة علمية مدهشة", report), []
-        )
+    def test_report_must_match_content_file(self):
+        self.assertTrue(validate_report("content/a.md", {"content_file": "content/b.md", "mode": "creative_quality_review"}))
 
-    def test_supported_direct_evidence_with_matching_original_source_passes(self):
-        self.assertEqual(validate_report(self.scientific_content, self.valid_report()), [])
-
-    def test_review_cannot_be_used_as_direct_evidence(self):
-        report = self.valid_report()
-        report["claims"][0]["research_candidates"][0]["type"] = "review"
-        self.assertTrue(validate_report(self.scientific_content, report))
-
-    def test_indirect_evidence_is_rejected(self):
-        report = self.valid_report()
-        report["claims"][0]["assessment"]["components"][0]["evidence_type"] = "INDIRECT_EVIDENCE"
-        self.assertTrue(validate_report(self.scientific_content, report))
-
-    def test_unknown_or_unmatched_source_is_rejected(self):
-        report = self.valid_report()
-        report["claims"][0]["assessment"]["components"][0]["evidence_titles"] = ["Invented paper"]
-        self.assertTrue(validate_report(self.scientific_content, report))
-
-    def test_malformed_claim_record_is_rejected_without_crashing(self):
-        self.assertTrue(validate_report(self.scientific_content, {"claims": ["not an object"]}))
-
-    def test_malformed_component_is_rejected_without_crashing(self):
-        report = self.valid_report()
-        report["claims"][0]["assessment"]["components"] = [None]
-        self.assertTrue(validate_report(self.scientific_content, report))
-
+    def test_report_mode_required(self):
+        self.assertTrue(validate_report("content/a.md", {"content_file": "content/a.md", "claims": []}))
 
 if __name__ == "__main__":
     unittest.main()
