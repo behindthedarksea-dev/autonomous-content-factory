@@ -11,9 +11,6 @@ REQUIRED = [
     "تعليق مثبت مقترح:", "دعوة المتابعة:", "الهاشتاجات:", "المصادر:"
 ]
 
-def is_fiction(content):
-    return bool(re.search(r"خيالي|خيالية|سيناريو خيالي", content, re.I))
-
 def validate_content(content):
     errors = []
     for label in REQUIRED:
@@ -24,16 +21,17 @@ def validate_content(content):
     voice = re.search(r"(?ms)^النص الصوتي:\s*(.*?)(?=^المشاهد:)", content)
     if not voice or len(re.findall(r"\S+", voice.group(1))) < 75:
         errors.append("النص الصوتي قصير جدًا؛ المطلوب نص مناسب لفيديو 40-60 ثانية.")
-    scene_count = len(re.findall(r"(?m)^المشهد\s+\d+\s*:", content))
-    if scene_count < 5:
+    if len(re.findall(r"(?m)^المشهد\s+\d+\s*:", content)) < 5:
         errors.append("يجب توفير 5 مشاهد إنتاجية على الأقل.")
     for field in ["التوقيت:", "الوصف البصري:", "Leonardo image prompt:", "النص على الشاشة:", "الصوت والمؤثرات:"]:
         if content.count(field) < 5:
             errors.append(f"تفاصيل المشاهد غير مكتملة: {field}")
     kind = re.search(r"(?m)^نوع المحتوى:\s*(.+)$", content)
     kind_text = kind.group(1).strip() if kind else ""
-    if re.search(r"خيالي|تحقيق تفاعلي", kind_text, re.I) and not is_fiction(content):
-        errors.append("المحتوى الخيالي يجب أن يوضح صراحة أنه خيال وليس واقعة حقيقية.")
+    if re.search(r"خيالي|تحقيق تفاعلي", kind_text, re.I):
+        fiction_notice = re.search(r"هذا\s+(?:سيناريو|تحقيق|قصة)\s+خيالي|هذه\s+قصة\s+خيالية|عمل\s+خيالي", content, re.I)
+        if not fiction_notice:
+            errors.append("يجب أن يذكر النص بوضوح أن القصة/التحقيق خيالي وليس واقعة حقيقية.")
     if re.search(r"لغز|اختبار|اكتشف الخطأ", kind_text, re.I):
         reveal = re.search(r"(?ms)^الحل أو الكشف النهائي:\s*(.*?)(?=^الموسيقى:)", content)
         if not reveal or len(reveal.group(1).strip()) < 25:
