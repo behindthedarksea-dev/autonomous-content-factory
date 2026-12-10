@@ -3,7 +3,7 @@ import unittest
 from pipeline_gate import validate_content, validate_report
 
 def sample(kind="لغز ذكاء له حل عادل"):
-    fiction_line = "هذا سيناريو خيالي بالكامل وليس واقعة حقيقية.\\n" if "خيالي" in kind else ""
+    fiction_line = "هذا سيناريو خيالي بالكامل وليس واقعة حقيقية.\n" if "خيالي" in kind else ""
     voice = ("ركز في الصورة جيدًا، لأن تفصيلة واحدة فقط ستكشف لك من يكذب. أمامك ثلاثة أشخاص، وكل واحد يروي ما حدث بطريقة مختلفة. "
              "الأول يقول إنه كان خارج المكان طوال الوقت. الثاني يؤكد أنه لم ير أي شيء، ولم يسمع صوتًا. "
              "أما الثالث فيقول إن الباب كان مفتوحًا عندما وصل. أمامك الآن دليل واحد ظاهر في الصورة، لكنه كافٍ لو انتبهت له. "
@@ -13,7 +13,7 @@ def sample(kind="لغز ذكاء له حل عادل"):
     for i in range(1, 6):
         start=(i-1)*10
         end=i*10
-        scenes.append(f"المشهد {i}:\\nالتوقيت: 00:{start:02d} - 00:{end:02d}\\nالوصف البصري: وصف مشهد واضح ومحدد\\nLeonardo image prompt: cinematic mystery scene, vertical 9:16, no text\\nالنص على الشاشة: ركز جيدًا\\nالصوت والمؤثرات: subtle suspense hit")
+        scenes.append(f"المشهد {i}:\nالتوقيت: 00:{start:02d} - 00:{end:02d}\nالوصف البصري: وصف مشهد واضح ومحدد\nLeonardo image prompt: cinematic mystery scene, vertical 9:16, no text\nالنص على الشاشة: ركز جيدًا\nالصوت والمؤثرات: subtle suspense hit")
     return """العنوان: هل تقدر تكتشف السر؟
 نوع المحتوى: """ + kind + """
 هدف التفاعل: زيادة التعليقات
@@ -22,7 +22,7 @@ def sample(kind="لغز ذكاء له حل عادل"):
 النص الصوتي:
 """ + voice + """
 المشاهد:
-""" + fiction_line + "\\n".join(scenes) + """
+""" + fiction_line + "\n".join(scenes) + """
 لحظة التفاعل: اكتب رقم الشخص
 الحل أو الكشف النهائي: الحل هو الشخص الثالث لأن وصفه للباب يناقض الدليل الظاهر في المشهد، وهذا يفسر القرائن السابقة بوضوح.
 الموسيقى: موسيقى توتر هادئة ومؤثرات انتقال قصيرة.
@@ -43,7 +43,7 @@ class PipelineGateTests(unittest.TestCase):
         content = content[:content.index("المشهد 5:")]
         self.assertTrue(validate_content(content))
     def test_short_voiceover_fails(self):
-        self.assertTrue(validate_content(sample().replace(sample().split("النص الصوتي:\\n")[1].split("\\nالمشاهد:")[0], "ركز. هل عرفت؟")))
+        self.assertTrue(validate_content(sample().replace(sample().split("النص الصوتي:\n")[1].split("\nالمشاهد:")[0], "ركز. هل عرفت؟")))
     def test_fiction_must_be_explicitly_labeled(self):
         content = sample("تحقيق تفاعلي خيالي").replace("هذا سيناريو خيالي بالكامل وليس واقعة حقيقية.", "هذه واقعة حقيقية.")
         self.assertTrue(validate_content(content))
