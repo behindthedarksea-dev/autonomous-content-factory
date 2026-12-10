@@ -44,7 +44,7 @@ jobs:
         shell: bash
         run: |
           approved=0
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4 5; do
             echo "CONTENT GENERATION ATTEMPT: $attempt"
             python generate.py
             python verify_content.py
@@ -58,7 +58,7 @@ jobs:
             echo "Regenerating with quality feedback."
           done
           if [ "$approved" -ne 1 ]; then
-            echo "CONTENT QUALITY CHECK FAILED AFTER 3 ATTEMPTS"
+            echo "CONTENT QUALITY CHECK FAILED AFTER 5 ATTEMPTS"
             exit 1
           fi
 
