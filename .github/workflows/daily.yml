@@ -1,4 +1,3 @@
-
 name: Daily Content Generator
 
 on:
@@ -12,42 +11,29 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 20
     steps:
       - name: Get project files
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          
-      - name: Install Google SDK
+      - name: Install generation SDK
         run: pip install "google-genai>=2.3.0"
-
-      #- name: Test Crossref connection
-      #  run: python test_crossref.py
-       
-      #- name: Test scientific research search
-      #  run: python verify_claims.py
-        
-      - name: Generate content
+      - name: Generate 150-second content package
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python generate.py
-
-      - name: Verify generated content
+      - name: Validate content package
         run: python verify_content.py
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-
       - name: Save generated content
         run: |
           git config user.name "Content Factory Bot"
           git config user.email "actions@github.com"
           git add content/
           if ! git diff --cached --quiet; then
-            git commit -m "Generate daily content"
+            git commit -m "Generate daily 150-second content package"
             git push
           else
             echo "No new content to save"
