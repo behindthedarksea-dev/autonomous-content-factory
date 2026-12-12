@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "behind-the-dark-sea-mcp",
+  "name": "autonomous-content-factory",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": [
