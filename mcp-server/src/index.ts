@@ -2,16 +2,73 @@ import { McpServer } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
 import { z } from "zod";
 
+interface OAuthToken {
+  access_token: string;
+  refresh_token?: string;
+  expires_at: number;
+  token_type?: string;
+  scope?: string;
+}
+
 interface Env {
   MCP_API_KEY: string;
   GITHUB_TOKEN: string;
   GITHUB_REPOSITORY?: string;
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
+  OAUTH_KV: KVNamespace;
+}
+
+const OAUTH_REDIRECT_URI = "https://autonomous-content-factory.behindthedarksea.workers.dev/oauth/callback";
+const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
+const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
+const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file";
+
+function jsonResponse(data: unknown, status = 200): Response {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  });
+}
+
+async function getDriveAccessToken(env: Env): Promise<string> {
+  const raw = await env.OAUTH_KV.get("google_drive_token");
+  if (!raw) throw new Error("Google Drive is not connected yet. Run connect_google_drive first.");
+  const token = JSON.parse(raw) as OAuthToken;
+  if (token.expires_at > Date.now() + 60_000) return token.access_token;
+  if (!token.refresh_token || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+    throw new Error("Google Drive authorization needs to be renewed. Check OAuth client secrets and reconnect.");
+  }
+  const body = new URLSearchParams({
+    client_id: env.GOOGLE_CLIENT_ID,
+    client_secret: env.GOOGLE_CLIENT_SECRET,
+    refresh_token: token.refresh_token,
+    grant_type: "refresh_token",
+  });
+  const response = await fetch(GOOGLE_TOKEN_URL, {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body,
+  });
+  const refreshed = await response.json() as { access_token?: string; expires_in?: number; token_type?: string; scope?: string; error?: string };
+  if (!response.ok || !refreshed.access_token) {
+    throw new Error(`Google token refresh failed: ${refreshed.error || response.statusText}`);
+  }
+  const updated: OAuthToken = {
+    ...token,
+    access_token: refreshed.access_token,
+    expires_at: Date.now() + (refreshed.expires_in || 3600) * 1000,
+    token_type: refreshed.token_type,
+    scope: refreshed.scope || token.scope,
+  };
+  await env.OAUTH_KV.put("google_drive_token", JSON.stringify(updated));
+  return updated.access_token;
 }
 
 function createServer(env: Env) {
   const server = new McpServer({
     name: "Behind The Dark Sea Content Agency",
-    version: "1.0.0",
+    version: "1.1.0",
   });
 
   server.registerTool(
@@ -54,13 +111,141 @@ function createServer(env: Env) {
     },
   );
 
+  server.registerTool(
+    "connect_google_drive",
+    {
+      description: "Create a secure Google OAuth authorization link to connect the user's Google Drive to this agency.",
+      inputSchema: {},
+    },
+    async () => {
+      if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+        return { content: [{ type: "text", text: "Google OAuth is not configured yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET as Cloudflare Worker secrets, then try again." }], isError: true };
+      }
+      const state = crypto.randomUUID();
+      await env.OAUTH_KV.put(`google_oauth_state:${state}`, "pending", { expirationTtl: 600 });
+      const auth = new URL(GOOGLE_AUTH_URL);
+      auth.search = new URLSearchParams({
+        client_id: env.GOOGLE_CLIENT_ID,
+        redirect_uri: OAUTH_REDIRECT_URI,
+        response_type: "code",
+        scope: DRIVE_SCOPE,
+        access_type: "offline",
+        prompt: "consent",
+        state,
+      }).toString();
+      return { content: [{ type: "text", text: `Open this Google authorization link and approve Drive file access: ${auth.toString()}\nThe link expires in 10 minutes. After approval, Google returns to the agency automatically.` }] };
+    },
+  );
+
+  server.registerTool(
+    "google_drive_connection_status",
+    {
+      description: "Check whether Google Drive is connected to the content agency.",
+      inputSchema: {},
+    },
+    async () => {
+      const raw = await env.OAUTH_KV.get("google_drive_token");
+      if (!raw) return { content: [{ type: "text", text: "Google Drive is not connected." }] };
+      const token = JSON.parse(raw) as OAuthToken;
+      return { content: [{ type: "text", text: JSON.stringify({ connected: true, token_refresh_available: Boolean(token.refresh_token), granted_scope: token.scope || DRIVE_SCOPE }, null, 2) }] };
+    },
+  );
+
+  server.registerTool(
+    "google_drive_create_text_file",
+    {
+      description: "Create a small UTF-8 text file in the connected user's Google Drive. Use this to test the Drive connection.",
+      inputSchema: {
+        name: z.string().min(1).max(120),
+        content: z.string().max(100000),
+      },
+    },
+    async ({ name, content }) => {
+      try {
+        const accessToken = await getDriveAccessToken(env);
+        const boundary = `drive_upload_${crypto.randomUUID()}`;
+        const metadata = { name, mimeType: "text/plain" };
+        const body = [
+          `--${boundary}`,
+          "Content-Type: application/json; charset=UTF-8",
+          "",
+          JSON.stringify(metadata),
+          `--${boundary}`,
+          "Content-Type: text/plain; charset=UTF-8",
+          "",
+          content,
+          `--${boundary}--`,
+          "",
+        ].join("\r\n");
+        const response = await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,mimeType,webViewLink", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            "Content-Type": `multipart/related; boundary=${boundary}`,
+          },
+          body,
+        });
+        const result = await response.json() as { id?: string; name?: string; mimeType?: string; webViewLink?: string; error?: { message?: string } };
+        if (!response.ok || !result.id) throw new Error(result.error?.message || `Drive upload failed: HTTP ${response.status}`);
+        return { content: [{ type: "text", text: JSON.stringify({ uploaded: true, ...result }, null, 2) }] };
+      } catch (error) {
+        return { content: [{ type: "text", text: error instanceof Error ? error.message : "Google Drive upload failed." }], isError: true };
+      }
+    },
+  );
+
   return server;
 }
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+
     if (url.pathname === "/health") return new Response("Behind The Dark Sea MCP is online", { headers: { "content-type": "text/plain; charset=utf-8" } });
+
+    if (url.pathname === "/oauth/callback" && request.method === "GET") {
+      const code = url.searchParams.get("code");
+      const state = url.searchParams.get("state");
+      const oauthError = url.searchParams.get("error");
+      if (oauthError) return new Response(`Google authorization was not completed: ${oauthError}. You can close this page.`, { status: 400 });
+      if (!code || !state || !env.OAUTH_KV || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+        return new Response("Missing OAuth configuration or callback parameters. You can close this page.", { status: 400 });
+      }
+      const stateKey = `google_oauth_state:${state}`;
+      const savedState = await env.OAUTH_KV.get(stateKey);
+      if (!savedState) return new Response("This authorization link has expired or was already used. Start the connection again in Claude.", { status: 400 });
+      await env.OAUTH_KV.delete(stateKey);
+      const body = new URLSearchParams({
+        code,
+        client_id: env.GOOGLE_CLIENT_ID,
+        client_secret: env.GOOGLE_CLIENT_SECRET,
+        redirect_uri: OAUTH_REDIRECT_URI,
+        grant_type: "authorization_code",
+      });
+      const tokenResponse = await fetch(GOOGLE_TOKEN_URL, {
+        method: "POST",
+        headers: { "content-type": "application/x-www-form-urlencoded" },
+        body,
+      });
+      const tokenData = await tokenResponse.json() as { access_token?: string; refresh_token?: string; expires_in?: number; token_type?: string; scope?: string; error?: string; error_description?: string };
+      if (!tokenResponse.ok || !tokenData.access_token) {
+        return new Response(`Google token exchange failed: ${tokenData.error_description || tokenData.error || tokenResponse.statusText}. Return to Claude and start the connection again.`, { status: 400 });
+      }
+      const previousRaw = await env.OAUTH_KV.get("google_drive_token");
+      const previous = previousRaw ? JSON.parse(previousRaw) as OAuthToken : {};
+      const token: OAuthToken = {
+        access_token: tokenData.access_token,
+        refresh_token: tokenData.refresh_token || previous.refresh_token,
+        expires_at: Date.now() + (tokenData.expires_in || 3600) * 1000,
+        token_type: tokenData.token_type,
+        scope: tokenData.scope,
+      };
+      await env.OAUTH_KV.put("google_drive_token", JSON.stringify(token));
+      return new Response("<!doctype html><html><head><meta charset=utf-8><title>Drive connected</title></head><body style='font-family:Arial,sans-serif;padding:32px'><h2>Google Drive connected successfully</h2><p>You can close this page and return to Claude.</p></body></html>", {
+        headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+      });
+    }
+
     if (url.pathname !== "/mcp") return new Response("Not found", { status: 404 });
     const expected = `Bearer ${env.MCP_API_KEY || ""}`;
     if (!env.MCP_API_KEY || request.headers.get("Authorization") !== expected) {
