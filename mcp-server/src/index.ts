@@ -203,6 +203,55 @@ export default {
 
     if (url.pathname === "/health") return new Response("Behind The Dark Sea MCP is online", { headers: { "content-type": "text/plain; charset=utf-8" } });
 
+    if (url.pathname === "/drive/upload" && request.method === "POST") {
+      const expectedUploadAuth = `Bearer ${env.MCP_API_KEY || ""}`;
+      if (!env.MCP_API_KEY || request.headers.get("Authorization") !== expectedUploadAuth) {
+        return new Response("Unauthorized", { status: 401, headers: { "WWW-Authenticate": "Bearer" } });
+      }
+      try {
+        const fileName = request.headers.get("X-File-Name")?.trim();
+        const mimeType = request.headers.get("Content-Type") || "application/octet-stream";
+        const rawLength = request.headers.get("Content-Length");
+        const fileSize = rawLength ? Number(rawLength) : NaN;
+        if (!fileName || fileName.length > 180 || /[\\/\\r\\n]/.test(fileName)) {
+          return jsonResponse({ error: "Provide a valid X-File-Name header (max 180 characters)." }, 400);
+        }
+        if (!Number.isFinite(fileSize) || fileSize <= 0 || fileSize > 100 * 1024 * 1024) {
+          return jsonResponse({ error: "Upload must include Content-Length and be no larger than 100 MB." }, 413);
+        }
+        if (!request.body) return jsonResponse({ error: "Upload body is empty." }, 400);
+        const accessToken = await getDriveAccessToken(env);
+        const start = await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,name,mimeType,size,webViewLink", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            "Content-Type": "application/json; charset=UTF-8",
+            "X-Upload-Content-Type": mimeType,
+            "X-Upload-Content-Length": String(fileSize),
+          },
+          body: JSON.stringify({ name: fileName }),
+        });
+        if (!start.ok) {
+          const detail = await start.text();
+          return jsonResponse({ error: "Google Drive could not start the upload.", detail: detail.slice(0, 1000) }, 502);
+        }
+        const uploadUrl = start.headers.get("Location");
+        if (!uploadUrl) return jsonResponse({ error: "Google Drive did not return a resumable upload URL." }, 502);
+        const uploaded = await fetch(uploadUrl, {
+          method: "PUT",
+          headers: { "Content-Type": mimeType, "Content-Length": String(fileSize) },
+          body: request.body,
+        });
+        const result = await uploaded.json() as { id?: string; name?: string; mimeType?: string; size?: string; webViewLink?: string; error?: { message?: string } };
+        if (!uploaded.ok || !result.id) {
+          return jsonResponse({ error: result.error?.message || `Google Drive upload failed: HTTP ${uploaded.status}` }, 502);
+        }
+        return jsonResponse({ uploaded: true, ...result });
+      } catch (error) {
+        return jsonResponse({ error: error instanceof Error ? error.message : "Drive upload failed." }, 500);
+      }
+    }
+
     if (url.pathname === "/oauth/callback" && request.method === "GET") {
       const code = url.searchParams.get("code");
       const state = url.searchParams.get("state");
