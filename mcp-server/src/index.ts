@@ -25,7 +25,7 @@ function createServer(env: Env) {
       const response = await fetch(`https://api.github.com/repos/${repo}/actions/runs?per_page=1`, {
         headers: { Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
       });
-      if (!response.ok) return { content: [{ type: "text", text: `GitHub status check failed: ${response.status}` }], isError: true };
+      if (!response.ok) { const detail = await response.text(); return { content: [{ type: "text", text: `GitHub status check failed: HTTP ${response.status}. GitHub response: ${detail.slice(0, 1200)}. Check that GITHUB_TOKEN is the fine-grained PAT for this repository and has Actions: Read-only (or Read and write) and Metadata: Read-only.` }], isError: true }; }
       const data = await response.json() as { workflow_runs?: Array<{ name: string; status: string; conclusion: string | null; html_url: string; created_at: string }> };
       const run = data.workflow_runs?.[0];
       return { content: [{ type: "text", text: JSON.stringify({ repository: repo, latest_workflow: run ?? null, note: "This reports GitHub workflow status. MP4 production and publishing are separate pipeline capabilities and must be enabled before they can be reported as complete." }, null, 2) }] };
