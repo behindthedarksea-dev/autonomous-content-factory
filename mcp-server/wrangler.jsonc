@@ -6,6 +6,12 @@
   "compatibility_flags": [
     "nodejs_compat"
   ],
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      "id": "d453a611acf748a99ce3cdc4bdbdb978"
+    }
+  ],
   "observability": {
     "enabled": true
   }
