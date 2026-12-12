@@ -206,6 +206,7 @@ function createServer(env: Env) {
       },
     },
     async ({ source_url, name, mime_type }) => {
+      console.log("DRIVE_UPLOAD_DIAGNOSTIC", JSON.stringify({ build: "drive-upload-diag-1", name, nameLength: name?.length, nameCodePoints: [...(name || "")].map((c) => c.codePointAt(0)), sourceUrl: source_url }));
       try {
         const sourceUrl = new URL(source_url);
         const host = sourceUrl.hostname.toLowerCase();
@@ -267,7 +268,7 @@ export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
-    if (url.pathname === "/health") return new Response("Behind The Dark Sea MCP is online", { headers: { "content-type": "text/plain; charset=utf-8" } });
+    if (url.pathname === "/health") return new Response("Behind The Dark Sea MCP is online | build=drive-upload-diag-1", { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
 
     if (url.pathname === "/drive/upload" && request.method === "POST") {
       const expectedUploadAuth = `Bearer ${env.MCP_API_KEY || ""}`;
