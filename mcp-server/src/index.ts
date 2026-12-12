@@ -215,7 +215,7 @@ function createServer(env: Env) {
         if (sourceUrl.protocol !== "https:" || blockedHost || /^[0-9.]+$/.test(host) || host.includes(":")) {
           throw new Error("source_url must be a public HTTPS URL, not a local or IP address.");
         }
-        if (/[\\/\\r\\n]/.test(name)) throw new Error("Provide a filename without path separators.");
+        if ((name.includes("/") || name.includes("\\") || /[\r\n]/.test(name))) throw new Error("Provide a filename without path separators.");
         const source = await fetch(sourceUrl.toString(), { method: "GET", redirect: "error" });
         if (!source.ok || !source.body) throw new Error(`Could not download source file: HTTP ${source.status}`);
         const rawLength = source.headers.get("content-length");
@@ -279,7 +279,7 @@ export default {
         const mimeType = request.headers.get("Content-Type") || "application/octet-stream";
         const rawLength = request.headers.get("Content-Length");
         const fileSize = rawLength ? Number(rawLength) : NaN;
-        if (!fileName || fileName.length > 180 || /[\\/\\r\\n]/.test(fileName)) {
+        if (!fileName || fileName.length > 180 || (fileName.includes("/") || fileName.includes("\\") || /[\r\n]/.test(fileName))) {
           return jsonResponse({ error: "Provide a valid X-File-Name header (max 180 characters)." }, 400);
         }
         if (!Number.isFinite(fileSize) || fileSize <= 0 || fileSize > 100 * 1024 * 1024) {
