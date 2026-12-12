@@ -217,7 +217,11 @@ function createServer(env: Env) {
           throw new Error("source_url must be a public HTTPS URL, not a local or IP address.");
         }
         if ((name.includes("/") || name.includes("\\") || /[\r\n]/.test(name))) throw new Error("Provide a filename without path separators.");
-        const source = await fetch(sourceUrl.toString(), { method: "GET", redirect: "error" });
+        const source = await fetch(sourceUrl.toString(), { method: "GET", redirect: "manual" });
+        if (source.status >= 300 && source.status < 400) {
+          await source.body?.cancel();
+          throw new Error(`Source URL redirects (HTTP ${source.status}); redirects are not allowed.`);
+        }
         if (!source.ok || !source.body) throw new Error(`Could not download source file: HTTP ${source.status}`);
         const rawLength = source.headers.get("content-length");
         const fileSize = rawLength ? Number(rawLength) : NaN;
