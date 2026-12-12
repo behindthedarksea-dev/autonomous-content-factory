@@ -194,6 +194,72 @@ function createServer(env: Env) {
     },
   );
 
+
+  server.registerTool(
+    "google_drive_upload_from_url",
+    {
+      description: "Download a generated media file from a public HTTPS URL and stream it into the connected user's Google Drive. Use only URLs returned by trusted content-generation services. Maximum file size: 100 MB.",
+      inputSchema: {
+        source_url: z.string().url().describe("Public HTTPS download URL for the generated file."),
+        name: z.string().min(1).max(180).describe("Destination filename in Google Drive."),
+        mime_type: z.string().min(3).max(120).optional().describe("Optional MIME type, for example video/mp4 or audio/mpeg."),
+      },
+    },
+    async ({ source_url, name, mime_type }) => {
+      try {
+        const sourceUrl = new URL(source_url);
+        const host = sourceUrl.hostname.toLowerCase();
+        const blockedHost = host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") ||
+          host === "127.0.0.1" || host === "::1" || host.startsWith("10.") || host.startsWith("192.168.") ||
+          /^172\.(1[6-9]|2[0-9]|3[0-1])\./.test(host) || host === "169.254.169.254";
+        if (sourceUrl.protocol !== "https:" || blockedHost || /^[0-9.]+$/.test(host) || host.includes(":")) {
+          throw new Error("source_url must be a public HTTPS URL, not a local or IP address.");
+        }
+        if (/[\\/\\r\\n]/.test(name)) throw new Error("Provide a filename without path separators.");
+        const source = await fetch(sourceUrl.toString(), { method: "GET", redirect: "error" });
+        if (!source.ok || !source.body) throw new Error(`Could not download source file: HTTP ${source.status}`);
+        const rawLength = source.headers.get("content-length");
+        const fileSize = rawLength ? Number(rawLength) : NaN;
+        if (!Number.isFinite(fileSize) || fileSize <= 0 || fileSize > 100 * 1024 * 1024) {
+          await source.body.cancel();
+          throw new Error("The source must provide Content-Length and be no larger than 100 MB.");
+        }
+        const contentType = mime_type || source.headers.get("content-type")?.split(";")[0] || "application/octet-stream";
+        const accessToken = await getDriveAccessToken(env);
+        const start = await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,name,mimeType,size,webViewLink", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            "Content-Type": "application/json; charset=UTF-8",
+            "X-Upload-Content-Type": contentType,
+            "X-Upload-Content-Length": String(fileSize),
+          },
+          body: JSON.stringify({ name }),
+        });
+        if (!start.ok) {
+          await source.body.cancel();
+          const detail = await start.text();
+          throw new Error(`Google Drive could not start the upload: ${detail.slice(0, 600)}`);
+        }
+        const uploadUrl = start.headers.get("Location");
+        if (!uploadUrl) {
+          await source.body.cancel();
+          throw new Error("Google Drive did not return a resumable upload URL.");
+        }
+        const uploaded = await fetch(uploadUrl, {
+          method: "PUT",
+          headers: { "Content-Type": contentType, "Content-Length": String(fileSize) },
+          body: source.body,
+        });
+        const result = await uploaded.json() as { id?: string; name?: string; mimeType?: string; size?: string; webViewLink?: string; error?: { message?: string } };
+        if (!uploaded.ok || !result.id) throw new Error(result.error?.message || `Google Drive upload failed: HTTP ${uploaded.status}`);
+        return { content: [{ type: "text", text: JSON.stringify({ uploaded: true, source_host: host, ...result }, null, 2) }] };
+      } catch (error) {
+        return { content: [{ type: "text", text: error instanceof Error ? error.message : "Google Drive media upload failed." }], isError: true };
+      }
+    },
+  );
+
   return server;
 }
 
