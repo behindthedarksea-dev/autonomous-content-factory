@@ -27,6 +27,20 @@ jobs:
         run: python generate.py
       - name: Validate content package
         run: python verify_content.py
+      - name: Generate Arabic voiceover with ElevenLabs
+        if: ${{ env.ELEVENLABS_API_KEY != '' && env.ELEVENLABS_VOICE_ID != '' }}
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_MODEL_ID: eleven_multilingual_v2
+        run: python elevenlabs_tts.py
+      - name: Upload voiceover artifact
+        if: ${{ hashFiles('audio/*.mp3') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: behind-dark-sea-voiceover
+          path: audio/*.mp3
+          retention-days: 30
       - name: Save generated content
         run: |
           git config user.name "Content Factory Bot"
