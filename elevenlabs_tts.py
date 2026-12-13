@@ -36,7 +36,7 @@ def api_json(url: str, method: str = "GET", payload: bytes | None = None):
 
 
 def extract_narration(markdown: str) -> str:
-    match = re.search(r"النص الصوتي\s*:\s*(.*?)\\n\s*المشاهد\s*:", markdown, flags=re.DOTALL)
+    match = re.search(r"النص الصوتي\s*:\s*(.*?)\n\s*المشاهد\s*:", markdown, flags=re.DOTALL)
     if not match:
         raise ValueError("Could not find narration between النص الصوتي and المشاهد.")
     narration = match.group(1).strip()
