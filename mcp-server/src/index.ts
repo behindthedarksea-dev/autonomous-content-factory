@@ -444,6 +444,73 @@ export default {
       });
     }
 
+
+    if (url.pathname === "/ai/generate-image" && request.method === "POST") {
+      const expectedImageAuth = `Bearer ${env.MCP_API_KEY || ""}`;
+      if (!env.MCP_API_KEY || request.headers.get("Authorization") !== expectedImageAuth) {
+        return jsonResponse({ error: "Unauthorized" }, 401);
+      }
+      try {
+        const input = await request.json() as { prompt?: unknown; steps?: unknown };
+        if (typeof input.prompt !== "string" || input.prompt.trim().length < 1 || input.prompt.length > 2048) {
+          return jsonResponse({ error: "prompt must be a non-empty string of at most 2048 characters." }, 400);
+        }
+        const steps = input.steps === undefined ? 4 : input.steps;
+        if (!Number.isInteger(steps) || Number(steps) < 1 || Number(steps) > 8) {
+          return jsonResponse({ error: "steps must be an integer from 1 to 8." }, 400);
+        }
+        if (!env.AI) throw new Error("Workers AI binding AI is missing.");
+        const generated = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", {
+          prompt: input.prompt.trim(),
+          steps: Number(steps),
+        });
+        if (!generated?.image) throw new Error("Workers AI returned no image.");
+        const binary = Uint8Array.from(atob(generated.image), (c) => c.charCodeAt(0));
+        const accessToken = await getDriveAccessToken(env);
+        const boundary = `drive_image_${crypto.randomUUID()}`;
+        const name = `BehindDarkSea_${new Date().toISOString().replace(/[:.]/g, "-")}.jpg`;
+        const metadata = { name, mimeType: "image/jpeg" };
+        const head = [
+          `--${boundary}`,
+          "Content-Type: application/json; charset=UTF-8",
+          "",
+          JSON.stringify(metadata),
+          `--${boundary}`,
+          "Content-Type: image/jpeg",
+          "",
+        ].join("\\r\\n") + "\\r\\n";
+        const tail = `\\r\\n--${boundary}--\\r\\n`;
+        const body = new Blob([head, binary, tail]);
+        const uploaded = await fetch(
+          "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,mimeType,size,webViewLink",
+          {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+              "Content-Type": `multipart/related; boundary=${boundary}`,
+            },
+            body,
+          },
+        );
+        const result = await uploaded.json() as {
+          id?: string; name?: string; mimeType?: string; size?: string;
+          webViewLink?: string; error?: { message?: string };
+        };
+        if (!uploaded.ok || !result.id) {
+          throw new Error(result.error?.message || `Google Drive upload failed: HTTP ${uploaded.status}`);
+        }
+        return jsonResponse({
+          success: true,
+          generated: true,
+          uploaded: true,
+          ...result,
+          webViewLink: result.webViewLink || `https://drive.google.com/file/d/${result.id}/view`,
+        });
+      } catch (error) {
+        return jsonResponse({ error: error instanceof Error ? error.message : "Image generation failed." }, 500);
+      }
+    }
+
     if (url.pathname !== "/mcp") return new Response("Not found", { status: 404 });
     const expected = `Bearer ${env.MCP_API_KEY || ""}`;
     if (!env.MCP_API_KEY || request.headers.get("Authorization") !== expected) {
