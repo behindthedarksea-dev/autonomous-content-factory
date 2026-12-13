@@ -5,7 +5,7 @@ import urllib.error
 import urllib.request
 
 STABILITY_MIN_CREDITS = float(os.getenv("STABILITY_MIN_CREDITS", "8"))
-# Before the story exists, only verify that the ElevenLabs account is active and has a positive balance.
+# Before the story exists, verify that ElevenLabs has usable characters.
 # The exact narration-length comparison happens after generation and immediately before TTS.
 ELEVENLABS_MIN_REMAINING_CHARS = int(os.getenv("ELEVENLABS_MIN_REMAINING_CHARS", "1"))
 
@@ -56,17 +56,18 @@ def check_elevenlabs():
     used = int(data.get("character_count", 0))
     limit = int(data.get("character_limit", 0))
     remaining = max(0, limit - used)
+    status = data.get("status", "unknown")
+    print(f"ELEVENLABS_SUBSCRIPTION_STATUS: {status}")
     print(f"ELEVENLABS_INITIAL_BALANCE: {remaining} characters remaining of {limit}")
-    if data.get("status") != "active":
-        raise RuntimeError(f"PAUSED: ElevenLabs subscription status is {data.get('status')!r}, not active.")
+    # Free plans are valid for API use; the usable character balance is the gate.
     if remaining < ELEVENLABS_MIN_REMAINING_CHARS:
         raise RuntimeError(
-            f"PAUSED: ElevenLabs has no usable character balance before story generation."
+            "PAUSED: ElevenLabs does not have enough remaining characters before story generation."
         )
 
 
 def main():
-    print("PRE-FLIGHT: checking active audio accounts before story generation.")
+    print("PRE-FLIGHT: checking available audio balances before story generation.")
     errors = []
     for check in (check_elevenlabs, check_stability):
         try:
@@ -77,7 +78,7 @@ def main():
     if errors:
         print("PRODUCTION_PAUSED: resolve the account/credit issue, then rerun the workflow.")
         sys.exit(2)
-    print("PRE-FLIGHT PASSED: ElevenLabs is active with a positive balance and Stable Audio has enough credits.")
+    print("PRE-FLIGHT PASSED: ElevenLabs has usable characters and Stable Audio has enough credits.")
 
 
 if __name__ == "__main__":
