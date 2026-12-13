@@ -12,7 +12,7 @@ def main():
         content = f.read()
 
     checks = {
-        "Arabic content exists": bool(re.search(r"[\u0600-\u06FF]{20,}", content)),
+        "Arabic content exists": sum(1 for char in content if 0x0600 <= ord(char) <= 0x06FF) >= 100,
         "150-second target declared": "150 ثانية" in content,
         "voiceover section exists": "النص الصوتي:" in content,
         "10-scene plan exists": len(re.findall(r"المشهد\s+\d+\s*\(", content)) >= 10,
