@@ -5,8 +5,10 @@ import urllib.error
 import urllib.request
 
 STABILITY_MIN_CREDITS = float(os.getenv("STABILITY_MIN_CREDITS", "8"))
-# Reserve a conservative allowance for the planned 150-second Arabic narration.
-ELEVENLABS_MIN_REMAINING_CHARS = int(os.getenv("ELEVENLABS_MIN_REMAINING_CHARS", "3500"))
+# Before the story exists, only verify that the ElevenLabs account is active and has a positive balance.
+# The exact narration-length comparison happens after generation and immediately before TTS.
+ELEVENLABS_MIN_REMAINING_CHARS = int(os.getenv("ELEVENLABS_MIN_REMAINING_CHARS", "1"))
+
 
 def get_json(url, headers, service):
     request = urllib.request.Request(url, headers=headers, method="GET")
@@ -20,6 +22,7 @@ def get_json(url, headers, service):
         raise RuntimeError(f"{service}: balance check failed with HTTP {exc.code}: {detail}") from exc
     except Exception as exc:
         raise RuntimeError(f"{service}: balance check could not be completed: {exc}") from exc
+
 
 def check_stability():
     key = os.getenv("STABILITY_API_KEY", "").strip()
@@ -40,6 +43,7 @@ def check_stability():
             f"{STABILITY_MIN_CREDITS:.2f} are required for one intro generation."
         )
 
+
 def check_elevenlabs():
     key = os.getenv("ELEVENLABS_API_KEY", "").strip()
     if not key:
@@ -52,18 +56,17 @@ def check_elevenlabs():
     used = int(data.get("character_count", 0))
     limit = int(data.get("character_limit", 0))
     remaining = max(0, limit - used)
-    print(f"ELEVENLABS_CHARACTERS: {remaining} remaining of {limit}")
+    print(f"ELEVENLABS_INITIAL_BALANCE: {remaining} characters remaining of {limit}")
     if data.get("status") != "active":
         raise RuntimeError(f"PAUSED: ElevenLabs subscription status is {data.get('status')!r}, not active.")
     if remaining < ELEVENLABS_MIN_REMAINING_CHARS:
         raise RuntimeError(
-            f"PAUSED: ElevenLabs has {remaining} characters remaining; "
-            f"{ELEVENLABS_MIN_REMAINING_CHARS} are reserved for the planned narration."
+            f"PAUSED: ElevenLabs has no usable character balance before story generation."
         )
 
+
 def main():
-    print("PRE-FLIGHT: checking required audio services before story generation.")
-    # Check both services even if the first check fails, so the report is complete.
+    print("PRE-FLIGHT: checking active audio accounts before story generation.")
     errors = []
     for check in (check_elevenlabs, check_stability):
         try:
@@ -74,7 +77,8 @@ def main():
     if errors:
         print("PRODUCTION_PAUSED: resolve the account/credit issue, then rerun the workflow.")
         sys.exit(2)
-    print("PRE-FLIGHT PASSED: both audio services have sufficient available quota.")
+    print("PRE-FLIGHT PASSED: ElevenLabs is active with a positive balance and Stable Audio has enough credits.")
+
 
 if __name__ == "__main__":
     main()
