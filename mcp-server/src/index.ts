@@ -478,8 +478,8 @@ export default {
           `--${boundary}`,
           "Content-Type: image/jpeg",
           "",
-        ].join("\\r\\n") + "\\r\\n";
-        const tail = `\\r\\n--${boundary}--\\r\\n`;
+        ].join("\r\n") + "\r\n";
+        const tail = `\r\n--${boundary}--\r\n`;
         const body = new Blob([head, binary, tail]);
         const uploaded = await fetch(
           "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,mimeType,size,webViewLink",
