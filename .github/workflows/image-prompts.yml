@@ -21,7 +21,7 @@ jobs:
         run: pip install "google-genai>=2.3.0"
       - name: Generate 10 consistent Leonardo prompts
         env:
-          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python generate_image_prompts.py
       - name: Save image prompts to repository
         run: |
