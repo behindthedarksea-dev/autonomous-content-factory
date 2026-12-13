@@ -42,7 +42,7 @@ jobs:
         timeout-minutes: 30
         env:
           IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
-          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+          IMAGE_API_KEY: ${{ secrets.IMAGE_API_KEY }}
         run: python generate_images.py
       - name: Save generated content before audio production
         run: |
