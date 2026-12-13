@@ -11,7 +11,27 @@ interface OAuthToken {
 }
 
 interface WorkersAI {
-  run(model: string, inputs: { prompt: string; steps: number }): Promise<{ image?: string }>;
+  run(model: string, inputs: {
+    multipart: { body: ReadableStream<Uint8Array>; contentType: string };
+  }): Promise<{ image?: string }>;
+}
+
+async function generateVerticalImage(ai: WorkersAI, prompt: string): Promise<{ image?: string }> {
+  const form = new FormData();
+  form.append("prompt", prompt);
+  form.append("width", "1080");
+  form.append("height", "1920");
+  form.append("steps", "10");
+  form.append("guidance", "4");
+  const request = new Request("https://workers-ai-image-generation.local", {
+    method: "POST",
+    body: form,
+  });
+  const contentType = request.headers.get("content-type");
+  if (!request.body || !contentType) throw new Error("Could not prepare FLUX.2 image request.");
+  return ai.run("@cf/black-forest-labs/flux-2-dev", {
+    multipart: { body: request.body, contentType },
+  });
 }
 
 interface Env {
@@ -275,7 +295,7 @@ function createServer(env: Env) {
   server.registerTool(
     "generate_image",
     {
-      description: "Generate one cinematic vertical image with Cloudflare Workers AI FLUX.1 schnell and save it directly to the connected Google Drive. Returns the Drive file link.",
+      description: "Generate one high-detail cinematic 1080x1920 vertical image with Cloudflare Workers AI FLUX.2 dev and save it directly to the connected Google Drive. Returns the Drive file link.",
       inputSchema: {
         prompt: z.string().min(1).max(2048).describe("Detailed English image prompt. Include vertical 9:16 composition when needed."),
         steps: z.number().int().min(1).max(8).optional().describe("Generation steps, 4 by default; maximum 8."),
@@ -284,10 +304,7 @@ function createServer(env: Env) {
     async ({ prompt, steps }) => {
       try {
         if (!env.AI) throw new Error("Workers AI binding AI is missing. Check the AI binding named AI in Cloudflare.");
-        const generated = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", {
-          prompt: prompt.trim(),
-          steps: steps ?? 4,
-        });
+        const generated = await generateVerticalImage(env.AI, prompt.trim());
         if (!generated?.image) throw new Error("Workers AI returned no image.");
         const binary = Uint8Array.from(atob(generated.image), (c) => c.charCodeAt(0));
         const accessToken = await getDriveAccessToken(env);
@@ -461,10 +478,7 @@ export default {
           return jsonResponse({ error: "steps must be an integer from 1 to 8." }, 400);
         }
         if (!env.AI) throw new Error("Workers AI binding AI is missing.");
-        const generated = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", {
-          prompt: input.prompt.trim(),
-          steps: Number(steps),
-        });
+        const generated = await generateVerticalImage(env.AI, input.prompt.trim());
         if (!generated?.image) throw new Error("Workers AI returned no image.");
         const binary = Uint8Array.from(atob(generated.image), (c) => c.charCodeAt(0));
         const accessToken = await getDriveAccessToken(env);
