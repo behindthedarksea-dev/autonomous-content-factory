@@ -72,11 +72,11 @@ def post_image(endpoint, api_key, prompt, scene_number):
 
 def main():
     endpoint = os.environ.get("IMAGE_WORKER_URL", "").strip()
-    api_key = os.environ.get("MCP_API_KEY", "").strip()
+    api_key = os.environ.get("IMAGE_API_KEY", "").strip()
     if not endpoint.startswith("https://"):
         raise RuntimeError("IMAGE_WORKER_URL must be the public HTTPS Cloudflare Worker URL.")
     if not api_key:
-        raise RuntimeError("MCP_API_KEY secret is missing.")
+        raise RuntimeError("IMAGE_API_KEY secret is missing.")
     source = latest_prompt_file()
     prompts = extract_prompts(source.read_text(encoding="utf-8"))
     results = []
