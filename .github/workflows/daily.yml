@@ -21,6 +21,13 @@ jobs:
           python-version: "3.12"
       - name: Install generation SDK
         run: pip install "google-genai>=2.3.0"
+      - name: Check ElevenLabs and Stable Audio quota before story generation
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          STABILITY_API_KEY: ${{ secrets.STABILITY_API_KEY }}
+          ELEVENLABS_MIN_REMAINING_CHARS: "3500"
+          STABILITY_MIN_CREDITS: "8"
+        run: python preflight_audio.py
       - name: Generate 150-second content package
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
