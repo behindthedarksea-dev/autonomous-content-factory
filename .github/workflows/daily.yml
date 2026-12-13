@@ -25,7 +25,7 @@ jobs:
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           STABILITY_API_KEY: ${{ secrets.STABILITY_API_KEY }}
-          ELEVENLABS_MIN_REMAINING_CHARS: "3500"
+          ELEVENLABS_MIN_REMAINING_CHARS: "1"
           STABILITY_MIN_CREDITS: "8"
         run: python preflight_audio.py
       - name: Generate 150-second content package
@@ -34,7 +34,18 @@ jobs:
         run: python generate.py
       - name: Validate content package
         run: python verify_content.py
-      - name: Generate Arabic voiceover with ElevenLabs
+      - name: Save generated content before audio production
+        run: |
+          git config user.name "Content Factory Bot"
+          git config user.email "actions@github.com"
+          git add content/
+          if ! git diff --cached --quiet; then
+            git commit -m "Save generated content package before audio production"
+            git push
+          else
+            echo "No new content to save"
+          fi
+      - name: Generate Arabic voiceover with exact ElevenLabs quota check
         if: ${{ env.ELEVENLABS_API_KEY != '' && env.ELEVENLABS_VOICE_ID != '' }}
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -48,14 +59,3 @@ jobs:
           name: behind-dark-sea-voiceover
           path: audio/*.mp3
           retention-days: 30
-      - name: Save generated content
-        run: |
-          git config user.name "Content Factory Bot"
-          git config user.email "actions@github.com"
-          git add content/
-          if ! git diff --cached --quiet; then
-            git commit -m "Generate daily 150-second content package"
-            git push
-          else
-            echo "No new content to save"
-          fi
