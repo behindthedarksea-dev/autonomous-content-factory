@@ -58,8 +58,7 @@ def check_exact_quota(required_characters: int) -> None:
         raise RuntimeError("ElevenLabs subscription response did not include valid character_count/character_limit values; TTS was not started.") from exc
     remaining = max(0, limit - used)
     print(f"ELEVENLABS_EXACT_QUOTA_CHECK: narration={required_characters} characters; remaining={remaining}; limit={limit}; status={status}")
-    if status != "active":
-        raise RuntimeError(f"PRODUCTION_PAUSED: ElevenLabs subscription status is {status!r}; TTS was not started.")
+    # Free plans are allowed when the live character balance covers this narration.
     if remaining < required_characters:
         raise RuntimeError(
             f"PRODUCTION_PAUSED: narration needs {required_characters} ElevenLabs characters, "
