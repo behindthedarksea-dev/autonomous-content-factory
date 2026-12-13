@@ -1,0 +1,80 @@
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+
+STABILITY_MIN_CREDITS = float(os.getenv("STABILITY_MIN_CREDITS", "8"))
+# Reserve a conservative allowance for the planned 150-second Arabic narration.
+ELEVENLABS_MIN_REMAINING_CHARS = int(os.getenv("ELEVENLABS_MIN_REMAINING_CHARS", "3500"))
+
+def get_json(url, headers, service):
+    request = urllib.request.Request(url, headers=headers, method="GET")
+    try:
+        with urllib.request.urlopen(request, timeout=25) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read(1000).decode("utf-8", errors="replace")
+        if exc.code == 401:
+            raise RuntimeError(f"{service}: API key is invalid or unauthorized (HTTP 401).") from exc
+        raise RuntimeError(f"{service}: balance check failed with HTTP {exc.code}: {detail}") from exc
+    except Exception as exc:
+        raise RuntimeError(f"{service}: balance check could not be completed: {exc}") from exc
+
+def check_stability():
+    key = os.getenv("STABILITY_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("Stable Audio: STABILITY_API_KEY secret is missing.")
+    data = get_json(
+        "https://api.stability.ai/v1/user/balance",
+        {"Authorization": f"Bearer {key}", "Accept": "application/json"},
+        "Stable Audio",
+    )
+    credits = float(data.get("credits", -1))
+    if credits < 0:
+        raise RuntimeError("Stable Audio: balance response did not contain a valid credits value.")
+    print(f"STABLE_AUDIO_CREDITS: {credits:.2f}")
+    if credits < STABILITY_MIN_CREDITS:
+        raise RuntimeError(
+            f"PAUSED: Stable Audio has {credits:.2f} credits; at least "
+            f"{STABILITY_MIN_CREDITS:.2f} are required for one intro generation."
+        )
+
+def check_elevenlabs():
+    key = os.getenv("ELEVENLABS_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("ElevenLabs: ELEVENLABS_API_KEY secret is missing.")
+    data = get_json(
+        "https://api.elevenlabs.io/v1/user/subscription",
+        {"xi-api-key": key, "Accept": "application/json"},
+        "ElevenLabs",
+    )
+    used = int(data.get("character_count", 0))
+    limit = int(data.get("character_limit", 0))
+    remaining = max(0, limit - used)
+    print(f"ELEVENLABS_CHARACTERS: {remaining} remaining of {limit}")
+    if data.get("status") != "active":
+        raise RuntimeError(f"PAUSED: ElevenLabs subscription status is {data.get('status')!r}, not active.")
+    if remaining < ELEVENLABS_MIN_REMAINING_CHARS:
+        raise RuntimeError(
+            f"PAUSED: ElevenLabs has {remaining} characters remaining; "
+            f"{ELEVENLABS_MIN_REMAINING_CHARS} are reserved for the planned narration."
+        )
+
+def main():
+    print("PRE-FLIGHT: checking required audio services before story generation.")
+    # Check both services even if the first check fails, so the report is complete.
+    errors = []
+    for check in (check_elevenlabs, check_stability):
+        try:
+            check()
+        except Exception as exc:
+            errors.append(str(exc))
+            print(f"CHECK_FAILED: {exc}")
+    if errors:
+        print("PRODUCTION_PAUSED: resolve the account/credit issue, then rerun the workflow.")
+        sys.exit(2)
+    print("PRE-FLIGHT PASSED: both audio services have sufficient available quota.")
+
+if __name__ == "__main__":
+    main()
