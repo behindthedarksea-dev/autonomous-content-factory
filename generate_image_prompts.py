@@ -21,23 +21,39 @@ VISUAL IDENTITY — apply to every image consistently:
 """
 
 def latest_content() -> Path:
-    files = [p for p in Path("content").glob("*.md")
-             if "image_prompts" not in p.name and "verification_report_" not in p.name]
+    files = [
+        p for p in Path("content").glob("*.md")
+        if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}\\.md", p.name)
+    ]
     if not files:
-        raise FileNotFoundError("No generated content file found in content/.")
-    return max(files, key=lambda p: p.stat().st_mtime)
+        raise FileNotFoundError("No dated generated content file found in content/.")
+    # GitHub checkout gives files similar mtimes; use the date in the filename.
+    return max(files, key=lambda p: p.name)
 
 def extract_scenes(markdown: str):
-    matches = re.findall(
-        r"(?ms)^المشهد\s+(\d+)\s*\(([^)]+)\):\s*(.*?)(?=^المشهد\s+\d+\s*\(|^الموسيقى:|\Z)",
-        markdown,
-    )
-    scenes = sorted(
-        [(int(n), timing.strip(), body.strip()) for n, timing, body in matches if 1 <= int(n) <= 10],
-        key=lambda item: item[0],
-    )
-    if [s[0] for s in scenes] != list(range(1, 11)):
-        raise RuntimeError(f"Expected exactly 10 numbered scenes; found {[s[0] for s in scenes]}")
+    # Parse by line boundaries rather than a multiline lookahead regex.
+    lines = markdown.lstrip("\\ufeff").splitlines()
+    starts = []
+    for index, line in enumerate(lines):
+        match = re.match(r"^\\s*المشهد\\s*(\\d+)\\s*\\(([^)]*)\\)\\s*:", line)
+        if match:
+            number = int(match.group(1))
+            if 1 <= number <= 10:
+                starts.append((number, match.group(2).strip(), index))
+    scenes = []
+    for position, (number, timing, line_index) in enumerate(starts):
+        next_index = starts[position + 1][2] if position + 1 < len(starts) else len(lines)
+        body_lines = lines[line_index + 1:next_index]
+        body = "\\n".join(body_lines).strip()
+        # Stop at the music section after the final scene.
+        body = re.split(r"(?m)^\\s*الموسيقى\\s*:", body, maxsplit=1)[0].strip()
+        scenes.append((number, timing, body))
+    scenes.sort(key=lambda item: item[0])
+    numbers = [scene[0] for scene in scenes]
+    if numbers != list(range(1, 11)):
+        raise RuntimeError(
+            f"Expected scenes 1-10 in {latest_content().name}; found {numbers}"
+        )
     return scenes
 
 def build_prompt(scenes):
