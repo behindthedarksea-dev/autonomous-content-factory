@@ -46,7 +46,6 @@ jobs:
             echo "No new content to save"
           fi
       - name: Generate Arabic voiceover with exact ElevenLabs quota check
-        if: ${{ env.ELEVENLABS_API_KEY != '' && env.ELEVENLABS_VOICE_ID != '' }}
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
