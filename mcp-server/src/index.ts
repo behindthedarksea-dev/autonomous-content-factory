@@ -17,6 +17,7 @@ interface WorkersAI {
 interface Env {
   AI: WorkersAI;
   MCP_API_KEY: string;
+  IMAGE_API_KEY?: string;
   GITHUB_TOKEN: string;
   GITHUB_REPOSITORY?: string;
   GOOGLE_CLIENT_ID?: string;
@@ -446,8 +447,8 @@ export default {
 
 
     if (url.pathname === "/ai/generate-image" && request.method === "POST") {
-      const expectedImageAuth = `Bearer ${env.MCP_API_KEY || ""}`;
-      if (!env.MCP_API_KEY || request.headers.get("Authorization") !== expectedImageAuth) {
+      const expectedImageAuth = `Bearer ${env.IMAGE_API_KEY || ""}`;
+      if (!env.IMAGE_API_KEY || request.headers.get("Authorization") !== expectedImageAuth) {
         return jsonResponse({ error: "Unauthorized" }, 401);
       }
       try {
