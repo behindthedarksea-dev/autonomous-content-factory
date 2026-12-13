@@ -1,32 +1,36 @@
 # Behind The Dark Sea — Remote MCP Server
 
-This is a Cloudflare Worker exposing a Streamable HTTP MCP endpoint for Claude.
+This Cloudflare Worker exposes a Streamable HTTP MCP endpoint for Claude.
 
-## Tools currently exposed
+## Tools registered by the current source
 
 - `agency_status`: checks the latest GitHub Actions run.
-- `start_daily_content_job`: manually dispatches the existing daily content workflow after explicit confirmation.
+- `start_daily_content_job`: manually dispatches the daily content workflow after explicit confirmation.
+- `connect_google_drive`: starts Google Drive OAuth connection.
+- `google_drive_connection_status`: checks the Drive connection.
+- `google_drive_create_text_file`: creates a text file in the connected Drive.
+- `google_drive_upload_from_url`: uploads a public HTTPS media URL to Drive.
+- `generate_image`: generates an image with Cloudflare Workers AI FLUX.1 schnell and saves it to the connected Drive.
 
-The server is intentionally protected by a bearer API key. Do not deploy an unauthenticated production server.
+The server is protected by a bearer API key. Do not deploy an unauthenticated production server.
 
 ## Required Worker secrets
 
-- `MCP_API_KEY`: long random secret. Configure the same value in Claude as an API key using the Bearer authorization option.
-- `GITHUB_TOKEN`: fine-grained GitHub token with Actions: read/write and Contents: read for `behindthedarksea-dev/autonomous-content-factory`.
+- `MCP_API_KEY`: long random secret. Configure the same value in Claude using Bearer authorization.
+- `GITHUB_TOKEN`: fine-grained GitHub token with Actions read/write and repository contents read access.
+- `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`: Google OAuth credentials for Drive access.
 
-Optional variable:
-- `GITHUB_REPOSITORY`: defaults to `behindthedarksea-dev/autonomous-content-factory`.
+## Cloudflare deployment
 
-## Deploy
+Connect this repository to Cloudflare Workers Builds with:
 
-Connect this repository to Cloudflare Workers with the root directory set to `mcp-server`, then configure the secrets above and deploy. The MCP URL will be:
+- Production branch: `main`
+- Root directory: `mcp-server`
+- Build command: leave blank
+- Deploy command: `npx wrangler deploy`
 
-`https://behind-the-dark-sea-mcp.<your-workers-subdomain>.workers.dev/mcp`
+The MCP endpoint is `/mcp` on the Worker URL. The health endpoint is `/health`.
 
-Health check:
+## Current limitations
 
-`https://behind-the-dark-sea-mcp.<your-workers-subdomain>.workers.dev/health`
-
-## Current scope
-
-This first server release is a secure control plane only. It does not yet render MP4 files, call ElevenLabs, rotate TTS accounts, send mobile notifications, or publish to social platforms. Those capabilities must be implemented and tested in the production workflow before being offered as working tools.
+Image generation saves still images to Google Drive. MP4 rendering, scheduled social publishing, account rotation, and mobile notifications are not implemented yet.
