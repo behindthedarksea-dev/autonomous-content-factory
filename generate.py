@@ -64,8 +64,8 @@ for attempt in range(5):
         output = (result.output_text or "").strip()
         if len(output) < 1200:
             raise RuntimeError(f"Generated package too short ({len(output)} chars)")
-        arabic_chars = len(re.findall(r"[\\u0600-\\u06FF]", output))
-        scene_numbers = set(re.findall(r"المشهد\\s*(\\d+)", output))
+        arabic_chars = sum(1 for char in output if 0x0600 <= ord(char) <= 0x06FF)
+        scene_numbers = set(re.findall(r"المشهد\s*(\d+)", output))
         if arabic_chars < 300:
             raise RuntimeError(f"Generated package is not sufficiently Arabic ({arabic_chars} Arabic characters)")
         if len(scene_numbers) < 10:
