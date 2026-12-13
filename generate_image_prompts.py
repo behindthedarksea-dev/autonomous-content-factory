@@ -23,7 +23,7 @@ VISUAL IDENTITY — apply to every image consistently:
 def latest_content() -> Path:
     files = [
         p for p in Path("content").glob("*.md")
-        if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}\\.md", p.name)
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.md", p.name)
     ]
     if not files:
         raise FileNotFoundError("No dated generated content file found in content/.")
@@ -32,10 +32,10 @@ def latest_content() -> Path:
 
 def extract_scenes(markdown: str):
     # Parse by line boundaries rather than a multiline lookahead regex.
-    lines = markdown.lstrip("\\ufeff").splitlines()
+    lines = markdown.lstrip("\ufeff").splitlines()
     starts = []
     for index, line in enumerate(lines):
-        match = re.match(r"^\\s*المشهد\\s*(\\d+)\\s*\\(([^)]*)\\)\\s*:", line)
+        match = re.match(r"^\s*المشهد\s*(\d+)\s*\(([^)]*)\)\s*:", line)
         if match:
             number = int(match.group(1))
             if 1 <= number <= 10:
@@ -44,9 +44,9 @@ def extract_scenes(markdown: str):
     for position, (number, timing, line_index) in enumerate(starts):
         next_index = starts[position + 1][2] if position + 1 < len(starts) else len(lines)
         body_lines = lines[line_index + 1:next_index]
-        body = "\\n".join(body_lines).strip()
+        body = "\n".join(body_lines).strip()
         # Stop at the music section after the final scene.
-        body = re.split(r"(?m)^\\s*الموسيقى\\s*:", body, maxsplit=1)[0].strip()
+        body = re.split(r"(?m)^\s*الموسيقى\s*:", body, maxsplit=1)[0].strip()
         scenes.append((number, timing, body))
     scenes.sort(key=lambda item: item[0])
     numbers = [scene[0] for scene in scenes]
