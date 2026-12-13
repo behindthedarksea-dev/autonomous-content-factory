@@ -10,7 +10,12 @@ interface OAuthToken {
   scope?: string;
 }
 
+interface WorkersAI {
+  run(model: string, inputs: { prompt: string; steps: number }): Promise<{ image?: string }>;
+}
+
 interface Env {
+  AI: WorkersAI;
   MCP_API_KEY: string;
   GITHUB_TOKEN: string;
   GITHUB_REPOSITORY?: string;
@@ -261,6 +266,79 @@ function createServer(env: Env) {
         return { content: [{ type: "text", text: JSON.stringify({ uploaded: true, source_host: host, ...result }, null, 2) }] };
       } catch (error) {
         return { content: [{ type: "text", text: error instanceof Error ? error.message : "Google Drive media upload failed." }], isError: true };
+      }
+    },
+  );
+
+
+  server.registerTool(
+    "generate_image",
+    {
+      description: "Generate one cinematic vertical image with Cloudflare Workers AI FLUX.1 schnell and save it directly to the connected Google Drive. Returns the Drive file link.",
+      inputSchema: {
+        prompt: z.string().min(1).max(2048).describe("Detailed English image prompt. Include vertical 9:16 composition when needed."),
+        steps: z.number().int().min(1).max(8).optional().describe("Generation steps, 4 by default; maximum 8."),
+      },
+    },
+    async ({ prompt, steps }) => {
+      try {
+        if (!env.AI) throw new Error("Workers AI binding AI is missing. Check the AI binding named AI in Cloudflare.");
+        const generated = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", {
+          prompt: prompt.trim(),
+          steps: steps ?? 4,
+        });
+        if (!generated?.image) throw new Error("Workers AI returned no image.");
+        const binary = Uint8Array.from(atob(generated.image), (c) => c.charCodeAt(0));
+        const accessToken = await getDriveAccessToken(env);
+        const boundary = `drive_image_${crypto.randomUUID()}`;
+        const name = `BehindDarkSea_${new Date().toISOString().replace(/[:.]/g, "-")}.jpg`;
+        const metadata = { name, mimeType: "image/jpeg" };
+        const head = [
+          `--${boundary}`,
+          "Content-Type: application/json; charset=UTF-8",
+          "",
+          JSON.stringify(metadata),
+          `--${boundary}`,
+          "Content-Type: image/jpeg",
+          "",
+        ].join("\r\n") + "\r\n";
+        const tail = `\r\n--${boundary}--\r\n`;
+        const body = new Blob([head, binary, tail]);
+        const uploaded = await fetch(
+          "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,mimeType,size,webViewLink",
+          {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+              "Content-Type": `multipart/related; boundary=${boundary}`,
+            },
+            body,
+          },
+        );
+        const result = await uploaded.json() as {
+          id?: string; name?: string; mimeType?: string; size?: string;
+          webViewLink?: string; error?: { message?: string };
+        };
+        if (!uploaded.ok || !result.id) {
+          throw new Error(result.error?.message || `Google Drive upload failed: HTTP ${uploaded.status}`);
+        }
+        return {
+          content: [{
+            type: "text",
+            text: JSON.stringify({
+              success: true,
+              generated: true,
+              uploaded: true,
+              ...result,
+              webViewLink: result.webViewLink || (result.id ? `https://drive.google.com/file/d/${result.id}/view` : undefined),
+            }, null, 2),
+          }],
+        };
+      } catch (error) {
+        return {
+          content: [{ type: "text", text: error instanceof Error ? error.message : "Image generation failed." }],
+          isError: true,
+        };
       }
     },
   );
