@@ -293,6 +293,62 @@ function createServer(env: Env) {
 
 
   server.registerTool(
+    "google_drive_image_dimensions",
+    {
+      description: "Read a JPEG image created by this agency from Google Drive and report its exact pixel dimensions without requiring the user to download it.",
+      inputSchema: {
+        file_id: z.string().min(10).max(200).describe("Google Drive file ID from the image-generation result."),
+      },
+    },
+    async ({ file_id }) => {
+      try {
+        const accessToken = await getDriveAccessToken(env);
+        const response = await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(file_id)}?alt=media`, {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        });
+        if (!response.ok) {
+          const detail = await response.text();
+          throw new Error(`Could not read image from Google Drive: HTTP ${response.status}. ${detail.slice(0, 400)}`);
+        }
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) {
+          throw new Error("The Drive file is not a JPEG image or has an unsupported encoding.");
+        }
+        let width = 0;
+        let height = 0;
+        let offset = 2;
+        while (offset + 4 < bytes.length) {
+          if (bytes[offset] !== 0xff) { offset++; continue; }
+          while (offset < bytes.length && bytes[offset] === 0xff) offset++;
+          const marker = bytes[offset++];
+          if (marker === 0xd9 || marker === 0xda) break;
+          if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) continue;
+          if (offset + 2 > bytes.length) break;
+          const segmentLength = (bytes[offset] << 8) | bytes[offset + 1];
+          if (segmentLength < 2 || offset + segmentLength > bytes.length) break;
+          const isStartOfFrame = [0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].includes(marker);
+          if (isStartOfFrame) {
+            if (segmentLength < 7) break;
+            height = (bytes[offset + 3] << 8) | bytes[offset + 4];
+            width = (bytes[offset + 5] << 8) | bytes[offset + 6];
+            break;
+          }
+          offset += segmentLength;
+        }
+        if (!width || !height) throw new Error("Could not locate JPEG pixel dimensions in the downloaded file.");
+        return { content: [{ type: "text", text: JSON.stringify({
+          file_id, width_px: width, height_px: height,
+          aspect_ratio: `${width}:${height}`,
+          exact_target_1080x1920: width === 1080 && height === 1920,
+          file_size_bytes: bytes.length,
+        }, null, 2) }] };
+      } catch (error) {
+        return { content: [{ type: "text", text: error instanceof Error ? error.message : "Image dimension inspection failed." }], isError: true };
+      }
+    },
+  );
+
+  server.registerTool(
     "generate_image",
     {
       description: "Generate one high-detail cinematic 1080x1920 vertical image with Cloudflare Workers AI FLUX.2 dev and save it directly to the connected Google Drive. Returns the Drive file link.",
