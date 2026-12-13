@@ -32,11 +32,11 @@ prompt = f"""
 - لا تقدم الخيال على أنه حقيقة. اكتب بوضوح "قصة خيالية" عند استخدامه.
 - في الحقائق التاريخية/العلمية/النفسية لا تخترع أرقامًا أو مصادر أو نتائج؛ إذا لم تكن متأكدًا حوّل الفكرة إلى سؤال أو رأي أو سيناريو افتراضي.
 - ابتعد عن الأفكار العامة المكررة، واجعل السؤال النهائي محددًا ويقسم الآراء.
-- قسم الفيديو إلى 10 مشاهد، كل مشهد 15 ثانية، مع وصف صورة قابل للتوليد، وحركة كاميرا/عنصر واضحة، ونص شاشة قصير، ومؤثر صوتي.
+- قسم الفيديو إلى 10 مشاهد، كل مشهد 15 ثانية. يجب أن تكتب عناوين المشاهد العشرة بالعربية وبالصيغة الحرفية التالية دون تغيير: المشهد 1 (00:00-00:15): ثم المشهد 2 (00:15-00:30): وهكذا بأرقام متتابعة حتى المشهد 10 (02:15-02:30):. لا تستخدم Scene أو أي صيغة إنجليزية. تحت كل عنوان اكتب وصف بصري وحركة ونص الشاشة والمؤثر الصوتي.
 - حافظ على تناسق الشخصية والألوان بين المشاهد.
 - اقترح موسيقى خلفية ومؤثرات، ووصف منشور و5-8 هاشتاجات.
 
-أخرج بالتنسيق التالي حرفيًا:
+أخرج بالعربية المصرية فقط، ولا تستخدم الإنجليزية إلا في الأرقام والتوقيتات والهاشتاجات عند الحاجة. أخرج بالتنسيق التالي حرفيًا:
 العنوان:
 نوع المحتوى:
 هل القصة خيالية؟:
@@ -64,6 +64,12 @@ for attempt in range(5):
         output = (result.output_text or "").strip()
         if len(output) < 1200:
             raise RuntimeError(f"Generated package too short ({len(output)} chars)")
+        arabic_chars = len(re.findall(r"[\\u0600-\\u06FF]", output))
+        scene_numbers = set(re.findall(r"المشهد\\s*(\\d+)", output))
+        if arabic_chars < 300:
+            raise RuntimeError(f"Generated package is not sufficiently Arabic ({arabic_chars} Arabic characters)")
+        if len(scene_numbers) < 10:
+            raise RuntimeError(f"Generated package has only {len(scene_numbers)} numbered Arabic scenes")
         break
     except Exception as error:
         print(f"Generation attempt {attempt + 1} failed: {error}")
