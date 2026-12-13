@@ -297,11 +297,10 @@ function createServer(env: Env) {
     {
       description: "Generate one high-detail cinematic 1080x1920 vertical image with Cloudflare Workers AI FLUX.2 dev and save it directly to the connected Google Drive. Returns the Drive file link.",
       inputSchema: {
-        prompt: z.string().min(1).max(2048).describe("Detailed English image prompt. Include vertical 9:16 composition when needed."),
-        steps: z.number().int().min(1).max(8).optional().describe("Generation steps, 4 by default; maximum 8."),
+        prompt: z.string().min(1).max(2048).describe("Detailed English image prompt. Image output is fixed at 1080x1920 (9:16)."),
       },
     },
-    async ({ prompt, steps }) => {
+    async ({ prompt }) => {
       try {
         if (!env.AI) throw new Error("Workers AI binding AI is missing. Check the AI binding named AI in Cloudflare.");
         const generated = await generateVerticalImage(env.AI, prompt.trim());
