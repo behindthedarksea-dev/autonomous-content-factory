@@ -17,11 +17,27 @@ interface WorkersAI {
   }): Promise<{ image?: string }>;
 }
 
-async function generateVerticalImage(ai: WorkersAI, prompt: string, steps = 4): Promise<{ image?: string }> {
-  return ai.run("@cf/black-forest-labs/flux-1-schnell", {
-    prompt,
-    steps,
+async function generateVerticalImage(apiKey: string, prompt: string): Promise<{ image: string; mimeType: string }> {
+  const response = await fetch("https://apihub.agnes-ai.com/v1/images/generations", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "agnes-image-2.1-flash",
+      prompt,
+      size: "1024x1792",
+      return_base64: true,
+    }),
+    signal: AbortSignal.timeout(180000),
   });
+  const result = await response.json() as {
+    data?: Array<{ b64_json?: string | null }>;
+    error?: { message?: string };
+    message?: string;
+  };
+  if (!response.ok) throw new Error(result.error?.message || result.message || `Agnes image generation failed: HTTP ${response.status}`);
+  const image = result.data?.[0]?.b64_json;
+  if (!image) throw new Error("Agnes returned no Base64 image. Check API access and image quota.");
+  return { image, mimeType: "image/png" };
 }
 
 
@@ -49,6 +65,7 @@ interface Env {
   MCP_API_KEY: string;
   IMAGE_API_KEY?: string;
   GEMINI_API_KEY?: string;
+  AGNES_API_KEY?: string;
   GITHUB_TOKEN: string;
   GITHUB_REPOSITORY?: string;
   GOOGLE_CLIENT_ID?: string;
@@ -371,28 +388,28 @@ function createServer(env: Env) {
   server.registerTool(
     "generate_image",
     {
-      description: "Generate one cinematic image with Cloudflare Workers AI FLUX.1 Schnell and save it directly to the connected Google Drive. FLUX.1 Schnell controls prompt and steps only; its output dimensions are model-defined and must be checked after generation. Returns the Drive file link.",
+      description: "Generate one cinematic image with Agnes Image 2.1 Flash and save it directly to the connected Google Drive. Uses AGNES_API_KEY and requests 1024x1792 PNG output. Returns the Drive file link.",
       inputSchema: {
-        prompt: z.string().min(1).max(2048).describe("Detailed English image prompt for one test image. FLUX.1 Schnell uses its model-defined output dimensions."),
+        prompt: z.string().min(1).max(2048).describe("Detailed English image prompt for one test image."),
       },
     },
     async ({ prompt }) => {
       try {
-        if (!env.AI) throw new Error("Workers AI binding AI is missing. Check the AI binding named AI in Cloudflare.");
-        const generated = await generateVerticalImage(env.AI, prompt.trim());
-        if (!generated?.image) throw new Error("Workers AI returned no image.");
+        if (!env.AGNES_API_KEY) throw new Error("Add AGNES_API_KEY as a Cloudflare Worker secret, then redeploy.");
+        const generated = await generateVerticalImage(env.AGNES_API_KEY, prompt.trim());
+        if (!generated?.image) throw new Error("Agnes returned no image.");
         const binary = Uint8Array.from(atob(generated.image), (c) => c.charCodeAt(0));
         const accessToken = await getDriveAccessToken(env);
         const boundary = `drive_image_${crypto.randomUUID()}`;
-        const name = `BehindDarkSea_${new Date().toISOString().replace(/[:.]/g, "-")}.jpg`;
-        const metadata = { name, mimeType: "image/jpeg" };
+        const name = `BehindDarkSea_${new Date().toISOString().replace(/[:.]/g, "-")}.png`;
+        const metadata = { name, mimeType: generated.mimeType };
         const head = [
           `--${boundary}`,
           "Content-Type: application/json; charset=UTF-8",
           "",
           JSON.stringify(metadata),
           `--${boundary}`,
-          "Content-Type: image/jpeg",
+          `Content-Type: ${generated.mimeType}`,
           "",
         ].join("\r\n") + "\r\n";
         const tail = `\r\n--${boundary}--\r\n`;
@@ -584,13 +601,9 @@ export default {
         if (typeof input.prompt !== "string" || input.prompt.trim().length < 1 || input.prompt.length > 2048) {
           return jsonResponse({ error: "prompt must be a non-empty string of at most 2048 characters." }, 400);
         }
-        const steps = input.steps === undefined ? 4 : input.steps;
-        if (!Number.isInteger(steps) || Number(steps) < 1 || Number(steps) > 8) {
-          return jsonResponse({ error: "steps must be an integer from 1 to 8." }, 400);
-        }
-        if (!env.AI) throw new Error("Workers AI binding AI is missing.");
-        const generated = await generateVerticalImage(env.AI, input.prompt.trim(), Number(steps));
-        if (!generated?.image) throw new Error("Workers AI returned no image.");
+        if (!env.AGNES_API_KEY) throw new Error("AGNES_API_KEY is not configured.");
+        const generated = await generateVerticalImage(env.AGNES_API_KEY, input.prompt.trim());
+        if (!generated?.image) throw new Error("Agnes returned no image.");
         const binary = Uint8Array.from(atob(generated.image), (c) => c.charCodeAt(0));
         const accessToken = await getDriveAccessToken(env);
         const boundary = `drive_image_${crypto.randomUUID()}`;
