@@ -607,15 +607,15 @@ export default {
         const binary = Uint8Array.from(atob(generated.image), (c) => c.charCodeAt(0));
         const accessToken = await getDriveAccessToken(env);
         const boundary = `drive_image_${crypto.randomUUID()}`;
-        const name = `BehindDarkSea_${new Date().toISOString().replace(/[:.]/g, "-")}.jpg`;
-        const metadata = { name, mimeType: "image/jpeg" };
+        const name = `BehindDarkSea_${new Date().toISOString().replace(/[:.]/g, "-")}.png`;
+        const metadata = { name, mimeType: generated.mimeType };
         const head = [
           `--${boundary}`,
           "Content-Type: application/json; charset=UTF-8",
           "",
           JSON.stringify(metadata),
           `--${boundary}`,
-          "Content-Type: image/jpeg",
+          `Content-Type: ${generated.mimeType}`,
           "",
         ].join("\r\n") + "\r\n";
         const tail = `\r\n--${boundary}--\r\n`;
