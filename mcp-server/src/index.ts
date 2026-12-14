@@ -12,25 +12,15 @@ interface OAuthToken {
 
 interface WorkersAI {
   run(model: string, inputs: {
-    multipart: { body: ReadableStream<Uint8Array>; contentType: string };
+    prompt: string;
+    steps?: number;
   }): Promise<{ image?: string }>;
 }
 
-async function generateVerticalImage(ai: WorkersAI, prompt: string): Promise<{ image?: string }> {
-  const form = new FormData();
-  form.append("prompt", prompt);
-  form.append("width", "1080");
-  form.append("height", "1920");
-  form.append("steps", "10");
-  form.append("guidance", "4");
-  const request = new Request("https://workers-ai-image-generation.local", {
-    method: "POST",
-    body: form,
-  });
-  const contentType = request.headers.get("content-type");
-  if (!request.body || !contentType) throw new Error("Could not prepare FLUX.2 image request.");
-  return ai.run("@cf/black-forest-labs/flux-2-dev", {
-    multipart: { body: request.body, contentType },
+async function generateVerticalImage(ai: WorkersAI, prompt: string, steps = 4): Promise<{ image?: string }> {
+  return ai.run("@cf/black-forest-labs/flux-1-schnell", {
+    prompt,
+    steps,
   });
 }
 
@@ -381,9 +371,9 @@ function createServer(env: Env) {
   server.registerTool(
     "generate_image",
     {
-      description: "Generate one high-detail cinematic 1080x1920 vertical image with Cloudflare Workers AI FLUX.2 dev and save it directly to the connected Google Drive. Returns the Drive file link.",
+      description: "Generate one cinematic image with Cloudflare Workers AI FLUX.1 Schnell and save it directly to the connected Google Drive. FLUX.1 Schnell controls prompt and steps only; its output dimensions are model-defined and must be checked after generation. Returns the Drive file link.",
       inputSchema: {
-        prompt: z.string().min(1).max(2048).describe("Detailed English image prompt. Image output is fixed at 1080x1920 (9:16)."),
+        prompt: z.string().min(1).max(2048).describe("Detailed English image prompt for one test image. FLUX.1 Schnell uses its model-defined output dimensions."),
       },
     },
     async ({ prompt }) => {
@@ -599,7 +589,7 @@ export default {
           return jsonResponse({ error: "steps must be an integer from 1 to 8." }, 400);
         }
         if (!env.AI) throw new Error("Workers AI binding AI is missing.");
-        const generated = await generateVerticalImage(env.AI, input.prompt.trim());
+        const generated = await generateVerticalImage(env.AI, input.prompt.trim(), Number(steps));
         if (!generated?.image) throw new Error("Workers AI returned no image.");
         const binary = Uint8Array.from(atob(generated.image), (c) => c.charCodeAt(0));
         const accessToken = await getDriveAccessToken(env);
