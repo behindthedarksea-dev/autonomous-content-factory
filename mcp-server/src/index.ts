@@ -34,10 +34,31 @@ async function generateVerticalImage(ai: WorkersAI, prompt: string): Promise<{ i
   });
 }
 
+
+async function generateGeminiVerticalImage(apiKey: string, prompt: string): Promise<{ image: string; mimeType: string }> {
+  const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent", {
+    method: "POST",
+    headers: { "x-goog-api-key": apiKey, "content-type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: "9:16", imageSize: "1K" } },
+    }),
+  });
+  const result = await response.json() as {
+    candidates?: Array<{ content?: { parts?: Array<{ inlineData?: { data?: string; mimeType?: string } }> } }>;
+    error?: { message?: string };
+  };
+  if (!response.ok) throw new Error(result.error?.message || `Gemini image generation failed: HTTP ${response.status}`);
+  const part = result.candidates?.flatMap((c) => c.content?.parts || []).find((p) => p.inlineData?.data);
+  if (!part?.inlineData?.data) throw new Error("Gemini returned no image. Check model access, quota, and safety filtering.");
+  return { image: part.inlineData.data, mimeType: part.inlineData.mimeType || "image/png" };
+}
+
 interface Env {
   AI: WorkersAI;
   MCP_API_KEY: string;
   IMAGE_API_KEY?: string;
+  GEMINI_API_KEY?: string;
   GITHUB_TOKEN: string;
   GITHUB_REPOSITORY?: string;
   GOOGLE_CLIENT_ID?: string;
@@ -311,33 +332,42 @@ function createServer(env: Env) {
           throw new Error(`Could not read image from Google Drive: HTTP ${response.status}. ${detail.slice(0, 400)}`);
         }
         const bytes = new Uint8Array(await response.arrayBuffer());
-        if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) {
-          throw new Error("The Drive file is not a JPEG image or has an unsupported encoding.");
-        }
         let width = 0;
         let height = 0;
-        let offset = 2;
-        while (offset + 4 < bytes.length) {
-          if (bytes[offset] !== 0xff) { offset++; continue; }
-          while (offset < bytes.length && bytes[offset] === 0xff) offset++;
-          const marker = bytes[offset++];
-          if (marker === 0xd9 || marker === 0xda) break;
-          if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) continue;
-          if (offset + 2 > bytes.length) break;
-          const segmentLength = (bytes[offset] << 8) | bytes[offset + 1];
-          if (segmentLength < 2 || offset + segmentLength > bytes.length) break;
-          const isStartOfFrame = [0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].includes(marker);
-          if (isStartOfFrame) {
-            if (segmentLength < 7) break;
-            height = (bytes[offset + 3] << 8) | bytes[offset + 4];
-            width = (bytes[offset + 5] << 8) | bytes[offset + 6];
-            break;
+        let format = "unknown";
+        const isPng = bytes.length >= 24 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
+        const isJpeg = bytes.length >= 4 && bytes[0] === 0xff && bytes[1] === 0xd8;
+        if (isPng) {
+          format = "png";
+          const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+          width = view.getUint32(16, false);
+          height = view.getUint32(20, false);
+        } else if (isJpeg) {
+          format = "jpeg";
+          let offset = 2;
+          while (offset + 4 < bytes.length) {
+            if (bytes[offset] !== 0xff) { offset++; continue; }
+            while (offset < bytes.length && bytes[offset] === 0xff) offset++;
+            const marker = bytes[offset++];
+            if (marker === 0xd9 || marker === 0xda) break;
+            if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) continue;
+            if (offset + 2 > bytes.length) break;
+            const segmentLength = (bytes[offset] << 8) | bytes[offset + 1];
+            if (segmentLength < 2 || offset + segmentLength > bytes.length) break;
+            if ([0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].includes(marker)) {
+              if (segmentLength < 7) break;
+              height = (bytes[offset + 3] << 8) | bytes[offset + 4];
+              width = (bytes[offset + 5] << 8) | bytes[offset + 6];
+              break;
+            }
+            offset += segmentLength;
           }
-          offset += segmentLength;
+        } else {
+          throw new Error("The Drive file is not a supported PNG or JPEG image.");
         }
-        if (!width || !height) throw new Error("Could not locate JPEG pixel dimensions in the downloaded file.");
+        if (!width || !height) throw new Error("Could not locate image pixel dimensions.");
         return { content: [{ type: "text", text: JSON.stringify({
-          file_id, width_px: width, height_px: height,
+          file_id, format, width_px: width, height_px: height,
           aspect_ratio: `${width}:${height}`,
           exact_target_1080x1920: width === 1080 && height === 1920,
           file_size_bytes: bytes.length,
@@ -412,6 +442,42 @@ function createServer(env: Env) {
           content: [{ type: "text", text: error instanceof Error ? error.message : "Image generation failed." }],
           isError: true,
         };
+      }
+    },
+  );
+
+
+  server.registerTool(
+    "generate_image_gemini",
+    {
+      description: "Generate one vertical 9:16 image with Gemini 3.1 Flash Image and save it to Google Drive. This is a single comparison test only; it does not start daily production.",
+      inputSchema: { prompt: z.string().min(1).max(2048).describe("Detailed English prompt for one cinematic vertical image.") },
+    },
+    async ({ prompt }) => {
+      try {
+        if (!env.GEMINI_API_KEY) throw new Error("Add GEMINI_API_KEY as a Cloudflare Worker secret, then redeploy.");
+        const generated = await generateGeminiVerticalImage(env.GEMINI_API_KEY, prompt.trim());
+        const binary = Uint8Array.from(atob(generated.image), (c) => c.charCodeAt(0));
+        const accessToken = await getDriveAccessToken(env);
+        const boundary = `drive_gemini_${crypto.randomUUID()}`;
+        const ext = generated.mimeType === "image/jpeg" ? "jpg" : "png";
+        const name = `BehindDarkSea_Gemini_${new Date().toISOString().replace(/[:.]/g, "-")}.${ext}`;
+        const head = [
+          `--${boundary}`, "Content-Type: application/json; charset=UTF-8", "",
+          JSON.stringify({ name, mimeType: generated.mimeType }),
+          `--${boundary}`, `Content-Type: ${generated.mimeType}`, "",
+        ].join("\r\n") + "\r\n";
+        const body = new Blob([head, binary, `\r\n--${boundary}--\r\n`]);
+        const uploaded = await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,mimeType,size,webViewLink", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": `multipart/related; boundary=${boundary}` },
+          body,
+        });
+        const result = await uploaded.json() as { id?: string; name?: string; mimeType?: string; size?: string; webViewLink?: string; error?: { message?: string } };
+        if (!uploaded.ok || !result.id) throw new Error(result.error?.message || `Drive upload failed: HTTP ${uploaded.status}`);
+        return { content: [{ type: "text", text: JSON.stringify({ success: true, generated: true, uploaded: true, model: "gemini-3.1-flash-image", requested_aspect_ratio: "9:16", ...result, webViewLink: result.webViewLink || `https://drive.google.com/file/d/${result.id}/view` }, null, 2) }] };
+      } catch (error) {
+        return { content: [{ type: "text", text: error instanceof Error ? error.message : "Gemini image generation failed." }], isError: true };
       }
     },
   );
