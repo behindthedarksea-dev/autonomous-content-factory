@@ -515,6 +515,45 @@ export default {
       }
     }
 
+    if (url.pathname === "/drive/verify-read" && request.method === "GET") {
+      const expectedAuth = `Bearer ${env.MCP_API_KEY || ""}`;
+      if (!env.MCP_API_KEY || request.headers.get("Authorization") !== expectedAuth) {
+        return new Response("Unauthorized", { status: 401, headers: { "WWW-Authenticate": "Bearer" } });
+      }
+      const fileId = url.searchParams.get("file_id");
+      if (!fileId || !/^[A-Za-z0-9_-]{10,200}$/.test(fileId)) {
+        return jsonResponse({ error: "A valid file_id is required." }, 400);
+      }
+      try {
+        const accessToken = await getDriveAccessToken(env);
+        const metadataResponse = await fetch(
+          `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?fields=id,name,mimeType,size`,
+          { headers: { Authorization: `Bearer ${accessToken}` } },
+        );
+        const metadata = await metadataResponse.json() as { id?: string; name?: string; mimeType?: string; size?: string; error?: { message?: string } };
+        if (!metadataResponse.ok || !metadata.id) {
+          return jsonResponse({ error: metadata.error?.message || `Drive metadata read failed: HTTP ${metadataResponse.status}` }, 502);
+        }
+        const contentResponse = await fetch(
+          `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`,
+          { headers: { Authorization: `Bearer ${accessToken}` } },
+        );
+        if (!contentResponse.ok) {
+          const detail = await contentResponse.text();
+          return jsonResponse({ error: `Drive content read failed: HTTP ${contentResponse.status}`, detail: detail.slice(0, 500) }, 502);
+        }
+        const content = await contentResponse.text();
+        return jsonResponse({
+          readable: true,
+          file: metadata,
+          content_length: new TextEncoder().encode(content).length,
+          content_preview: content.slice(0, 300),
+        });
+      } catch (error) {
+        return jsonResponse({ error: error instanceof Error ? error.message : "Drive read verification failed." }, 500);
+      }
+    }
+
     if (url.pathname === "/drive/upload" && request.method === "POST") {
       const expectedUploadAuth = `Bearer ${env.MCP_API_KEY || ""}`;
       if (!env.MCP_API_KEY || request.headers.get("Authorization") !== expectedUploadAuth) {
