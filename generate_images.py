@@ -165,6 +165,11 @@ def main():
         print(f"Generating Agnes 2K image {scene_number}/10...")
         source_bytes = generate_source_image(endpoint, image_key, prompt, scene_number)
         final_bytes = finalize_png(source_bytes, scene_number)
+        local_image_dir = Path("video_assets") / "images"
+        local_image_dir.mkdir(parents=True, exist_ok=True)
+        local_image_path = local_image_dir / f"scene_{scene_number:02d}.png"
+        local_image_path.write_bytes(final_bytes)
+        print(f"LOCAL_IMAGE_READY: {local_image_path}")
         result = upload_final_image(endpoint, drive_key, final_bytes, scene_number)
         results.append({
             "scene": scene_number,
