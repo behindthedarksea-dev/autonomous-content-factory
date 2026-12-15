@@ -55,6 +55,9 @@ jobs:
           try:
               with urllib.request.urlopen(request, timeout=90) as response:
                   result = json.loads(response.read().decode("utf-8"))
+          except urllib.error.HTTPError as exc:
+              detail = exc.read().decode("utf-8", errors="replace")
+              raise SystemExit(f"Google Drive write test failed: HTTP {exc.code}: {detail[:2000]}")
           except Exception as exc:
               raise SystemExit(f"Google Drive write test failed: {exc}")
 
