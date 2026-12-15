@@ -54,16 +54,29 @@ jobs:
           else
             echo "No new content to save"
           fi
+      - name: Install FFmpeg and Arabic subtitle fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
       - name: Generate Arabic voiceover with exact ElevenLabs quota check
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_MODEL_ID: eleven_multilingual_v2
         run: python elevenlabs_tts.py
-      - name: Upload voiceover artifact
+      - name: Assemble subtitled vertical MP4 and upload to Google Drive
+        env:
+          IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+        run: python assemble_video.py
+      - name: Upload finished video and production files as GitHub artifacts
         if: ${{ hashFiles('audio/*.mp3') != '' }}
         uses: actions/upload-artifact@v4
         with:
-          name: behind-dark-sea-voiceover
-          path: audio/*.mp3
+          name: behind-dark-sea-finished-video
+          path: |
+            video/*.mp4
+            video/*.srt
+            video/*_manifest.json
+            audio/*.mp3
           retention-days: 30
