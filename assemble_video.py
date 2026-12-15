@@ -1,0 +1,163 @@
+import json
+import os
+import re
+import shutil
+import subprocess
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+CONTENT_DIR = Path("content")
+IMAGE_DIR = Path("video_assets/images")
+AUDIO_DIR = Path("audio")
+OUTPUT_DIR = Path("video")
+
+
+def latest_content():
+    files = sorted(p for p in CONTENT_DIR.glob("*.md") if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.md", p.name))
+    if not files:
+        raise FileNotFoundError("No dated content package found.")
+    return files[-1]
+
+
+def extract_narration(markdown):
+    match = re.search(r"النص الصوتي\s*:\s*(.*?)\n\s*المشاهد\s*:", markdown, flags=re.DOTALL)
+    if not match:
+        raise ValueError("Narration section was not found.")
+    text = re.sub(r"^\(النص كاملًا\)\s*", "", match.group(1)).strip()
+    text = re.sub(r"\s+", " ", text)
+    if len(text) < 100:
+        raise ValueError("Narration is too short.")
+    return text
+
+
+def ffprobe_duration(path):
+    result = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
+        check=True, capture_output=True, text=True,
+    )
+    duration = float(result.stdout.strip())
+    if duration <= 0:
+        raise RuntimeError("Voiceover duration is invalid.")
+    return duration
+
+
+def srt_timestamp(seconds):
+    milliseconds = int(round(seconds * 1000))
+    hours, remainder = divmod(milliseconds, 3_600_000)
+    minutes, remainder = divmod(remainder, 60_000)
+    whole_seconds, millis = divmod(remainder, 1000)
+    return f"{hours:02}:{minutes:02}:{whole_seconds:02},{millis:03}"
+
+
+def write_subtitles(narration, duration, path):
+    words = narration.split()
+    chunks = [" ".join(words[i:i + 6]) for i in range(0, len(words), 6)]
+    weights = [max(1, len(chunk.replace(" ", ""))) for chunk in chunks]
+    total = sum(weights)
+    cursor = 0.0
+    blocks = []
+    for number, (chunk, weight) in enumerate(zip(chunks, weights), start=1):
+        start = cursor
+        cursor += duration * weight / total
+        blocks.append(f"{number}\n{srt_timestamp(start)} --> {srt_timestamp(min(duration, cursor))}\n{chunk}")
+    path.write_text("\n\n".join(blocks) + "\n", encoding="utf-8-sig")
+
+
+def upload_video(path):
+    endpoint = os.environ.get("IMAGE_WORKER_URL", "").strip()
+    key = os.environ.get("MCP_API_KEY", "").strip()
+    if not endpoint.startswith("https://") or not key:
+        raise RuntimeError("Worker URL or MCP_API_KEY is missing.")
+    size = path.stat().st_size
+    if size <= 0 or size > 100 * 1024 * 1024:
+        raise RuntimeError(f"MP4 size {size} bytes exceeds the upload limit.")
+    request = urllib.request.Request(
+        endpoint.rstrip("/") + "/drive/upload",
+        data=path.read_bytes(),
+        headers={
+            "Authorization": "Bearer " + key,
+            "Content-Type": "video/mp4",
+            "Content-Length": str(size),
+            "X-File-Name": path.name,
+            "User-Agent": "BehindTheDarkSea-Video-Assembler/1.0",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=240) as response:
+            result = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as error:
+        detail = error.read(1000).decode("utf-8", errors="replace")
+        raise RuntimeError(f"Google Drive upload failed (HTTP {error.code}): {detail}") from error
+    if not result.get("uploaded") or not result.get("id"):
+        raise RuntimeError("Drive did not confirm the MP4 upload.")
+    return result
+
+
+def main():
+    if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
+        raise RuntimeError("FFmpeg and FFprobe are not installed.")
+    source = latest_content()
+    narration = extract_narration(source.read_text(encoding="utf-8"))
+    audio = AUDIO_DIR / f"{source.stem}.mp3"
+    if not audio.exists():
+        raise FileNotFoundError(f"Voiceover is missing: {audio}")
+    images = [IMAGE_DIR / f"scene_{i:02d}.png" for i in range(1, 11)]
+    missing = [str(path) for path in images if not path.exists()]
+    if missing:
+        raise FileNotFoundError("Missing scene images: " + ", ".join(missing))
+
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    duration = ffprobe_duration(audio)
+    subtitles = OUTPUT_DIR / f"{source.stem}.srt"
+    write_subtitles(narration, duration, subtitles)
+    output = OUTPUT_DIR / f"BehindTheDarkSea_{source.stem}.mp4"
+
+    command = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
+    for image in images:
+        command += ["-loop", "1", "-framerate", "30", "-t", f"{duration / 10:.4f}", "-i", str(image)]
+    filters = []
+    for i in range(10):
+        filters.append(
+            f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,"
+            f"crop=1080:1920,setsar=1,fps=30,format=yuv420p[v{i}]"
+        )
+    filters.append("".join(f"[v{i}]" for i in range(10)) + "concat=n=10:v=1:a=0[base]")
+    filters.append(
+        f"[base]subtitles={subtitles.as_posix()}:"
+        "force_style='FontName=Noto Sans Arabic,FontSize=22,PrimaryColour=&H00FFFFFF,"
+        "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=170'[vout]"
+    )
+    command += [
+        "-i", str(audio), "-filter_complex", ";".join(filters),
+        "-map", "[vout]", "-map", "10:a:0",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+        "-pix_fmt", "yuv420p", "-r", "30",
+        "-c:a", "aac", "-b:a", "192k", "-shortest",
+        "-movflags", "+faststart", str(output),
+    ]
+    subprocess.run(command, check=True)
+    if not output.exists() or output.stat().st_size < 100_000:
+        raise RuntimeError("FFmpeg did not create a valid MP4.")
+    drive = upload_video(output)
+    manifest = {
+        "source_content": str(source),
+        "voiceover": str(audio),
+        "scene_images": [str(p) for p in images],
+        "subtitles": str(subtitles),
+        "video": str(output),
+        "duration_seconds": round(duration, 2),
+        "video_size_bytes": output.stat().st_size,
+        "drive_file_id": drive["id"],
+        "drive_url": drive.get("webViewLink") or f"https://drive.google.com/file/d/{drive['id']}/view",
+    }
+    manifest_path = OUTPUT_DIR / f"{source.stem}_manifest.json"
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("VIDEO_ASSEMBLY_SUCCESS")
+    print(json.dumps(manifest, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
