@@ -1,3 +1,4 @@
+import base64
 import json
 import os
 import re
@@ -6,8 +7,13 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote
+
+from PIL import Image, ImageOps
 
 PROMPT_DIR = Path("content")
+OUTPUT_SIZE = (1080, 1920)
+MAX_IMAGE_BYTES = 20 * 1024 * 1024
 STYLE_SUFFIX = (
     "Vertical 9:16 composition. Behind The Dark Sea visual identity: "
     "70% deep black shadows, 20% extremely dark navy ocean-blue tones, "
@@ -15,6 +21,7 @@ STYLE_SUFFIX = (
     "documentary atmosphere, subtle film grain, photorealistic cinematic lighting. "
     "No text, captions, logos, watermarks, borders, or UI."
 )
+
 
 def latest_prompt_file():
     files = [
@@ -24,6 +31,7 @@ def latest_prompt_file():
     if not files:
         raise FileNotFoundError("No dated *_image_prompts.md file found.")
     return max(files, key=lambda p: p.name)
+
 
 def extract_prompts(markdown):
     matches = list(re.finditer(r"(?m)^##\s*المشهد\s+(\d+)\s*$", markdown))
@@ -46,64 +54,143 @@ def extract_prompts(markdown):
         prompts.append(combined)
     return prompts
 
-def post_image(endpoint, api_key, prompt, scene_number):
-    payload = json.dumps({"prompt": prompt, "steps": 4}).encode("utf-8")
+
+def request_json(url, api_key, payload, timeout=240):
+    body = json.dumps(payload).encode("utf-8")
     request = urllib.request.Request(
-        endpoint.rstrip("/") + "/ai/generate-image",
-        data=payload,
+        url,
+        data=body,
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
-            "User-Agent": "BehindTheDarkSea-ContentFactory/1.0",
+            "User-Agent": "BehindTheDarkSea-ContentFactory/2.0",
         },
         method="POST",
     )
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(request, timeout=180) as response:
-                data = json.loads(response.read().decode("utf-8"))
-            if not data.get("success") or not data.get("uploaded") or not data.get("id"):
-                raise RuntimeError(f"Scene {scene_number}: Worker returned an incomplete upload response.")
-            return data
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError) as error:
-            if attempt == 2:
-                raise RuntimeError(f"Scene {scene_number} image generation failed: {error}") from error
-            time.sleep(5 * (attempt + 1))
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        raw = response.read()
+    if len(raw) > 24 * 1024 * 1024:
+        raise RuntimeError("Worker response exceeded the 24 MB safety limit.")
+    return json.loads(raw.decode("utf-8"))
+
+
+def generate_source_image(endpoint, api_key, prompt, scene_number):
+    data = request_json(
+        endpoint.rstrip("/") + "/ai/generate-image-agnes-2k",
+        api_key,
+        {"prompt": prompt},
+        timeout=240,
+    )
+    if not data.get("success") or not data.get("image"):
+        raise RuntimeError(f"Scene {scene_number}: image generation failed: {data.get('error', 'incomplete response')}")
+    try:
+        image_bytes = base64.b64decode(data["image"], validate=True)
+    except (ValueError, TypeError) as error:
+        raise RuntimeError(f"Scene {scene_number}: invalid Base64 image response.") from error
+    if not image_bytes or len(image_bytes) > MAX_IMAGE_BYTES:
+        raise RuntimeError(f"Scene {scene_number}: source image is empty or exceeds 20 MB.")
+    return image_bytes
+
+
+def finalize_png(source_bytes, scene_number):
+    try:
+        from io import BytesIO
+        with Image.open(BytesIO(source_bytes)) as source:
+            source.load()
+            if source.format != "PNG":
+                raise RuntimeError(f"Scene {scene_number}: Agnes output is not PNG.")
+            width, height = source.size
+            if width < OUTPUT_SIZE[0] or height < OUTPUT_SIZE[1]:
+                raise RuntimeError(
+                    f"Scene {scene_number}: source is only {width}x{height}; refusing to upscale to 1080x1920."
+                )
+            ratio = width / height
+            if abs(ratio - (9 / 16)) > 0.015:
+                raise RuntimeError(f"Scene {scene_number}: source ratio {width}:{height} is not sufficiently close to 9:16.")
+            final = ImageOps.fit(
+                source.convert("RGB"),
+                OUTPUT_SIZE,
+                method=Image.Resampling.LANCZOS,
+                centering=(0.5, 0.5),
+            )
+            output = BytesIO()
+            final.save(output, format="PNG", optimize=True)
+            result = output.getvalue()
+    except OSError as error:
+        raise RuntimeError(f"Scene {scene_number}: image file is corrupt or unreadable.") from error
+    if len(result) > MAX_IMAGE_BYTES:
+        raise RuntimeError(f"Scene {scene_number}: finalized PNG exceeds 20 MB.")
+    with Image.open(BytesIO(result)) as check:
+        if check.format != "PNG" or check.size != OUTPUT_SIZE:
+            raise RuntimeError(f"Scene {scene_number}: final image validation failed.")
+    return result
+
+
+def upload_final_image(endpoint, api_key, image_bytes, scene_number):
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
+    filename = f"BehindDarkSea_Scene{scene_number:02d}_1080x1920_{timestamp}.png"
+    request = urllib.request.Request(
+        endpoint.rstrip("/") + "/drive/upload",
+        data=image_bytes,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "image/png",
+            "Content-Length": str(len(image_bytes)),
+            "X-File-Name": filename,
+            "User-Agent": "BehindTheDarkSea-ContentFactory/2.0",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=240) as response:
+        result = json.loads(response.read().decode("utf-8"))
+    if not result.get("uploaded") or not result.get("id"):
+        raise RuntimeError(f"Scene {scene_number}: Drive upload response was incomplete.")
+    return result
+
 
 def main():
     endpoint = os.environ.get("IMAGE_WORKER_URL", "").strip()
-    api_key = os.environ.get("IMAGE_API_KEY", "").strip()
+    image_key = os.environ.get("IMAGE_API_KEY", "").strip()
+    drive_key = os.environ.get("MCP_API_KEY", "").strip()
     if not endpoint.startswith("https://"):
         raise RuntimeError("IMAGE_WORKER_URL must be the public HTTPS Cloudflare Worker URL.")
-    if not api_key:
-        raise RuntimeError("IMAGE_API_KEY secret is missing.")
+    if not image_key:
+        raise RuntimeError("IMAGE_API_KEY GitHub secret is missing.")
+    if not drive_key:
+        raise RuntimeError("MCP_API_KEY GitHub secret is missing. Add the same value used by the Cloudflare Worker.")
     source = latest_prompt_file()
     prompts = extract_prompts(source.read_text(encoding="utf-8"))
     results = []
     for scene_number, prompt in enumerate(prompts, start=1):
-        print(f"Generating image {scene_number}/10...")
-        result = post_image(endpoint, api_key, prompt, scene_number)
+        print(f"Generating Agnes 2K image {scene_number}/10...")
+        source_bytes = generate_source_image(endpoint, image_key, prompt, scene_number)
+        final_bytes = finalize_png(source_bytes, scene_number)
+        result = upload_final_image(endpoint, drive_key, final_bytes, scene_number)
         results.append({
             "scene": scene_number,
             "name": result.get("name"),
             "file_id": result.get("id"),
             "mime_type": result.get("mimeType"),
             "size": result.get("size"),
+            "width": 1080,
+            "height": 1920,
             "drive_url": result.get("webViewLink"),
         })
-        print(f"IMAGE_SAVED scene={scene_number} drive_url={result.get('webViewLink')}")
+        print(f"IMAGE_SAVED scene={scene_number} dimensions=1080x1920 drive_url={result.get('webViewLink')}")
     output_dir = Path("content") / "images" / datetime.now(timezone.utc).strftime("%Y-%m-%d")
     output_dir.mkdir(parents=True, exist_ok=True)
     manifest = {
         "source_prompts": source.as_posix(),
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "count": len(results),
+        "final_dimensions": "1080x1920",
         "images": results,
     }
     manifest_path = output_dir / "image_manifest.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"IMAGE_GENERATION_SUCCESS: {len(results)} images saved to Google Drive")
+    print(f"IMAGE_GENERATION_SUCCESS: {len(results)} finalized 1080x1920 images saved to Google Drive")
     print(f"IMAGE_MANIFEST: {manifest_path}")
+
 
 if __name__ == "__main__":
     main()
