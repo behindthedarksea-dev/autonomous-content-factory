@@ -129,17 +129,17 @@ function createServer(env: Env) {
     "agency_status",
     {
       description: "Check the content agency repository and daily generation workflow status.",
-      inputSchema: {},
+      inputSchema: z.object({}),
     },
     async () => {
       const repo = env.GITHUB_REPOSITORY || "behindthedarksea-dev/autonomous-content-factory";
       const response = await fetch(`https://api.github.com/repos/${repo}/actions/runs?per_page=1`, {
         headers: { Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "behind-the-dark-sea-agent" },
       });
-      if (!response.ok) { const detail = await response.text(); return { content: [{ type: "text", text: `GitHub status check failed: HTTP ${response.status}. GitHub response: ${detail.slice(0, 1200)}. Check that GITHUB_TOKEN is the fine-grained PAT for this repository and has Actions: Read-only (or Read and write) and Metadata: Read-only.` }], isError: true }; }
+      if (!response.ok) { const detail = await response.text(); return { content: [{ type: "text" as const, text: `GitHub status check failed: HTTP ${response.status}. GitHub response: ${detail.slice(0, 1200)}. Check that GITHUB_TOKEN is the fine-grained PAT for this repository and has Actions: Read-only (or Read and write) and Metadata: Read-only.` }], isError: true as const }; }
       const data = await response.json() as { workflow_runs?: Array<{ name: string; status: string; conclusion: string | null; html_url: string; created_at: string }> };
       const run = data.workflow_runs?.[0];
-      return { content: [{ type: "text", text: JSON.stringify({ repository: repo, latest_workflow: run ?? null, note: "This reports GitHub workflow status. MP4 production and publishing are separate pipeline capabilities and must be enabled before they can be reported as complete." }, null, 2) }] };
+      return { content: [{ type: "text" as const, text: JSON.stringify({ repository: repo, latest_workflow: run ?? null, note: "This reports GitHub workflow status. MP4 production and publishing are separate pipeline capabilities and must be enabled before they can be reported as complete." }, null, 2) }] };
     },
   );
 
@@ -150,7 +150,7 @@ function createServer(env: Env) {
       inputSchema: { confirm: z.boolean().describe("Must be true to start the job.") },
     },
     async ({ confirm }) => {
-      if (!confirm) return { content: [{ type: "text", text: "No job was started. Set confirm=true when the user explicitly requests production." }] };
+      if (!confirm) return { content: [{ type: "text" as const, text: "No job was started. Set confirm=true when the user explicitly requests production." }] };
       const repo = env.GITHUB_REPOSITORY || "behindthedarksea-dev/autonomous-content-factory";
       const response = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/daily.yml/dispatches`, {
         method: "POST",
@@ -159,9 +159,9 @@ function createServer(env: Env) {
       });
       if (response.status !== 204) {
         const detail = await response.text();
-        return { content: [{ type: "text", text: `Could not start workflow (${response.status}): ${detail.slice(0, 500)}` }], isError: true };
+        return { content: [{ type: "text" as const, text: `Could not start workflow (${response.status}): ${detail.slice(0, 500)}` }], isError: true as const };
       }
-      return { content: [{ type: "text", text: "تم إرسال طلب تشغيل مولّد المحتوى إلى GitHub Actions على فرع main. استخدم agency_status لمتابعة التنفيذ. هذا لا يعني أن ملف MP4 أصبح جاهزًا؛ حالة إنتاج الفيديو ستظهر بعد إضافة مراحل الفيديو إلى خط الإنتاج." }] };
+      return { content: [{ type: "text" as const, text: "تم إرسال طلب تشغيل مولّد المحتوى إلى GitHub Actions على فرع main. استخدم agency_status لمتابعة التنفيذ. هذا لا يعني أن ملف MP4 أصبح جاهزًا؛ حالة إنتاج الفيديو ستظهر بعد إضافة مراحل الفيديو إلى خط الإنتاج." }] };
     },
   );
 
@@ -169,11 +169,11 @@ function createServer(env: Env) {
     "connect_google_drive",
     {
       description: "Create a secure Google OAuth authorization link to connect the user's Google Drive to this agency.",
-      inputSchema: {},
+      inputSchema: z.object({}),
     },
     async () => {
       if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
-        return { content: [{ type: "text", text: "Google OAuth is not configured yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET as Cloudflare Worker secrets, then try again." }], isError: true };
+        return { content: [{ type: "text" as const, text: "Google OAuth is not configured yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET as Cloudflare Worker secrets, then try again." }], isError: true as const };
       }
       const state = crypto.randomUUID();
       await env.OAUTH_KV.put(`google_oauth_state:${state}`, "pending", { expirationTtl: 600 });
@@ -187,7 +187,7 @@ function createServer(env: Env) {
         prompt: "consent",
         state,
       }).toString();
-      return { content: [{ type: "text", text: `Open this Google authorization link and approve Drive file access: ${auth.toString()}\nThe link expires in 10 minutes. After approval, Google returns to the agency automatically.` }] };
+      return { content: [{ type: "text" as const, text: `Open this Google authorization link and approve Drive file access: ${auth.toString()}\nThe link expires in 10 minutes. After approval, Google returns to the agency automatically.` }] };
     },
   );
 
@@ -195,13 +195,13 @@ function createServer(env: Env) {
     "google_drive_connection_status",
     {
       description: "Check whether Google Drive is connected to the content agency.",
-      inputSchema: {},
+      inputSchema: z.object({}),
     },
     async () => {
       const raw = await env.OAUTH_KV.get("google_drive_token");
-      if (!raw) return { content: [{ type: "text", text: "Google Drive is not connected." }] };
+      if (!raw) return { content: [{ type: "text" as const, text: "Google Drive is not connected." }] };
       const token = JSON.parse(raw) as OAuthToken;
-      return { content: [{ type: "text", text: JSON.stringify({ connected: true, token_refresh_available: Boolean(token.refresh_token), granted_scope: token.scope || DRIVE_SCOPE }, null, 2) }] };
+      return { content: [{ type: "text" as const, text: JSON.stringify({ connected: true, token_refresh_available: Boolean(token.refresh_token), granted_scope: token.scope || DRIVE_SCOPE }, null, 2) }] };
     },
   );
 
@@ -241,9 +241,9 @@ function createServer(env: Env) {
         });
         const result = await response.json() as { id?: string; name?: string; mimeType?: string; webViewLink?: string; error?: { message?: string } };
         if (!response.ok || !result.id) throw new Error(result.error?.message || `Drive upload failed: HTTP ${response.status}`);
-        return { content: [{ type: "text", text: JSON.stringify({ uploaded: true, ...result }, null, 2) }] };
+        return { content: [{ type: "text" as const, text: JSON.stringify({ uploaded: true, ...result }, null, 2) }] };
       } catch (error) {
-        return { content: [{ type: "text", text: error instanceof Error ? error.message : "Google Drive upload failed." }], isError: true };
+        return { content: [{ type: "text" as const, text: error instanceof Error ? error.message : "Google Drive upload failed." }], isError: true as const };
       }
     },
   );
@@ -312,9 +312,9 @@ function createServer(env: Env) {
         });
         const result = await uploaded.json() as { id?: string; name?: string; mimeType?: string; size?: string; webViewLink?: string; error?: { message?: string } };
         if (!uploaded.ok || !result.id) throw new Error(result.error?.message || `Google Drive upload failed: HTTP ${uploaded.status}`);
-        return { content: [{ type: "text", text: JSON.stringify({ uploaded: true, source_host: host, ...result }, null, 2) }] };
+        return { content: [{ type: "text" as const, text: JSON.stringify({ uploaded: true, source_host: host, ...result }, null, 2) }] };
       } catch (error) {
-        return { content: [{ type: "text", text: error instanceof Error ? error.message : "Google Drive media upload failed." }], isError: true };
+        return { content: [{ type: "text" as const, text: error instanceof Error ? error.message : "Google Drive media upload failed." }], isError: true as const };
       }
     },
   );
@@ -373,14 +373,14 @@ function createServer(env: Env) {
           throw new Error("The Drive file is not a supported PNG or JPEG image.");
         }
         if (!width || !height) throw new Error("Could not locate image pixel dimensions.");
-        return { content: [{ type: "text", text: JSON.stringify({
+        return { content: [{ type: "text" as const, text: JSON.stringify({
           file_id, format, width_px: width, height_px: height,
           aspect_ratio: `${width}:${height}`,
           exact_target_1080x1920: width === 1080 && height === 1920,
           file_size_bytes: bytes.length,
         }, null, 2) }] };
       } catch (error) {
-        return { content: [{ type: "text", text: error instanceof Error ? error.message : "Image dimension inspection failed." }], isError: true };
+        return { content: [{ type: "text" as const, text: error instanceof Error ? error.message : "Image dimension inspection failed." }], isError: true as const };
       }
     },
   );
@@ -434,7 +434,7 @@ function createServer(env: Env) {
         }
         return {
           content: [{
-            type: "text",
+            type: "text" as const,
             text: JSON.stringify({
               success: true,
               generated: true,
@@ -446,8 +446,8 @@ function createServer(env: Env) {
         };
       } catch (error) {
         return {
-          content: [{ type: "text", text: error instanceof Error ? error.message : "Image generation failed." }],
-          isError: true,
+          content: [{ type: "text" as const, text: error instanceof Error ? error.message : "Image generation failed." }],
+          isError: true as const,
         };
       }
     },
@@ -482,9 +482,9 @@ function createServer(env: Env) {
         });
         const result = await uploaded.json() as { id?: string; name?: string; mimeType?: string; size?: string; webViewLink?: string; error?: { message?: string } };
         if (!uploaded.ok || !result.id) throw new Error(result.error?.message || `Drive upload failed: HTTP ${uploaded.status}`);
-        return { content: [{ type: "text", text: JSON.stringify({ success: true, generated: true, uploaded: true, model: "gemini-3.1-flash-image", requested_aspect_ratio: "9:16", ...result, webViewLink: result.webViewLink || `https://drive.google.com/file/d/${result.id}/view` }, null, 2) }] };
+        return { content: [{ type: "text" as const, text: JSON.stringify({ success: true, generated: true, uploaded: true, model: "gemini-3.1-flash-image", requested_aspect_ratio: "9:16", ...result, webViewLink: result.webViewLink || `https://drive.google.com/file/d/${result.id}/view` }, null, 2) }] };
       } catch (error) {
-        return { content: [{ type: "text", text: error instanceof Error ? error.message : "Gemini image generation failed." }], isError: true };
+        return { content: [{ type: "text" as const, text: error instanceof Error ? error.message : "Gemini image generation failed." }], isError: true as const };
       }
     },
   );
@@ -576,7 +576,7 @@ export default {
         return new Response(`Google token exchange failed: ${tokenData.error_description || tokenData.error || tokenResponse.statusText}. Return to Claude and start the connection again.`, { status: 400 });
       }
       const previousRaw = await env.OAUTH_KV.get("google_drive_token");
-      const previous = previousRaw ? JSON.parse(previousRaw) as OAuthToken : {};
+      const previous: OAuthToken = previousRaw ? JSON.parse(previousRaw) as OAuthToken : { access_token: "", expires_at: 0 };
       const token: OAuthToken = {
         access_token: tokenData.access_token,
         refresh_token: tokenData.refresh_token || previous.refresh_token,
@@ -590,6 +590,50 @@ export default {
       });
     }
 
+
+    if (url.pathname === "/ai/generate-image-agnes-2k" && request.method === "POST") {
+      const expectedImageAuth = `Bearer ${env.IMAGE_API_KEY || ""}`;
+      if (!env.IMAGE_API_KEY || request.headers.get("Authorization") !== expectedImageAuth) {
+        return jsonResponse({ error: "Unauthorized" }, 401);
+      }
+      try {
+        const input = await request.json() as { prompt?: unknown };
+        if (typeof input.prompt !== "string" || input.prompt.trim().length < 1 || input.prompt.length > 2048) {
+          return jsonResponse({ error: "prompt must be a non-empty string of at most 2048 characters." }, 400);
+        }
+        if (!env.AGNES_API_KEY) throw new Error("AGNES_API_KEY is not configured.");
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 180000);
+        let generatedResponse: Response;
+        let result: { data?: Array<{ b64_json?: string | null }>; error?: { message?: string }; message?: string };
+        try {
+          generatedResponse = await fetch("https://apihub.agnes-ai.com/v1/images/generations", {
+            method: "POST",
+            headers: { Authorization: `Bearer ${env.AGNES_API_KEY}`, "Content-Type": "application/json" },
+            body: JSON.stringify({
+              model: "agnes-image-2.1-flash",
+              prompt: input.prompt.trim(),
+              size: "2K",
+              ratio: "9:16",
+              return_base64: true,
+            }),
+            signal: controller.signal,
+          });
+          const raw = await generatedResponse.text();
+          if (raw.length > 18 * 1024 * 1024) throw new Error("Agnes response exceeded the 18 MB safety limit.");
+          try { result = JSON.parse(raw) as typeof result; }
+          catch { throw new Error("Agnes returned an invalid JSON response."); }
+        } finally {
+          clearTimeout(timeout);
+        }
+        if (!generatedResponse!.ok) throw new Error(result!.error?.message || result!.message || `Agnes image generation failed: HTTP ${generatedResponse!.status}`);
+        const image = result!.data?.[0]?.b64_json;
+        if (!image || image.length > 16_800_000) throw new Error("Agnes returned no image or the Base64 image exceeded the safety limit.");
+        return jsonResponse({ success: true, generated: true, model: "agnes-image-2.1-flash", requested_size: "2K", requested_ratio: "9:16", mimeType: "image/png", image });
+      } catch (error) {
+        return jsonResponse({ error: error instanceof Error ? error.message : "Agnes 2K image generation failed." }, 502);
+      }
+    }
 
     if (url.pathname === "/ai/generate-image" && request.method === "POST") {
       const expectedImageAuth = `Bearer ${env.IMAGE_API_KEY || ""}`;
