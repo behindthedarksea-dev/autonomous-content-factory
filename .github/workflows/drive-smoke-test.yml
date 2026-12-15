@@ -1,0 +1,71 @@
+name: Google Drive Connection Smoke Test
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/drive-smoke-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drive-write-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Create harmless test file in Google Drive
+        env:
+          WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+        run: |
+          python - <<'PY'
+          import datetime
+          import json
+          import os
+          import urllib.request
+
+          key = os.environ.get("MCP_API_KEY", "")
+          if not key:
+              raise SystemExit("MCP_API_KEY GitHub secret is missing.")
+
+          stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+          filename = f"BehindTheDarkSea_Drive_Connection_Test_{stamp}.txt"
+          body = (
+              "Behind The Dark Sea Google Drive connection test.\n"
+              f"Created at: {stamp}\n"
+              "Purpose: verify that Cloudflare Worker can write to Google Drive.\n"
+              "This is a harmless diagnostic file.\n"
+          ).encode("utf-8")
+
+          request = urllib.request.Request(
+              os.environ["WORKER_URL"].rstrip("/") + "/drive/upload",
+              data=body,
+              headers={
+                  "Authorization": f"Bearer {key}",
+                  "Content-Type": "text/plain; charset=utf-8",
+                  "Content-Length": str(len(body)),
+                  "X-File-Name": filename,
+              },
+              method="POST",
+          )
+
+          try:
+              with urllib.request.urlopen(request, timeout=90) as response:
+                  result = json.loads(response.read().decode("utf-8"))
+          except Exception as exc:
+              raise SystemExit(f"Google Drive write test failed: {exc}")
+
+          if not result.get("uploaded") or not result.get("id"):
+              raise SystemExit(f"Google Drive returned an incomplete upload result: {result}")
+
+          print(json.dumps({
+              "status": "success",
+              "file_name": result.get("name", filename),
+              "file_id": result["id"],
+              "web_view_link": result.get("webViewLink"),
+              "mime_type": result.get("mimeType"),
+          }, ensure_ascii=False, indent=2))
+          PY
