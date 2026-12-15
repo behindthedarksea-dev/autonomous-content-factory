@@ -31,6 +31,13 @@ jobs:
           if not key:
               raise SystemExit("MCP_API_KEY GitHub secret is missing.")
 
+          health_request = urllib.request.Request(
+              os.environ["WORKER_URL"].rstrip("/") + "/health",
+              headers={"User-Agent": "BehindTheDarkSea-Drive-Smoke-Test/1.0"},
+          )
+          with urllib.request.urlopen(health_request, timeout=30) as health_response:
+              print(f"Worker health endpoint: HTTP {health_response.status}: {health_response.read().decode('utf-8', errors='replace')}")
+
           stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
           filename = f"BehindTheDarkSea_Drive_Connection_Test_{stamp}.txt"
           body = (
