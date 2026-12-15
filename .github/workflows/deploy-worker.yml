@@ -40,3 +40,27 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: mcp-server
           command: deploy
+      - name: Verify Google Drive read access
+        env:
+          WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+          DRIVE_TEST_FILE_ID: 1Y4FYE7CUDgZ4fCQbtAN80FHfgIgnxCuh
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import urllib.request
+
+          request = urllib.request.Request(
+              os.environ["WORKER_URL"].rstrip("/") + "/drive/verify-read?file_id=" + os.environ["DRIVE_TEST_FILE_ID"],
+              headers={
+                  "Authorization": "Bearer " + os.environ["MCP_API_KEY"],
+                  "User-Agent": "BehindTheDarkSea-Drive-Read-Test/1.0",
+              },
+          )
+          with urllib.request.urlopen(request, timeout=60) as response:
+              result = json.loads(response.read().decode("utf-8"))
+          if not result.get("readable"):
+              raise SystemExit("Google Drive read verification did not return readable=true.")
+          print(json.dumps(result, ensure_ascii=False, indent=2))
+          PY
