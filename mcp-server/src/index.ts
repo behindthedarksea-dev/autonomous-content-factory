@@ -591,6 +591,50 @@ export default {
     }
 
 
+    if (url.pathname === "/ai/generate-image-agnes-2k" && request.method === "POST") {
+      const expectedImageAuth = `Bearer ${env.IMAGE_API_KEY || ""}`;
+      if (!env.IMAGE_API_KEY || request.headers.get("Authorization") !== expectedImageAuth) {
+        return jsonResponse({ error: "Unauthorized" }, 401);
+      }
+      try {
+        const input = await request.json() as { prompt?: unknown };
+        if (typeof input.prompt !== "string" || input.prompt.trim().length < 1 || input.prompt.length > 2048) {
+          return jsonResponse({ error: "prompt must be a non-empty string of at most 2048 characters." }, 400);
+        }
+        if (!env.AGNES_API_KEY) throw new Error("AGNES_API_KEY is not configured.");
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 180000);
+        let generatedResponse: Response;
+        let result: { data?: Array<{ b64_json?: string | null }>; error?: { message?: string }; message?: string };
+        try {
+          generatedResponse = await fetch("https://apihub.agnes-ai.com/v1/images/generations", {
+            method: "POST",
+            headers: { Authorization: `Bearer ${env.AGNES_API_KEY}`, "Content-Type": "application/json" },
+            body: JSON.stringify({
+              model: "agnes-image-2.1-flash",
+              prompt: input.prompt.trim(),
+              size: "2K",
+              ratio: "9:16",
+              return_base64: true,
+            }),
+            signal: controller.signal,
+          });
+          const raw = await generatedResponse.text();
+          if (raw.length > 18 * 1024 * 1024) throw new Error("Agnes response exceeded the 18 MB safety limit.");
+          try { result = JSON.parse(raw) as typeof result; }
+          catch { throw new Error("Agnes returned an invalid JSON response."); }
+        } finally {
+          clearTimeout(timeout);
+        }
+        if (!generatedResponse!.ok) throw new Error(result!.error?.message || result!.message || `Agnes image generation failed: HTTP ${generatedResponse!.status}`);
+        const image = result!.data?.[0]?.b64_json;
+        if (!image || image.length > 16_800_000) throw new Error("Agnes returned no image or the Base64 image exceeded the safety limit.");
+        return jsonResponse({ success: true, generated: true, model: "agnes-image-2.1-flash", requested_size: "2K", requested_ratio: "9:16", mimeType: "image/png", image });
+      } catch (error) {
+        return jsonResponse({ error: error instanceof Error ? error.message : "Agnes 2K image generation failed." }, 502);
+      }
+    }
+
     if (url.pathname === "/ai/generate-image" && request.method === "POST") {
       const expectedImageAuth = `Bearer ${env.IMAGE_API_KEY || ""}`;
       if (!env.IMAGE_API_KEY || request.headers.get("Authorization") !== expectedImageAuth) {
