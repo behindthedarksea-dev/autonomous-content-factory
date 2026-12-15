@@ -9,7 +9,7 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - name: Get project files
         uses: actions/checkout@v4
@@ -37,7 +37,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python generate_image_prompts.py
       - name: Generate ten scene images and save them to Google Drive
-        timeout-minutes: 30
+        timeout-minutes: 45
         env:
           IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
           IMAGE_API_KEY: ${{ secrets.IMAGE_API_KEY }}
