@@ -498,6 +498,23 @@ export default {
 
     if (url.pathname === "/health") return new Response("Behind The Dark Sea MCP is online | build=drive-upload-diag-1", { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
 
+    // Minimal public diagnostic: exposes only whether a Drive OAuth token is stored.
+    // It does not return tokens, account details, file names, or any user content.
+    if (url.pathname === "/drive/status" && request.method === "GET") {
+      try {
+        const raw = await env.OAUTH_KV.get("google_drive_token");
+        if (!raw) return jsonResponse({ connected: false, status: "not_connected" });
+        const token = JSON.parse(raw) as OAuthToken;
+        return jsonResponse({
+          connected: true,
+          status: "token_saved",
+          refresh_available: Boolean(token.refresh_token),
+        });
+      } catch {
+        return jsonResponse({ connected: false, status: "status_check_failed" }, 500);
+      }
+    }
+
     if (url.pathname === "/drive/upload" && request.method === "POST") {
       const expectedUploadAuth = `Bearer ${env.MCP_API_KEY || ""}`;
       if (!env.MCP_API_KEY || request.headers.get("Authorization") !== expectedUploadAuth) {
