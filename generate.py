@@ -28,7 +28,7 @@ prompt = f"""
 قواعد:
 - اكتب بالعربية المصرية السهلة والطبيعية، دون مقدم يظهر أمام الكاميرا.
 - خطاف صادم/فضولي في أول 3 ثوانٍ، وتصاعد مستمر، وسؤال تفاعلي في المنتصف، ونهاية تشجع التعليقات.
-- النص الصوتي بين 180 و210 كلمة عربية فقط، ومناسب لإلقاء واضح لا يتجاوز دقيقتين ونصف. لا تطِل النص بالحشو أو التكرار.
+- النص الصوتي بين 300 و330 كلمة عربية فقط، ومناسب لإلقاء واضح يملأ 150 ثانية كاملة. لا تطِل النص بالحشو أو التكرار.
 - قسم النص الصوتي إلى فقرات طبيعية دون عناوين أو أرقام أو توقيتات أو أرقام مشاهد. ممنوع تماماً إدراج أي صيغة وقت مثل (00:00 - 00:20) داخل النص الصوتي؛ التوقيتات مكانها قسم المشاهد فقط.
 - ابدأ بجملة مصرية بسيطة وواضحة وسهلة النطق، وتجنب الكلمات المعقدة أو غير المألوفة. راجع الإملاء جيداً قبل إخراج النص، خصوصاً أول جملتين، ولا تكرر الحروف بالخطأ.
 - لا تقدم الخيال على أنه حقيقة. اكتب بوضوح "قصة خيالية" عند استخدامه.
@@ -79,8 +79,8 @@ for attempt in range(5):
         narration = re.sub(r"[\(（]?\s*\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}\s*[\)）]?\s*", "", narration)
         narration = narration.replace("يححصلك", "يحصل لك")
         narration_words = len(narration.split())
-        if not 180 <= narration_words <= 220:
-            raise RuntimeError(f"Narration must contain 180-220 spoken words; found {narration_words}")
+        if not 300 <= narration_words <= 330:
+            raise RuntimeError(f"Narration must contain 300-330 spoken words; found {narration_words}")
         if re.search(r"[0-9٠-٩۰-۹]", narration):
             raise RuntimeError("Narration contains digits; timestamps and numerals are not allowed in spoken text")
         output = output[:narration_match.start(1)] + narration + output[narration_match.end(1):]
