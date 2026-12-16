@@ -36,8 +36,8 @@ def extract_narration(markdown):
         raise ValueError("Narration is too short.")
     if re.search(r"[0-9٠-٩۰-۹]", text):
         raise ValueError("Narration contains digits; refusing to use timecodes/numerals as spoken text.")
-    if not 160 <= len(text.split()) <= 220:
-        raise ValueError(f"Narration must contain 160-220 words; found {len(text.split())}.")
+    if not 300 <= len(text.split()) <= 330:
+        raise ValueError(f"Narration must contain 300-330 words; found {len(text.split())}.")
     return text
 
 
@@ -160,13 +160,13 @@ def main():
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     duration = ffprobe_duration(audio)
-    if duration > 150.0:
+    if duration < 149.0 or duration > 150.0:
         raise RuntimeError(
-            f"PRODUCTION_PAUSED: ElevenLabs voiceover is {duration:.2f}s, over the 150s Shorts limit. "
+            f"PRODUCTION_PAUSED: ElevenLabs voiceover is {duration:.2f}s; it must be between 149 and 150 seconds for an exact 2:30 video. "
             "The video was not assembled or uploaded; shorten the narration before retrying."
         )
     intervals = extract_scene_intervals(source.read_text(encoding="utf-8"))
-    scale = duration / 150.0
+    scale = 1.0
     scene_durations = [(end - start) * scale for start, end in intervals]
     alignment_path = AUDIO_DIR / f"{source.stem}_alignment.json"
     if not alignment_path.exists():
@@ -201,17 +201,17 @@ def main():
         "-map", "[vout]", "-map", "7:a:0",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
         "-pix_fmt", "yuv420p", "-r", "30",
-        "-c:a", "aac", "-b:a", "192k", "-shortest",
+        "-c:a", "aac", "-b:a", "192k", "-af", "apad=pad_dur=1", "-t", "150",
         "-movflags", "+faststart", str(output),
     ]
     subprocess.run(command, check=True)
     if not output.exists() or output.stat().st_size < 100_000:
         raise RuntimeError("FFmpeg did not create a valid MP4.")
     final_duration = ffprobe_duration(output)
-    if final_duration > 150.0:
+    if abs(final_duration - 150.0) > 0.15:
         output.unlink(missing_ok=True)
         raise RuntimeError(
-            f"FINAL_DURATION_CHECK_FAILED: MP4 is {final_duration:.2f}s, over the 150s limit. "
+            f"FINAL_DURATION_CHECK_FAILED: MP4 is {final_duration:.2f}s; required duration is exactly 150 seconds. "
             "The video was deleted locally and was not uploaded."
         )
     drive = upload_video(output)
