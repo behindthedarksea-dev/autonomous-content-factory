@@ -1,3 +1,4 @@
+import base64
 import json
 import os
 import re
@@ -12,20 +13,14 @@ MODEL_ID = os.environ.get("ELEVENLABS_MODEL_ID", "eleven_multilingual_v2").strip
 
 
 def api_json(url: str, method: str = "GET", payload: bytes | None = None):
-    headers = {
-        "xi-api-key": API_KEY,
-        "Accept": "application/json",
-    }
+    headers = {"xi-api-key": API_KEY, "Accept": "application/json"}
     if payload is not None:
         headers["Content-Type"] = "application/json"
     request = urllib.request.Request(url, data=payload, headers=headers, method=method)
     try:
-        with urllib.request.urlopen(request, timeout=45) as response:
-            content_type = response.headers.get("Content-Type", "")
+        with urllib.request.urlopen(request, timeout=90) as response:
             body = response.read()
-            if "json" in content_type.lower():
-                return json.loads(body.decode("utf-8"))
-            return body
+            return json.loads(body.decode("utf-8"))
     except urllib.error.HTTPError as error:
         detail = error.read(1200).decode("utf-8", errors="replace")
         if error.code == 401:
@@ -36,19 +31,16 @@ def api_json(url: str, method: str = "GET", payload: bytes | None = None):
 
 
 def extract_narration(markdown: str) -> str:
-    match = re.search(r"النص الصوتي\s*:\s*(.*?)\n\s*المشاهد\s*:", markdown, flags=re.DOTALL)
+    match = re.search(r"النص الصوتي\\s*:\\s*(.*?)\\n\\s*المشاهد\\s*:", markdown, flags=re.DOTALL)
     if not match:
         raise ValueError("Could not find narration between النص الصوتي and المشاهد.")
     narration = match.group(1).strip()
-    narration = re.sub(r"^\(النص كاملًا\)\s*", "", narration)
-    # Remove accidental scene-time labels if the generator ever puts them in spoken text.
+    narration = re.sub(r"^\\(النص كاملًا\\)\\s*", "", narration)
     narration = re.sub(
-        r"[\(（]?\s*\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}\s*[\)）]?\s*",
-        "",
-        narration,
+        r"[\\(（]?\\s*\\d{1,2}:\\d{2}\\s*[-–—]\\s*\\d{1,2}:\\d{2}\\s*[\\)）]?\\s*",
+        "", narration,
     )
-    narration = re.sub(r"\s+", " ", narration).strip()
-    narration = narration.replace("يححصلك", "يحصل لك")
+    narration = re.sub(r"\\s+", " ", narration).strip().replace("يححصلك", "يحصل لك")
     if len(narration) < 100:
         raise ValueError(f"Narration is unexpectedly short ({len(narration)} characters).")
     if re.search(r"[0-9٠-٩۰-۹]", narration):
@@ -63,15 +55,13 @@ def check_exact_quota(required_characters: int) -> None:
     data = api_json("https://api.elevenlabs.io/v1/user/subscription")
     if not isinstance(data, dict):
         raise RuntimeError("ElevenLabs returned an invalid subscription response; TTS was not started.")
-    status = data.get("status")
     try:
         used = int(data["character_count"])
         limit = int(data["character_limit"])
     except (KeyError, TypeError, ValueError) as exc:
         raise RuntimeError("ElevenLabs subscription response did not include valid character_count/character_limit values; TTS was not started.") from exc
     remaining = max(0, limit - used)
-    print(f"ELEVENLABS_EXACT_QUOTA_CHECK: narration={required_characters} characters; remaining={remaining}; limit={limit}; status={status}")
-    # Free plans are allowed when the live character balance covers this narration.
+    print(f"ELEVENLABS_EXACT_QUOTA_CHECK: narration={required_characters} characters; remaining={remaining}; limit={limit}; status={data.get('status')}")
     if remaining < required_characters:
         raise RuntimeError(
             f"PRODUCTION_PAUSED: narration needs {required_characters} ElevenLabs characters, "
@@ -90,9 +80,6 @@ def main() -> None:
             raise FileNotFoundError("No generated content markdown file was found.")
         source = candidates[-1]
     narration = extract_narration(source.read_text(encoding="utf-8"))
-
-    # Check the actual narration length against the live balance immediately before TTS.
-    # For eleven_multilingual_v2, character usage is based on submitted text characters.
     check_exact_quota(len(narration))
 
     payload = json.dumps({
@@ -107,15 +94,34 @@ def main() -> None:
             "use_speaker_boost": True
         }
     }).encode("utf-8")
-    url = "https://api.elevenlabs.io/v1/text-to-speech/" + VOICE_ID + "?output_format=mp3_44100_128"
-    audio = api_json(url, method="POST", payload=payload)
-    if not isinstance(audio, bytes) or len(audio) < 1000:
+    url = "https://api.elevenlabs.io/v1/text-to-speech/" + VOICE_ID + "/with-timestamps?output_format=mp3_44100_128"
+    result = api_json(url, method="POST", payload=payload)
+    if not isinstance(result, dict) or not result.get("audio_base64"):
+        raise RuntimeError("ElevenLabs timing endpoint returned no audio; production stopped.")
+    alignment = result.get("alignment")
+    if not isinstance(alignment, dict):
+        raise RuntimeError("ElevenLabs returned audio without character timing data; refusing to create unsynchronized subtitles.")
+    chars = alignment.get("characters") or []
+    starts = alignment.get("character_start_times_seconds") or []
+    ends = alignment.get("character_end_times_seconds") or []
+    if not chars or len(chars) != len(starts) or len(chars) != len(ends):
+        raise RuntimeError("ElevenLabs character timing arrays are missing or inconsistent.")
+
+    try:
+        audio = base64.b64decode(result["audio_base64"], validate=True)
+    except (ValueError, TypeError) as exc:
+        raise RuntimeError("ElevenLabs returned invalid base64 audio.") from exc
+    if len(audio) < 1000:
         raise RuntimeError("ElevenLabs returned an empty or unexpectedly small audio file.")
+
     output_dir = Path("audio")
     output_dir.mkdir(exist_ok=True)
     output = output_dir / (source.stem + ".mp3")
     output.write_bytes(audio)
+    alignment_path = output_dir / (source.stem + "_alignment.json")
+    alignment_path.write_text(json.dumps(alignment, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     print(f"ELEVENLABS_TTS_SUCCESS: {output} ({len(audio)} bytes)")
+    print(f"ELEVENLABS_CHARACTER_ALIGNMENT_SUCCESS: {len(chars)} characters")
     print(f"NARRATION_SOURCE: {source}")
 
 
