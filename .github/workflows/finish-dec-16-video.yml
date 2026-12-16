@@ -30,6 +30,7 @@ jobs:
           python - <<'PY'
           import os
           import urllib.request
+          import urllib.error
           from io import BytesIO
           from pathlib import Path
           from PIL import Image
@@ -45,13 +46,22 @@ jobs:
           ]
           endpoint = os.environ["IMAGE_WORKER_URL"].rstrip("/")
           key = os.environ["MCP_API_KEY"]
+          health = urllib.request.Request(endpoint + "/health", headers={"User-Agent": "BehindTheDarkSea-GitHubActions/1.0"})
+          with urllib.request.urlopen(health, timeout=30) as response:
+              print("WORKER_HEALTH:", response.status, response.read(500).decode("utf-8", "replace"))
+          if not key:
+              raise RuntimeError("MCP_API_KEY GitHub secret is empty or unavailable to this workflow.")
           out = Path("video_assets/images")
           out.mkdir(parents=True, exist_ok=True)
           for number, file_id in enumerate(ids, 1):
               url = endpoint + "/drive/download?file_id=" + file_id
-              req = urllib.request.Request(url, headers={"Authorization": "Bearer " + key})
-              with urllib.request.urlopen(req, timeout=240) as response:
-                  data = response.read(20 * 1024 * 1024 + 1)
+              req = urllib.request.Request(url, headers={"Authorization": "Bearer " + key, "User-Agent": "BehindTheDarkSea-GitHubActions/1.0", "Accept": "image/png,application/octet-stream"})
+              try:
+                  with urllib.request.urlopen(req, timeout=240) as response:
+                      data = response.read(20 * 1024 * 1024 + 1)
+              except urllib.error.HTTPError as error:
+                  detail = error.read(1500).decode("utf-8", "replace")
+                  raise RuntimeError(f"Scene {number} download returned HTTP {error.code}; response={detail}") from error
               if not data or len(data) > 20 * 1024 * 1024:
                   raise RuntimeError(f"Scene {number}: invalid download size")
               with Image.open(BytesIO(data)) as image:
