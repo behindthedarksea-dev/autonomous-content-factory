@@ -1,0 +1,40 @@
+name: Generate Voiceover Only
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  voiceover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout saved content
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate voiceover and immediately save MP3 plus alignment to Google Drive
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_MODEL_ID: eleven_multilingual_v2
+          IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+        run: python elevenlabs_tts.py
+
+      - name: Keep a second copy of the voiceover in GitHub Artifacts
+        if: ${{ always() && hashFiles('audio/*.mp3') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: behind-dark-sea-voiceover-only
+          path: |
+            audio/*.mp3
+            audio/*_alignment.json
+          if-no-files-found: warn
+          retention-days: 30
