@@ -55,23 +55,46 @@ def extract_prompts(markdown):
     return prompts
 
 
-def request_json(url, api_key, payload, timeout=240):
+def request_json(url, api_key, payload, timeout=240, max_attempts=4):
     body = json.dumps(payload).encode("utf-8")
-    request = urllib.request.Request(
-        url,
-        data=body,
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            "User-Agent": "BehindTheDarkSea-ContentFactory/2.0",
-        },
-        method="POST",
-    )
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        raw = response.read()
-    if len(raw) > 24 * 1024 * 1024:
-        raise RuntimeError("Worker response exceeded the 24 MB safety limit.")
-    return json.loads(raw.decode("utf-8"))
+    retryable_statuses = {408, 425, 429, 500, 502, 503, 504}
+    for attempt in range(1, max_attempts + 1):
+        request = urllib.request.Request(
+            url,
+            data=body,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+                "User-Agent": "BehindTheDarkSea-ContentFactory/2.0",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                raw = response.read()
+            if len(raw) > 24 * 1024 * 1024:
+                raise RuntimeError("Worker response exceeded the 24 MB safety limit.")
+            return json.loads(raw.decode("utf-8"))
+        except urllib.error.HTTPError as error:
+            if error.code not in retryable_statuses or attempt == max_attempts:
+                raise
+            delay = min(30, 3 * (2 ** (attempt - 1)))
+            print(
+                f"Temporary image-service HTTP {error.code}; "
+                f"retrying attempt {attempt + 1}/{max_attempts} in {delay}s...",
+                flush=True,
+            )
+            time.sleep(delay)
+        except (urllib.error.URLError, TimeoutError) as error:
+            if attempt == max_attempts:
+                raise
+            delay = min(30, 3 * (2 ** (attempt - 1)))
+            print(
+                f"Temporary image-service network error ({error}); "
+                f"retrying attempt {attempt + 1}/{max_attempts} in {delay}s...",
+                flush=True,
+            )
+            time.sleep(delay)
 
 
 def generate_source_image(endpoint, api_key, prompt, scene_number):
