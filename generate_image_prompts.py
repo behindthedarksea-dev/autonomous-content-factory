@@ -6,12 +6,23 @@ from google import genai
 
 MODEL = "gemini-3.5-flash-lite"
 STYLE = """
-VISUAL IDENTITY — apply to every image consistently:
-- Vertical 9:16 cinematic composition for Shorts/Reels.
-- 70% deep black shadows, 20% extremely dark navy ocean-blue tones,
-  8% gray fog, and only 2% dim white practical light.
-- Netflix true-crime documentary atmosphere, subtle film grain,
-  photorealistic cinematic lighting, high detail, strong readable focal point.
+LOCKED CHANNEL BRAND — NON-NEGOTIABLE COLOR GRADE FOR ALL SEVEN IMAGES:
+- The frame must read as almost black at first glance: approximately 70% near-black
+  shadow and darkness, 20% extremely deep midnight navy ocean blue, 8% desaturated
+  charcoal-gray sea fog, and no more than 2% very dim neutral-white light.
+- Black and midnight navy are the ONLY dominant colors. Gray fog is the only
+  secondary atmospheric color. Keep saturation very low and exposure dark.
+- Convert every lamp, bulb, window, moon, reflection, and practical light in the
+  source scene into a weak, cold, neutral-white glow. Never use yellow, orange,
+  amber, warm tungsten, gold, red, green, cyan, purple, or bright blue lighting.
+- If the story location is an apartment, bathroom, hallway, or any place other
+  than the sea, preserve the same black/navy/gray palette; the channel identity
+  is a color grade, not a requirement to add literal ocean scenery.
+- Apply the palette to the entire image, including skin, clothing, walls, props,
+  reflections, glass, and background. No colorful objects may become focal points.
+- Vertical 9:16 cinematic composition for Shorts/Reels. Netflix true-crime
+  documentary atmosphere, subtle film grain, photorealistic low-key lighting,
+  high detail, one strong readable focal point.
 - No visible or identifiable human faces, no presenter looking at camera.
   Use anonymous back views, silhouettes, hands, or symbolic imagery when people
   are needed. Keep the same anonymous character wardrobe and silhouette across scenes.
@@ -73,7 +84,14 @@ imagery or a faceless silhouette because the channel creator never appears on ca
 For each scene:
 - Make the composition specific: subject, environment, camera framing, lighting,
   depth, textures, and emotional tone.
-- Make all seven images feel like one coherent film.
+- Make all seven images feel like one coherent film with the exact same locked
+  near-black / midnight-navy / charcoal-fog / dim-neutral-white color grade.
+- The channel palette overrides any conflicting color or lighting mentioned in
+  an original scene direction. For example, rewrite a yellow tungsten lamp as a
+  tiny cold neutral-white glow; never preserve warm color just because the story
+  mentions it. Do not add literal ocean imagery unless the scene calls for it.
+- Every prompt must explicitly repeat the palette and explicitly forbid warm
+  yellow/orange light, saturated colors, bright exposure, and colorful accents.
 - Do not ask the image model to render any text; screen captions will be added in editing.
 - Output exactly this format and nothing else:
 ## المشهد 1
