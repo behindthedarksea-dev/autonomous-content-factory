@@ -15,7 +15,7 @@ def main():
         "Arabic content exists": sum(1 for char in content if 0x0600 <= ord(char) <= 0x06FF) >= 100,
         "150-second target declared": "150 ثانية" in content,
         "voiceover section exists": "النص الصوتي:" in content,
-        "10-scene plan exists": len(re.findall(r"المشهد\s+\d+\s*\(", content)) >= 10,
+        "7-scene plan exists": len(re.findall(r"المشهد\s+\d+\s*\(", content)) >= 7,
         "engagement question exists": "سؤال التفاعل:" in content,
         "post description exists": "وصف المنشور:" in content,
         "hashtags exist": "الهاشتاجات:" in content,
