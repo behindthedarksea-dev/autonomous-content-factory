@@ -1,0 +1,71 @@
+name: Test Agnes Image Generation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-one-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image validation dependency
+        run: pip install "Pillow>=10.4.0"
+      - name: Generate exactly one Agnes image
+        env:
+          IMAGE_API_KEY: ${{ secrets.IMAGE_API_KEY }}
+          WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+        run: |
+          python - <<'PY'
+          import base64, json, os, urllib.error, urllib.request
+          from io import BytesIO
+          from PIL import Image
+
+          key = os.environ.get("IMAGE_API_KEY", "")
+          if not key:
+              raise SystemExit("IMAGE_API_KEY secret is missing.")
+          payload = {"prompt": "A mysterious abandoned ship in the middle of a vast dark ocean at night, dense gray sea fog, a tiny distant dim white light, almost black shadows, very dark navy water, cinematic photorealistic true-crime documentary photography, subtle film grain, no people, no text, no logos. Vertical 9:16 composition."}
+          request = urllib.request.Request(
+              os.environ["WORKER_URL"].rstrip("/") + "/ai/generate-image-agnes-2k",
+              data=json.dumps(payload).encode(),
+              headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=240) as response:
+                  result = json.loads(response.read().decode("utf-8"))
+          except urllib.error.HTTPError as error:
+              detail = error.read().decode("utf-8", "replace")
+              raise SystemExit(f"Agnes test failed: HTTP {error.code}: {detail[:1500]}")
+          if not result.get("success") or not result.get("image"):
+              raise SystemExit("Agnes response did not contain a generated image: " + json.dumps(result)[:1500])
+          raw = base64.b64decode(result["image"], validate=True)
+          if not raw or len(raw) > 20 * 1024 * 1024:
+              raise SystemExit("Generated image is empty or exceeds 20 MB.")
+          image = Image.open(BytesIO(raw))
+          image.load()
+          if image.format != "PNG":
+              raise SystemExit(f"Expected PNG, got {image.format}.")
+          width, height = image.size
+          if width < 1024 or height < 1792 or abs(width / height - 9/16) > 0.015:
+              raise SystemExit(f"Unexpected image dimensions/aspect ratio: {width}x{height}.")
+          os.makedirs("agnes-test-output", exist_ok=True)
+          with open("agnes-test-output/agnes-one-image-test.png", "wb") as f:
+              f.write(raw)
+          with open("agnes-test-output/result.txt", "w") as f:
+              f.write(f"SUCCESS\\nModel: {result.get('model')}\\nDimensions: {width}x{height}\\nFormat: {image.format}\\n")
+          print(f"AGNES_TEST_SUCCESS: one image generated and validated ({width}x{height}, {image.format}).")
+          PY
+      - name: Upload the single test image
+        if: ${{ success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: Agnes-One-Image-Test
+          path: agnes-test-output/
+          retention-days: 3
