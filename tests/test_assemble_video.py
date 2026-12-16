@@ -16,7 +16,7 @@ class VideoAssemblyTests(unittest.TestCase):
 
 
     def test_extracts_seven_consecutive_story_scene_intervals(self):
-        source = "\\n".join([
+        source = "\n".join([
             "المشهد 1 (00:00-00:21):",
             "المشهد 2 (00:21-00:43):",
             "المشهد 3 (00:43-01:04):",
@@ -31,7 +31,7 @@ class VideoAssemblyTests(unittest.TestCase):
         )
 
     def test_rejects_scene_timing_gaps(self):
-        source = "\\n".join([
+        source = "\n".join([
             "المشهد 1 (00:00-00:20):",
             "المشهد 2 (00:21-00:43):",
             "المشهد 3 (00:43-01:04):",
