@@ -185,6 +185,13 @@ def main():
     subprocess.run(command, check=True)
     if not output.exists() or output.stat().st_size < 100_000:
         raise RuntimeError("FFmpeg did not create a valid MP4.")
+    final_duration = ffprobe_duration(output)
+    if final_duration > 150.0:
+        output.unlink(missing_ok=True)
+        raise RuntimeError(
+            f"FINAL_DURATION_CHECK_FAILED: MP4 is {final_duration:.2f}s, over the 150s limit. "
+            "The video was deleted locally and was not uploaded."
+        )
     drive = upload_video(output)
     manifest = {
         "source_content": str(source),
