@@ -81,11 +81,13 @@ jobs:
           sudo fc-cache -f
           fc-match 'Noto Naskh Arabic'
 
-      - name: Generate Arabic voiceover at corrected speed
+      - name: Generate Arabic voiceover and immediately preserve it in Google Drive
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_MODEL_ID: eleven_multilingual_v2
+          IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
         run: python elevenlabs_tts.py
 
       - name: Save generated voiceover immediately
