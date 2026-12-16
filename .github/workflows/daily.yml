@@ -53,7 +53,6 @@ jobs:
           IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
           IMAGE_API_KEY: ${{ secrets.IMAGE_API_KEY }}
           MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
-          RESUME_IMAGE_FILE_IDS: '{"1":"15W_ReDmNmFJHyKbAQVJHwi893SW7hhbM","2":"1MaHqeEtEhFC_0LjJM8osh743cCpO8h6j","3":"1yBJ2MIbumTaYfqZJHqAuAxwFcMRkXcVI"}'
           IMAGE_REQUEST_INTERVAL_SECONDS: "150"
         run: python generate_images.py
       - name: Install FFmpeg and Arabic subtitle fonts
