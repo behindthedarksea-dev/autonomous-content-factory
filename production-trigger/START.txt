@@ -1,2 +1,3 @@
 One-time production video test approved by repository owner on 2026-12-16.
 This marker triggers exactly one production workflow run.
+Continuation approved by owner on 2026-12-16 after retry handling was added for transient Agnes and Drive upload errors.
