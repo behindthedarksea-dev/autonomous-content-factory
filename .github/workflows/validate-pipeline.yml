@@ -25,3 +25,5 @@ jobs:
         run: python -m compileall -q .
       - name: Run offline pipeline tests
         run: python -m unittest discover -s tests -v
+
+# Trigger validation for the latest video assembly test fix.
