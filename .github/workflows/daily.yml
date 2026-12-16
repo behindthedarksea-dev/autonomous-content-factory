@@ -51,7 +51,7 @@ jobs:
         timeout-minutes: 45
         env:
           IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
-          IMAGE_API_KEY: ${{ secrets.IMAGE_API_KEY }}
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
           IMAGE_REQUEST_INTERVAL_SECONDS: "150"
         run: python generate_images.py
