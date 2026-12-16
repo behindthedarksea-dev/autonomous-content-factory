@@ -83,19 +83,36 @@ def srt_timestamp(seconds):
     return f"{hours:02}:{minutes:02}:{whole_seconds:02},{millis:03}"
 
 
-def write_subtitles(narration, duration, path):
+def write_subtitles(narration, alignment, duration, path):
+    aligned_chars = alignment.get("characters") or []
+    starts = alignment.get("character_start_times_seconds") or []
+    ends = alignment.get("character_end_times_seconds") or []
+    if not aligned_chars or len(aligned_chars) != len(starts) or len(aligned_chars) != len(ends):
+        raise RuntimeError("Character-level timing data is missing or inconsistent.")
+    aligned_text = "".join(aligned_chars)
     words = narration.split()
-    chunks = [" ".join(words[i:i + 6]) for i in range(0, len(words), 6)]
-    weights = [max(1, len(chunk.replace(" ", ""))) for chunk in chunks]
-    total = sum(weights)
-    cursor = 0.0
-    blocks = []
-    for number, (chunk, weight) in enumerate(zip(chunks, weights), start=1):
-        start = cursor
-        cursor += duration * weight / total
-        blocks.append(f"{number}\n{srt_timestamp(start)} --> {srt_timestamp(min(duration, cursor))}\n{chunk}")
-    path.write_text("\n\n".join(blocks) + "\n", encoding="utf-8-sig")
+    timed_words = []
+    cursor = 0
+    for word in words:
+        index = aligned_text.find(word, cursor)
+        if index < 0:
+            raise RuntimeError(f"Could not match spoken word to ElevenLabs timing data: {word!r}")
+        last = index + len(word) - 1
+        start_time = float(starts[index])
+        end_time = float(ends[last])
+        if end_time <= start_time or start_time < 0 or end_time > duration + 1.0:
+            raise RuntimeError(f"Invalid timing for subtitle word: {word!r}")
+        timed_words.append((word, start_time, end_time))
+        cursor = last + 1
 
+    blocks = []
+    for offset in range(0, len(timed_words), 5):
+        group = timed_words[offset:offset + 5]
+        chunk = " ".join(item[0] for item in group)
+        start_time = max(0.0, group[0][1])
+        end_time = min(duration, group[-1][2])
+        blocks.append(f"{len(blocks) + 1}\\n{srt_timestamp(start_time)} --> {srt_timestamp(end_time)}\\n{chunk}")
+    path.write_text("\\n\\n".join(blocks) + "\\n", encoding="utf-8")
 
 def upload_video(path):
     endpoint = os.environ.get("IMAGE_WORKER_URL", "").strip()
@@ -151,8 +168,12 @@ def main():
     intervals = extract_scene_intervals(source.read_text(encoding="utf-8"))
     scale = duration / 150.0
     scene_durations = [(end - start) * scale for start, end in intervals]
+    alignment_path = AUDIO_DIR / f"{source.stem}_alignment.json"
+    if not alignment_path.exists():
+        raise FileNotFoundError(f"ElevenLabs character timing data is missing: {alignment_path}")
+    alignment = json.loads(alignment_path.read_text(encoding="utf-8"))
     subtitles = OUTPUT_DIR / f"{source.stem}.srt"
-    write_subtitles(narration, duration, subtitles)
+    write_subtitles(narration, alignment, duration, subtitles)
     output = OUTPUT_DIR / f"BehindTheDarkSea_{source.stem}.mp4"
 
     command = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
@@ -166,13 +187,13 @@ def main():
             fade_out = f",fade=t=out:st={fade_start:.4f}:d=0.35"
         fade_in = ",fade=t=in:st=0:d=0.35" if i > 0 else ""
         filters.append(
-            f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,"
-            f"crop=1080:1920,setsar=1,fps=30,format=yuv420p{fade_in}{fade_out}[v{i}]"
+            f"[{i}:v]scale=1166:2074:force_original_aspect_ratio=increase,"
+            f"crop=1080:1920:(iw-1080)/2:(ih-1920)/2,setsar=1,fps=30,format=yuv420p{fade_in}{fade_out}[v{i}]"
         )
     filters.append("".join(f"[v{i}]" for i in range(7)) + "concat=n=7:v=1:a=0[base]")
     filters.append(
         f"[base]subtitles={subtitles.as_posix()}:"
-        "force_style='FontName=Noto Sans Arabic,FontSize=22,PrimaryColour=&H00FFFFFF,"
+        "force_style='FontName=Noto Naskh Arabic,FontSize=24,PrimaryColour=&H00FFFFFF,"
         "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=170'[vout]"
     )
     command += [
@@ -201,6 +222,8 @@ def main():
         "scene_intervals_source_seconds": [{"start": start, "end": end} for start, end in intervals],
         "scene_durations_audio_seconds": [round(value, 3) for value in scene_durations],
         "scene_transition": "0.35-second fade at story-scene boundaries",
+        "subtitle_timing": "ElevenLabs character-level alignment grouped into five-word captions",
+        "image_framing": "1080x1920 fill with 1.08x center crop to remove edge padding",
         "subtitles": str(subtitles),
         "video": str(output),
         "duration_seconds": round(final_duration, 2),
