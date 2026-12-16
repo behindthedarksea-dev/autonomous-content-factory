@@ -33,10 +33,10 @@ def extract_narration(markdown):
 
 
 def extract_scene_intervals(markdown):
-    lines = markdown.lstrip("\\ufeff").splitlines()
+    lines = markdown.lstrip("\ufeff").splitlines()
     intervals = []
     for line in lines:
-        match = re.match(r"^\\s*المشهد\\s*(\\d+)\\s*\\((\\d{2}):(\\d{2})-(\\d{2}):(\\d{2})\\)\\s*:", line)
+        match = re.match(r"^\s*المشهد\s*(\d+)\s*\((\d{2}):(\d{2})-(\d{2}):(\d{2})\)\s*:", line)
         if match:
             number, sh, sm, eh, em = map(int, match.groups())
             start = sh * 60 + sm
