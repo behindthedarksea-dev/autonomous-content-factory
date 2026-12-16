@@ -685,7 +685,14 @@ export default {
           const raw = await generatedResponse.text();
           if (raw.length > 18 * 1024 * 1024) throw new Error("Agnes response exceeded the 18 MB safety limit.");
           try { result = JSON.parse(raw) as typeof result; }
-          catch { throw new Error("Agnes returned an invalid JSON response."); }
+          catch {
+            const requestId = generatedResponse.headers.get("x-request-id") || generatedResponse.headers.get("request-id") || undefined;
+            const contentType = generatedResponse.headers.get("content-type") || "unknown";
+            const preview = raw.slice(0, 500).replace(/\\s+/g, " ");
+            const detail = `Agnes returned a non-JSON response (HTTP ${generatedResponse.status}; content-type=${contentType}; body_preview=${preview || "empty"}).`;
+            console.error("AGNES_NON_JSON_RESPONSE", JSON.stringify({ status: generatedResponse.status, requestId, contentType, bodyPreview: preview }));
+            throw new AgnesUpstreamError(detail, 502, requestId);
+          }
         } finally {
           clearTimeout(timeout);
         }
