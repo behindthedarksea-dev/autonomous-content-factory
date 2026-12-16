@@ -111,8 +111,8 @@ def write_subtitles(narration, alignment, duration, path):
         chunk = " ".join(item[0] for item in group)
         start_time = max(0.0, group[0][1])
         end_time = min(duration, group[-1][2])
-        blocks.append(f"{len(blocks) + 1}\\n{srt_timestamp(start_time)} --> {srt_timestamp(end_time)}\\n{chunk}")
-    path.write_text("\\n\\n".join(blocks) + "\\n", encoding="utf-8")
+        blocks.append(f"{len(blocks) + 1}\n{srt_timestamp(start_time)} --> {srt_timestamp(end_time)}\n{chunk}")
+    path.write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
 
 def upload_video(path):
     endpoint = os.environ.get("IMAGE_WORKER_URL", "").strip()
