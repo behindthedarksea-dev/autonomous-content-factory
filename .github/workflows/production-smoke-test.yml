@@ -1,0 +1,88 @@
+name: One-Time Production Video Test
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "production-trigger/START.txt"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: behind-dark-sea-one-time-production-test
+  cancel-in-progress: false
+
+jobs:
+  produce-one-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install production dependencies
+        run: pip install "google-genai>=2.3.0" "Pillow>=10.4.0"
+      - name: Check available audio balances before production
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          STABILITY_API_KEY: ${{ secrets.STABILITY_API_KEY }}
+          ELEVENLABS_MIN_REMAINING_CHARS: "1"
+          STABILITY_MIN_CREDITS: "8"
+        run: python preflight_audio.py
+      - name: Generate one content package
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python generate.py
+      - name: Validate content package
+        run: python verify_content.py
+      - name: Generate ten image prompts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python generate_image_prompts.py
+      - name: Generate ten images and upload them to Drive
+        timeout-minutes: 45
+        env:
+          IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+          IMAGE_API_KEY: ${{ secrets.IMAGE_API_KEY }}
+          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+        run: python generate_images.py
+      - name: Save generated content package
+        run: |
+          git config user.name "Content Factory Bot"
+          git config user.email "actions@github.com"
+          git add content/
+          if ! git diff --cached --quiet; then
+            git commit -m "Save one-time production test content"
+            git push
+          fi
+      - name: Install FFmpeg and Arabic subtitle fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+      - name: Generate Arabic voiceover
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_MODEL_ID: eleven_multilingual_v2
+        run: python elevenlabs_tts.py
+      - name: Assemble MP4 and upload to Google Drive
+        env:
+          IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+        run: python assemble_video.py
+      - name: Save finished video as GitHub artifact
+        if: ${{ hashFiles('video/*.mp4') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: behind-dark-sea-one-time-production-test
+          path: |
+            video/*.mp4
+            video/*.srt
+            video/*_manifest.json
+            audio/*.mp3
+          retention-days: 30
