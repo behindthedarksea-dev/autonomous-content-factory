@@ -62,11 +62,20 @@ class VideoAssemblyTests(unittest.TestCase):
     def test_writes_subtitles_covering_audio_duration(self):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory) / "captions.srt"
-            write_subtitles("واحد اثنان ثلاثة أربعة خمسة ستة سبعة", 12.0, target)
-            content = target.read_text(encoding="utf-8-sig")
+            narration = "واحد اثنان ثلاثة أربعة خمسة ستة سبعة"
+            alignment = {
+                "characters": list(narration),
+                "character_start_times_seconds": [i * 0.1 for i in range(len(narration))],
+                "character_end_times_seconds": [(i + 1) * 0.1 for i in range(len(narration))],
+            }
+            write_subtitles(narration, alignment, 12.0, target)
+            content = target.read_text(encoding="utf-8")
             self.assertIn("00:00:00,000 -->", content)
             self.assertIn("سبعة", content)
             self.assertTrue(content.strip().endswith("سبعة"))
+            self.assertIn("خمسة", content)
+            self.assertEqual(content.count("-->"), 2)
+            self.assertNotIn("\\ufeff", content)
 
 
 if __name__ == "__main__":
