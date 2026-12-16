@@ -91,6 +91,13 @@ def request_json(url, api_key, payload, timeout=240, max_attempts=6):
                 f"HTTP {error.code}; upstream_status={upstream_status}; "
                 f"request_id={request_id or 'unavailable'}; detail={detail}"
             )
+            # A malformed upstream response may mean Agnes accepted and billed the
+            # generation request but failed while returning its image. Retrying it
+            # automatically could create duplicate billable images, so stop here.
+            if "non-JSON response" in detail or "invalid JSON response" in detail:
+                message = diagnostic + " Automatic retry stopped to avoid a possible duplicate image charge."
+                print(f"IMAGE_SERVICE_NON_JSON_STOP: {message}", flush=True)
+                raise RuntimeError(message) from error
             if error.code not in retryable_statuses or attempt == max_attempts:
                 print(f"IMAGE_SERVICE_FAILURE: {diagnostic}", flush=True)
                 raise RuntimeError(diagnostic) from error
