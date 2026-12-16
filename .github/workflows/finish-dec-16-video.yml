@@ -88,6 +88,16 @@ jobs:
           ELEVENLABS_MODEL_ID: eleven_multilingual_v2
         run: python elevenlabs_tts.py
 
+      - name: Save generated voiceover immediately
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: behind-dark-sea-dec-16-voiceover
+          path: |
+            audio/*.mp3
+            audio/*_alignment.json
+          if-no-files-found: warn
+          retention-days: 30
       - name: Assemble exact 150-second vertical MP4 and upload to Google Drive
         env:
           IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
