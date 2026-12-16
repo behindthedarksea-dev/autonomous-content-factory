@@ -15,11 +15,18 @@ PROMPT_DIR = Path("content")
 OUTPUT_SIZE = (1024, 1792)
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
 STYLE_SUFFIX = (
-    "Vertical 9:16 composition. Behind The Dark Sea visual identity: "
-    "70% deep black shadows, 20% extremely dark navy ocean-blue tones, "
-    "8% gray fog, and only 2% dim white practical light. Netflix true-crime "
-    "documentary atmosphere, subtle film grain, photorealistic cinematic lighting. "
-    "No text, captions, logos, watermarks, borders, or UI."
+    "Vertical 9:16 composition. LOCKED Behind The Dark Sea color grade, mandatory: "
+    "approximately 70% near-black darkness and deep black shadows, 20% extremely "
+    "dark midnight navy ocean-blue, 8% desaturated charcoal-gray fog, and at most "
+    "2% very dim cold neutral-white practical light. Black and midnight navy must "
+    "be the only dominant colors; keep saturation very low and exposure dark. "
+    "Recolor any lamp or practical light to a tiny cold neutral-white glow. "
+    "Absolutely no yellow, amber, orange, warm tungsten, gold, red, green, cyan, "
+    "purple, bright blue, colorful accents, vivid colors, or bright daylight. "
+    "Apply this palette across the entire scene regardless of its location; do not "
+    "add literal ocean scenery unless the scene itself requires it. Netflix "
+    "true-crime documentary atmosphere, subtle film grain, photorealistic low-key "
+    "cinematic lighting. No text, captions, logos, watermarks, borders, or UI."
 )
 
 
