@@ -46,8 +46,8 @@ def extract_narration(markdown: str) -> str:
     if re.search(r"[0-9٠-٩۰-۹]", narration):
         raise ValueError("Narration still contains digits after removing scene timestamps; TTS was not started.")
     words = len(narration.split())
-    if not 160 <= words <= 220:
-        raise ValueError(f"Narration must contain 160-220 spoken words for a <=150-second Short; found {words}.")
+    if not 300 <= words <= 330:
+        raise ValueError(f"Narration must contain 300-330 spoken words for an exact 150-second Short; found {words}.")
     return narration
 
 
@@ -90,7 +90,7 @@ def main() -> None:
             "stability": 0.65,
             "similarity_boost": 0.78,
             "style": 0.0,
-            "speed": 1.05,
+            "speed": 0.95,
             "use_speaker_boost": True
         }
     }).encode("utf-8")
