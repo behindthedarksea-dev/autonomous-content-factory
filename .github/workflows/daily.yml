@@ -36,6 +36,17 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python generate_image_prompts.py
+      - name: Save generated content and scene prompts before image production
+        run: |
+          git config user.name "Content Factory Bot"
+          git config user.email "actions@github.com"
+          git add content/
+          if ! git diff --cached --quiet; then
+            git commit -m "Save content and scene prompts before image production"
+            git push
+          else
+            echo "No new content or prompts to save"
+          fi
       - name: Generate seven scene images and save them to Google Drive
         timeout-minutes: 45
         env:
@@ -45,17 +56,6 @@ jobs:
           RESUME_IMAGE_FILE_IDS: '{"1":"15W_ReDmNmFJHyKbAQVJHwi893SW7hhbM","2":"1MaHqeEtEhFC_0LjJM8osh743cCpO8h6j","3":"1yBJ2MIbumTaYfqZJHqAuAxwFcMRkXcVI"}'
           IMAGE_REQUEST_INTERVAL_SECONDS: "150"
         run: python generate_images.py
-      - name: Save generated content before audio production
-        run: |
-          git config user.name "Content Factory Bot"
-          git config user.email "actions@github.com"
-          git add content/
-          if ! git diff --cached --quiet; then
-            git commit -m "Save generated content package before audio production"
-            git push
-          else
-            echo "No new content to save"
-          fi
       - name: Install FFmpeg and Arabic subtitle fonts
         run: |
           sudo apt-get update
