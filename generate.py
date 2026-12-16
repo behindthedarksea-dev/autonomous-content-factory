@@ -77,6 +77,7 @@ for attempt in range(5):
             raise RuntimeError("Generated package is missing its narration section")
         narration = re.sub(r"^\(النص كاملًا\)\s*", "", narration_match.group(1).strip())
         narration = re.sub(r"[\(（]?\s*\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}\s*[\)）]?\s*", "", narration)
+        narration = narration.replace("يححصلك", "يحصل لك")
         narration_words = len(narration.split())
         if not 180 <= narration_words <= 220:
             raise RuntimeError(f"Narration must contain 180-220 spoken words; found {narration_words}")
