@@ -48,6 +48,7 @@ def extract_narration(markdown: str) -> str:
         narration,
     )
     narration = re.sub(r"\s+", " ", narration).strip()
+    narration = narration.replace("يححصلك", "يحصل لك")
     if len(narration) < 100:
         raise ValueError(f"Narration is unexpectedly short ({len(narration)} characters).")
     if re.search(r"[0-9٠-٩۰-۹]", narration):
