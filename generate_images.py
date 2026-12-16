@@ -55,7 +55,7 @@ def extract_prompts(markdown):
     return prompts
 
 
-def request_json(url, api_key, payload, timeout=240, max_attempts=4):
+def request_json(url, api_key, payload, timeout=240, max_attempts=6):
     body = json.dumps(payload).encode("utf-8")
     retryable_statuses = {408, 425, 429, 500, 502, 503, 504}
     for attempt in range(1, max_attempts + 1):
@@ -65,7 +65,7 @@ def request_json(url, api_key, payload, timeout=240, max_attempts=4):
             headers={
                 "Authorization": f"Bearer {api_key}",
                 "Content-Type": "application/json",
-                "User-Agent": "BehindTheDarkSea-ContentFactory/2.0",
+                "User-Agent": "BehindTheDarkSea-ContentFactory/2.1",
             },
             method="POST",
         )
@@ -76,19 +76,40 @@ def request_json(url, api_key, payload, timeout=240, max_attempts=4):
                 raise RuntimeError("Worker response exceeded the 24 MB safety limit.")
             return json.loads(raw.decode("utf-8"))
         except urllib.error.HTTPError as error:
+            raw_error = error.read(16_384).decode("utf-8", errors="replace")
+            detail = raw_error[:1200] if raw_error else "No response body."
+            request_id = error.headers.get("x-request-id") or error.headers.get("request-id")
+            upstream_status = None
+            try:
+                error_data = json.loads(raw_error)
+                detail = str(error_data.get("error") or error_data.get("message") or detail)[:1200]
+                upstream_status = error_data.get("upstream_status")
+                request_id = error_data.get("request_id") or request_id
+            except (json.JSONDecodeError, AttributeError):
+                pass
+            diagnostic = (
+                f"HTTP {error.code}; upstream_status={upstream_status}; "
+                f"request_id={request_id or 'unavailable'}; detail={detail}"
+            )
             if error.code not in retryable_statuses or attempt == max_attempts:
-                raise
-            delay = min(30, 3 * (2 ** (attempt - 1)))
+                print(f"IMAGE_SERVICE_FAILURE: {diagnostic}", flush=True)
+                raise RuntimeError(diagnostic) from error
+            retry_after = error.headers.get("Retry-After")
+            try:
+                delay = max(1, min(120, int(retry_after))) if retry_after else min(60, 5 * (2 ** (attempt - 1)))
+            except ValueError:
+                delay = min(60, 5 * (2 ** (attempt - 1)))
             print(
-                f"Temporary image-service HTTP {error.code}; "
+                f"Temporary image-service failure ({diagnostic}); "
                 f"retrying attempt {attempt + 1}/{max_attempts} in {delay}s...",
                 flush=True,
             )
             time.sleep(delay)
         except (urllib.error.URLError, TimeoutError) as error:
             if attempt == max_attempts:
+                print(f"IMAGE_SERVICE_NETWORK_FAILURE: {error}", flush=True)
                 raise
-            delay = min(30, 3 * (2 ** (attempt - 1)))
+            delay = min(60, 5 * (2 ** (attempt - 1)))
             print(
                 f"Temporary image-service network error ({error}); "
                 f"retrying attempt {attempt + 1}/{max_attempts} in {delay}s...",
