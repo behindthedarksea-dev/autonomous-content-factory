@@ -194,7 +194,7 @@ def main():
     filters.append(
         f"[base]subtitles={subtitles.as_posix()}:"
         "force_style='FontName=Noto Naskh Arabic,FontSize=24,PrimaryColour=&H00FFFFFF,"
-        "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=170'[vout]"
+        "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=90'[vout]"
     )
     command += [
         "-i", str(audio), "-filter_complex", ";".join(filters),
