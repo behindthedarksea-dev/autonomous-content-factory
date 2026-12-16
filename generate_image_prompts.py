@@ -38,7 +38,7 @@ def extract_scenes(markdown: str):
         match = re.match(r"^\s*المشهد\s*(\d+)\s*\(([^)]*)\)\s*:", line)
         if match:
             number = int(match.group(1))
-            if 1 <= number <= 10:
+            if 1 <= number <= 7:
                 starts.append((number, match.group(2).strip(), index))
     scenes = []
     for position, (number, timing, line_index) in enumerate(starts):
@@ -50,9 +50,9 @@ def extract_scenes(markdown: str):
         scenes.append((number, timing, body))
     scenes.sort(key=lambda item: item[0])
     numbers = [scene[0] for scene in scenes]
-    if numbers != list(range(1, 11)):
+    if numbers != list(range(1, 8)):
         raise RuntimeError(
-            f"Expected scenes 1-10 in {latest_content().name}; found {numbers}"
+            f"Expected scenes 1-7 in {latest_content().name}; found {numbers}"
         )
     return scenes
 
@@ -63,7 +63,7 @@ def build_prompt(scenes):
     )
     return f"""
 You are a senior cinematic still-image prompt designer for Leonardo AI.
-Turn the ten Arabic scene directions below into ten distinct, production-ready
+Turn the seven Arabic scene directions below into seven distinct, production-ready
 ENGLISH image prompts. Preserve each scene's meaning and sequence; do not invent
 new story events. Adapt any presenter/talking-head shot into anonymous cinematic
 imagery or a faceless silhouette because the channel creator never appears on camera.
@@ -73,13 +73,13 @@ imagery or a faceless silhouette because the channel creator never appears on ca
 For each scene:
 - Make the composition specific: subject, environment, camera framing, lighting,
   depth, textures, and emotional tone.
-- Make all ten images feel like one coherent film.
+- Make all seven images feel like one coherent film.
 - Do not ask the image model to render any text; screen captions will be added in editing.
 - Output exactly this format and nothing else:
 ## المشهد 1
 [one detailed English prompt, at least 60 words]
 ...
-## المشهد 10
+## المشهد 7
 [one detailed English prompt, at least 60 words]
 ## Negative prompt
 [one shared concise negative prompt]
@@ -99,8 +99,8 @@ def main():
     output = (result.output_text or "").strip()
     headings = list(re.finditer(r"(?m)^##\s*المشهد\s+(\d+)\s*$", output))
     numbers = [int(m.group(1)) for m in headings]
-    if numbers != list(range(1, 11)):
-        raise RuntimeError(f"Image prompt output must contain scenes 1-10 in order; got {numbers}")
+    if numbers != list(range(1, 8)):
+        raise RuntimeError(f"Image prompt output must contain scenes 1-7 in order; got {numbers}")
     for index, match in enumerate(headings):
         end = headings[index + 1].start() if index + 1 < len(headings) else output.find("## Negative prompt")
         if end < 0:
@@ -112,15 +112,15 @@ def main():
 
     destination = Path("content") / f"{source.stem}_image_prompts.md"
     document = (
-        "# Leonardo AI — 10 Image Prompts\n\n"
+        "# Leonardo AI — 7 Image Prompts\n\n"
         f"**Source content:** {source.as_posix()}\n"
         f"**Generated:** {datetime.now(timezone.utc).isoformat()}\n"
-        "**Format:** Vertical 9:16 — one image per scene\n\n"
+        "**Format:** Vertical 9:16 — 7 images, one per story scene\n\n"
         f"{output}\n"
     )
     destination.write_text(document, encoding="utf-8")
     print(f"IMAGE_PROMPTS_SUCCESS: {destination}")
-    print("IMAGE_PROMPT_COUNT: 10")
+    print("IMAGE_PROMPT_COUNT: 7")
     print(f"IMAGE_PROMPT_WORDS: {len(output.split())}")
 
 if __name__ == "__main__":
