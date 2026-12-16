@@ -36,8 +36,8 @@ def latest_prompt_file():
 def extract_prompts(markdown):
     matches = list(re.finditer(r"(?m)^##\s*المشهد\s+(\d+)\s*$", markdown))
     numbers = [int(m.group(1)) for m in matches]
-    if numbers != list(range(1, 11)):
-        raise RuntimeError(f"Expected image prompts 1-10 in order; found {numbers}")
+    if numbers != list(range(1, 8)):
+        raise RuntimeError(f"Expected image prompts 1-7 in order; found {numbers}")
     prompts = []
     for i, match in enumerate(matches):
         end = matches[i + 1].start() if i + 1 < len(matches) else markdown.find("## Negative prompt", match.end())
@@ -208,7 +208,7 @@ def main():
     prompts = extract_prompts(source.read_text(encoding="utf-8"))
     results = []
     for scene_number, prompt in enumerate(prompts, start=1):
-        print(f"Generating Agnes 2K image {scene_number}/10...")
+        print(f"Generating Agnes 2K image {scene_number}/7...")
         source_bytes = generate_source_image(endpoint, image_key, prompt, scene_number)
         final_bytes = finalize_png(source_bytes, scene_number)
         local_image_dir = Path("video_assets") / "images"
@@ -239,7 +239,7 @@ def main():
     }
     manifest_path = output_dir / "image_manifest.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"IMAGE_GENERATION_SUCCESS: {len(results)} finalized 1024x1792 images saved to Google Drive")
+    print(f"IMAGE_GENERATION_SUCCESS: {len(results)} finalized 1024x1792 images saved to Google Drive (seven scenes)")
     print(f"IMAGE_MANIFEST: {manifest_path}")
 
 
