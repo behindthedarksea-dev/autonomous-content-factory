@@ -21,39 +21,53 @@ jobs:
           python-version: "3.12"
       - name: Install image validation dependency
         run: pip install "Pillow>=10.4.0"
-      - name: Generate exactly one Agnes image
+      - name: Generate exactly one image directly from Agnes
         env:
-          IMAGE_API_KEY: ${{ secrets.IMAGE_API_KEY }}
-          WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
         run: |
           python - <<'PY'
           import base64, json, os, urllib.error, urllib.request
           from io import BytesIO
           from PIL import Image
 
-          key = os.environ.get("IMAGE_API_KEY", "")
+          key = os.environ.get("AGNES_API_KEY", "")
           if not key:
-              raise SystemExit("IMAGE_API_KEY secret is missing.")
-          payload = {"prompt": "A mysterious abandoned ship in the middle of a vast dark ocean at night, dense gray sea fog, a tiny distant dim white light, almost black shadows, very dark navy water, cinematic photorealistic true-crime documentary photography, subtle film grain, no people, no text, no logos. Vertical 9:16 composition."}
-          headers = {"User-Agent": "Mozilla/5.0 (compatible; BehindTheDarkSea-Agent/1.0)", "Accept": "application/json", "Authorization": "Bearer " + key, "Content-Type": "application/json"}
-          health = urllib.request.Request(os.environ["WORKER_URL"].rstrip("/") + "/health", headers={"User-Agent": headers["User-Agent"], "Accept": "text/plain"})
-          with urllib.request.urlopen(health, timeout=30) as health_response:
-              print("Cloudflare health check:", health_response.status, health_response.read(300).decode("utf-8", "replace"))
+              raise SystemExit("AGNES_API_KEY secret is missing; no image request was sent.")
+          payload = {
+              "model": "agnes-image-2.5-flash",
+              "prompt": "A mysterious abandoned ship in the middle of a vast dark ocean at night, dense gray sea fog, a tiny distant dim white light, almost black shadows, very dark navy water, cinematic photorealistic true-crime documentary photography, subtle film grain, no people, no text, no logos. Vertical 9:16 composition.",
+              "size": "2K",
+              "ratio": "9:16",
+              "return_base64": True,
+          }
           request = urllib.request.Request(
-              os.environ["WORKER_URL"].rstrip("/") + "/ai/generate-image-agnes-2k",
+              "https://apihub.agnes-ai.com/v1/images/generations",
               data=json.dumps(payload).encode(),
-              headers=headers,
+              headers={
+                  "User-Agent": "BehindTheDarkSea-Direct-Agnes-Test/1.0",
+                  "Accept": "application/json",
+                  "Authorization": "Bearer " + key,
+                  "Content-Type": "application/json",
+              },
               method="POST",
           )
           try:
-              with urllib.request.urlopen(request, timeout=240) as response:
-                  result = json.loads(response.read().decode("utf-8"))
+              with urllib.request.urlopen(request, timeout=300) as response:
+                  raw = response.read(24 * 1024 * 1024 + 1)
+                  if len(raw) > 24 * 1024 * 1024:
+                      raise SystemExit("Agnes response exceeded the 24 MB safety limit.")
+                  result = json.loads(raw.decode("utf-8"))
           except urllib.error.HTTPError as error:
-              detail = error.read().decode("utf-8", "replace")
-              raise SystemExit(f"Agnes test failed: HTTP {error.code}: {detail[:1500]}")
-          if not result.get("success") or not result.get("image"):
-              raise SystemExit("Agnes response did not contain a generated image: " + json.dumps(result)[:1500])
-          raw = base64.b64decode(result["image"], validate=True)
+              detail = error.read(3000).decode("utf-8", "replace")
+              retry_after = error.headers.get("Retry-After", "not provided")
+              request_id = error.headers.get("x-request-id") or error.headers.get("request-id") or "unavailable"
+              raise SystemExit(f"Direct Agnes test failed: HTTP {error.code}; Retry-After={retry_after}; request_id={request_id}; body={detail[:1200]}")
+          except json.JSONDecodeError:
+              raise SystemExit("Agnes returned invalid JSON; no automatic retry was attempted.")
+          image_data = (result.get("data") or [{}])[0].get("b64_json")
+          if not image_data:
+              raise SystemExit("Agnes response had no data[0].b64_json: " + json.dumps(result)[:1200])
+          raw = base64.b64decode(image_data, validate=True)
           if not raw or len(raw) > 20 * 1024 * 1024:
               raise SystemExit("Generated image is empty or exceeds 20 MB.")
           image = Image.open(BytesIO(raw))
@@ -67,8 +81,8 @@ jobs:
           with open("agnes-test-output/agnes-one-image-test.png", "wb") as f:
               f.write(raw)
           with open("agnes-test-output/result.txt", "w") as f:
-              f.write(f"SUCCESS\\nModel: {result.get('model')}\\nDimensions: {width}x{height}\\nFormat: {image.format}\\n")
-          print(f"AGNES_TEST_SUCCESS: one image generated and validated ({width}x{height}, {image.format}).")
+              f.write(f"SUCCESS\\nDirect Agnes API\\nModel: agnes-image-2.5-flash\\nDimensions: {width}x{height}\\nFormat: {image.format}\\n")
+          print(f"AGNES_DIRECT_TEST_SUCCESS: one image generated and validated ({width}x{height}, {image.format}).")
           PY
       - name: Upload the single test image
         if: ${{ success() }}
