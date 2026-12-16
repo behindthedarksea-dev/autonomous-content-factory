@@ -31,10 +31,14 @@ jobs:
           if not key:
               raise SystemExit("IMAGE_API_KEY secret is missing.")
           payload = {"prompt": "A mysterious abandoned ship in the middle of a vast dark ocean at night, dense gray sea fog, a tiny distant dim white light, almost black shadows, very dark navy water, cinematic photorealistic true-crime documentary photography, subtle film grain, no people, no text, no logos. Vertical 9:16 composition."}
+          headers = {"User-Agent": "Mozilla/5.0 (compatible; BehindTheDarkSea-Agent/1.0)", "Accept": "application/json", "Authorization": "Bearer " + key, "Content-Type": "application/json"}
+          health = urllib.request.Request(os.environ["WORKER_URL"].rstrip("/") + "/health", headers={"User-Agent": headers["User-Agent"], "Accept": "text/plain"})
+          with urllib.request.urlopen(health, timeout=30) as health_response:
+              print("Cloudflare health check:", health_response.status, health_response.read(300).decode("utf-8", "replace"))
           request = urllib.request.Request(
               os.environ["WORKER_URL"].rstrip("/") + "/ai/generate-image-agnes-2k",
               data=json.dumps(payload).encode(),
-              headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+              headers=headers,
               method="POST",
           )
           try:
