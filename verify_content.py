@@ -11,10 +11,17 @@ def main():
     with open(latest, encoding="utf-8") as f:
         content = f.read()
 
+    narration_match = re.search(r"النص الصوتي\s*:\s*(.*?)\n\s*المشاهد\s*:", content, flags=re.DOTALL)
+    narration = narration_match.group(1).strip() if narration_match else ""
+    narration = re.sub(r"^\(النص كاملًا\)\s*", "", narration)
+    narration = re.sub(r"[\(（]?\s*\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}\s*[\)）]?\s*", "", narration)
+    narration_words = len(narration.split())
     checks = {
         "Arabic content exists": sum(1 for char in content if 0x0600 <= ord(char) <= 0x06FF) >= 100,
-        "150-second target declared": "150 ثانية" in content,
+        "150-second maximum declared": "150 ثانية" in content,
         "voiceover section exists": "النص الصوتي:" in content,
+        "spoken narration is 160-220 words": 160 <= narration_words <= 220,
+        "spoken narration has no digits": not re.search(r"[0-9٠-٩۰-۹]", narration),
         "7-scene plan exists": len(re.findall(r"المشهد\s+\d+\s*\(", content)) >= 7,
         "engagement question exists": "سؤال التفاعل:" in content,
         "post description exists": "وصف المنشور:" in content,
