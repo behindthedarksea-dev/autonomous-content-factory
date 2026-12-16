@@ -98,7 +98,6 @@ def main() -> None:
     payload = json.dumps({
         "text": narration,
         "model_id": MODEL_ID,
-        "language_code": "ar",
         "apply_text_normalization": "on",
         "voice_settings": {
             "stability": 0.65,
