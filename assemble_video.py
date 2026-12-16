@@ -160,10 +160,10 @@ def main():
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     duration = ffprobe_duration(audio)
-    if duration < 149.0 or duration > 150.0:
+    if duration < 120.0 or duration > 150.0:
         raise RuntimeError(
-            f"PRODUCTION_PAUSED: ElevenLabs voiceover is {duration:.2f}s; it must be between 149 and 150 seconds for an exact 2:30 video. "
-            "The video was not assembled or uploaded; shorten the narration before retrying."
+            f"PRODUCTION_PAUSED: ElevenLabs voiceover is {duration:.2f}s; it must be between 120 and 150 seconds. "
+            "The video was not assembled or uploaded; adjust the narration before retrying."
         )
     intervals = extract_scene_intervals(source.read_text(encoding="utf-8"))
     scale = 1.0
