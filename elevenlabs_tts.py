@@ -69,6 +69,46 @@ def check_exact_quota(required_characters: int) -> None:
         )
 
 
+
+def save_temporary_drive_file(path: Path, mime_type: str) -> dict:
+    endpoint = os.environ.get("IMAGE_WORKER_URL", "").strip()
+    drive_key = os.environ.get("MCP_API_KEY", "").strip()
+    if not endpoint.startswith("https://") or not drive_key:
+        raise RuntimeError(
+            "TEMPORARY_ASSET_BACKUP_FAILED: Google Drive backup is required before video assembly; "
+            "IMAGE_WORKER_URL or MCP_API_KEY is missing."
+        )
+    data = path.read_bytes()
+    if not data or len(data) > 100 * 1024 * 1024:
+        raise RuntimeError(f"TEMPORARY_ASSET_BACKUP_FAILED: invalid file size for {path.name}.")
+    request = urllib.request.Request(
+        endpoint.rstrip("/") + "/drive/upload",
+        data=data,
+        headers={
+            "Authorization": "Bearer " + drive_key,
+            "Content-Type": mime_type,
+            "Content-Length": str(len(data)),
+            "X-File-Name": "TEMP_" + path.name,
+            "User-Agent": "BehindTheDarkSea-TTS-Backup/1.0",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=240) as response:
+            result = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as error:
+        detail = error.read(1200).decode("utf-8", errors="replace")
+        raise RuntimeError(
+            f"TEMPORARY_ASSET_BACKUP_FAILED: Google Drive rejected {path.name} "
+            f"(HTTP {error.code}): {detail}"
+        ) from error
+    if not result.get("uploaded") or not result.get("id"):
+        raise RuntimeError(f"TEMPORARY_ASSET_BACKUP_FAILED: Drive did not confirm {path.name}.")
+    drive_url = result.get("webViewLink") or f"https://drive.google.com/file/d/{result['id']}/view"
+    print(f"TEMPORARY_ASSET_SAVED_TO_DRIVE: {path.name} -> {drive_url}", flush=True)
+    return result
+
+
 def main() -> None:
     if not API_KEY or not VOICE_ID:
         raise RuntimeError("Add ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID as GitHub Actions secrets.")
@@ -120,8 +160,14 @@ def main() -> None:
     output.write_bytes(audio)
     alignment_path = output_dir / (source.stem + "_alignment.json")
     alignment_path.write_text(json.dumps(alignment, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"ELEVENLABS_TTS_SUCCESS: {output} ({len(audio)} bytes)")
-    print(f"ELEVENLABS_CHARACTER_ALIGNMENT_SUCCESS: {len(chars)} characters")
+    print(f"ELEVENLABS_TTS_SUCCESS: {output} ({len(audio)} bytes)", flush=True)
+    print(f"ELEVENLABS_CHARACTER_ALIGNMENT_SUCCESS: {len(chars)} characters", flush=True)
+    # Preserve every paid generation immediately, before any video assembly step.
+    audio_drive = save_temporary_drive_file(output, "audio/mpeg")
+    alignment_drive = save_temporary_drive_file(alignment_path, "application/json")
+    print("ELEVENLABS_ASSETS_BACKED_UP_TO_GOOGLE_DRIVE", flush=True)
+    print(f"VOICEOVER_DRIVE_URL: {audio_drive.get('webViewLink') or 'https://drive.google.com/file/d/' + audio_drive['id'] + '/view'}", flush=True)
+    print(f"ALIGNMENT_DRIVE_URL: {alignment_drive.get('webViewLink') or 'https://drive.google.com/file/d/' + alignment_drive['id'] + '/view'}", flush=True)
     print(f"NARRATION_SOURCE: {source}")
 
 
