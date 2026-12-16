@@ -72,11 +72,11 @@ for attempt in range(5):
             raise RuntimeError(f"Generated package is not sufficiently Arabic ({arabic_chars} Arabic characters)")
         if sorted(int(n) for n in scene_numbers) != list(range(1, 8)):
             raise RuntimeError(f"Generated package must contain exactly scenes 1-7; found {sorted(scene_numbers)}")
-        narration_match = re.search(r"النص الصوتي\\s*:\\s*(.*?)\\n\\s*المشاهد\\s*:", output, flags=re.DOTALL)
+        narration_match = re.search(r"النص الصوتي\s*:\s*(.*?)\n\s*المشاهد\s*:", output, flags=re.DOTALL)
         if not narration_match:
             raise RuntimeError("Generated package is missing its narration section")
-        narration = re.sub(r"^\\(النص كاملًا\\)\\s*", "", narration_match.group(1).strip())
-        narration = re.sub(r"[\\(（]?\\s*\\d{1,2}:\\d{2}\\s*[-–—]\\s*\\d{1,2}:\\d{2}\\s*[\\)）]?\\s*", "", narration)
+        narration = re.sub(r"^\(النص كاملًا\)\s*", "", narration_match.group(1).strip())
+        narration = re.sub(r"[\(（]?\s*\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}\s*[\)）]?\s*", "", narration)
         narration_words = len(narration.split())
         if not 180 <= narration_words <= 220:
             raise RuntimeError(f"Narration must contain 180-220 spoken words; found {narration_words}")
