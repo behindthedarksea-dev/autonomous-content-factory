@@ -7,8 +7,21 @@ from assemble_video import extract_narration, extract_scene_intervals, srt_times
 
 class VideoAssemblyTests(unittest.TestCase):
     def test_extracts_arabic_narration(self):
-        source = "# عنوان\nالنص الصوتي:\n(النص كاملًا)\nهذا اختبار طويل للنص الصوتي ويجب استخراجه بشكل صحيح من الحزمة، مع التأكد من أن الدالة تعيد كامل الفقرة كما هي دون حذف الكلمات أو تغيير ترتيبها، وهذا النص يتجاوز الحد الأدنى المطلوب للاختبار.\nالمشاهد:\nالمشهد 1"
-        self.assertIn("هذا اختبار طويل للنص الصوتي", extract_narration(source))
+        spoken = " ".join(["هذا اختبار للنص الصوتي ويجب استخراجه بشكل صحيح دون حذف الكلمات أو تغيير ترتيبها"] * 20)
+        source = "# عنوان\nالنص الصوتي:\n(النص كاملًا)\n" + spoken + "\nالمشاهد:\nالمشهد 1"
+        self.assertIn("هذا اختبار للنص الصوتي", extract_narration(source))
+
+    def test_removes_scene_timestamps_from_spoken_text(self):
+        spoken = " ".join(["كلمة اختبار واضحة للنص الصوتي"] * 45)
+        source = "النص الصوتي:\n(00:00 - 00:20) " + spoken + "\n(00:20 - 00:40) " + spoken + "\nالمشاهد:\nالمشهد 1"
+        result = extract_narration(source)
+        self.assertNotRegex(result, r"\d")
+        self.assertNotIn("00:00", result)
+
+    def test_rejects_narration_over_word_limit(self):
+        source = "النص الصوتي:\n" + " ".join(["كلمة"] * 230) + "\nالمشاهد:\nالمشهد 1"
+        with self.assertRaises(ValueError):
+            extract_narration(source)
 
     def test_rejects_missing_narration_section(self):
         with self.assertRaises(ValueError):
