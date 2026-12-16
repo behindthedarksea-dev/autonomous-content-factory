@@ -8,7 +8,7 @@ from assemble_video import extract_narration, srt_timestamp, write_subtitles
 class VideoAssemblyTests(unittest.TestCase):
     def test_extracts_arabic_narration(self):
         source = "# عنوان\nالنص الصوتي:\n(النص كاملًا)\nهذا اختبار طويل للنص الصوتي ويجب استخراجه بشكل صحيح من الحزمة، مع التأكد من أن الدالة تعيد كامل الفقرة كما هي دون حذف الكلمات أو تغيير ترتيبها، وهذا النص يتجاوز الحد الأدنى المطلوب للاختبار.\nالمشاهد:\nالمشهد 1"
-        self.assertIn("هذا اختبار للنص الصوتي", extract_narration(source))
+        self.assertIn("هذا اختبار طويل للنص الصوتي", extract_narration(source))
 
     def test_rejects_missing_narration_section(self):
         with self.assertRaises(ValueError):
