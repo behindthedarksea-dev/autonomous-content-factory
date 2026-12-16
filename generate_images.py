@@ -164,11 +164,34 @@ def upload_final_image(endpoint, api_key, image_bytes, scene_number):
         },
         method="POST",
     )
-    with urllib.request.urlopen(request, timeout=240) as response:
-        result = json.loads(response.read().decode("utf-8"))
-    if not result.get("uploaded") or not result.get("id"):
-        raise RuntimeError(f"Scene {scene_number}: Drive upload response was incomplete.")
-    return result
+    retryable_statuses = {408, 425, 429, 500, 502, 503, 504}
+    for attempt in range(1, 5):
+        try:
+            with urllib.request.urlopen(request, timeout=240) as response:
+                result = json.loads(response.read().decode("utf-8"))
+            if not result.get("uploaded") or not result.get("id"):
+                raise RuntimeError(f"Scene {scene_number}: Drive upload response was incomplete.")
+            return result
+        except urllib.error.HTTPError as error:
+            if error.code not in retryable_statuses or attempt == 4:
+                raise
+            delay = min(30, 3 * (2 ** (attempt - 1)))
+            print(
+                f"Temporary Drive upload HTTP {error.code} for scene {scene_number}; "
+                f"retrying attempt {attempt + 1}/4 in {delay}s...",
+                flush=True,
+            )
+            time.sleep(delay)
+        except (urllib.error.URLError, TimeoutError) as error:
+            if attempt == 4:
+                raise
+            delay = min(30, 3 * (2 ** (attempt - 1)))
+            print(
+                f"Temporary Drive upload network error for scene {scene_number} ({error}); "
+                f"retrying attempt {attempt + 1}/4 in {delay}s...",
+                flush=True,
+            )
+            time.sleep(delay)
 
 
 def main():
