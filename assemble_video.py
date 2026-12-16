@@ -202,7 +202,7 @@ def main():
         "scene_transition": "0.35-second fade at story-scene boundaries",
         "subtitles": str(subtitles),
         "video": str(output),
-        "duration_seconds": round(duration, 2),
+        "duration_seconds": round(final_duration, 2),
         "video_size_bytes": output.stat().st_size,
         "drive_file_id": drive["id"],
         "drive_url": drive.get("webViewLink") or f"https://drive.google.com/file/d/{drive['id']}/view",
