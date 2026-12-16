@@ -125,23 +125,63 @@ def request_json(url, api_key, payload, timeout=240, max_attempts=6):
             time.sleep(delay)
 
 
-def generate_source_image(endpoint, api_key, prompt, scene_number):
-    data = request_json(
-        endpoint.rstrip("/") + "/ai/generate-image-agnes-2k",
-        api_key,
-        {"prompt": prompt},
-        timeout=240,
+def generate_source_image(api_key, prompt, scene_number):
+    if not api_key:
+        raise RuntimeError("AGNES_API_KEY GitHub secret is missing.")
+    payload = {
+        "model": "agnes-image-2.5-flash",
+        "prompt": prompt,
+        "size": "2K",
+        "ratio": "9:16",
+        "return_base64": True,
+    }
+    request = urllib.request.Request(
+        "https://apihub.agnes-ai.com/v1/images/generations",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "BehindTheDarkSea-ContentFactory/3.0",
+        },
+        method="POST",
     )
-    if not data.get("success") or not data.get("image"):
-        raise RuntimeError(f"Scene {scene_number}: image generation failed: {data.get('error', 'incomplete response')}")
     try:
-        image_bytes = base64.b64decode(data["image"], validate=True)
+        with urllib.request.urlopen(request, timeout=300) as response:
+            raw = response.read(24 * 1024 * 1024 + 1)
+            if len(raw) > 24 * 1024 * 1024:
+                raise RuntimeError(f"Scene {scene_number}: Agnes response exceeded 24 MB.")
+            result = json.loads(raw.decode("utf-8"))
+    except urllib.error.HTTPError as error:
+        raw_error = error.read(4000).decode("utf-8", errors="replace")
+        retry_after = error.headers.get("Retry-After", "not provided")
+        request_id = error.headers.get("x-request-id") or error.headers.get("request-id") or "unavailable"
+        message = (
+            f"Scene {scene_number}: direct Agnes API returned HTTP {error.code}; "
+            f"Retry-After={retry_after}; request_id={request_id}; "
+            f"body={raw_error[:1200]!r}."
+        )
+        # Do not retry 1015/429 automatically: a rejected or malformed response
+        # may still correspond to a billed request, and repeated calls can worsen rate limits.
+        if error.code == 429 or "1015" in raw_error:
+            message += " Direct retry stopped to avoid further rate limiting or duplicate charges."
+        raise RuntimeError(message) from error
+    except (urllib.error.URLError, TimeoutError) as error:
+        raise RuntimeError(f"Scene {scene_number}: direct Agnes network error: {error}") from error
+    except json.JSONDecodeError as error:
+        raise RuntimeError(f"Scene {scene_number}: Agnes returned invalid JSON.") from error
+
+    image = (result.get("data") or [{}])[0].get("b64_json")
+    if not image:
+        detail = result.get("error") or result.get("message") or "response did not include data[0].b64_json"
+        raise RuntimeError(f"Scene {scene_number}: Agnes image generation failed: {str(detail)[:1000]}")
+    try:
+        image_bytes = base64.b64decode(image, validate=True)
     except (ValueError, TypeError) as error:
-        raise RuntimeError(f"Scene {scene_number}: invalid Base64 image response.") from error
+        raise RuntimeError(f"Scene {scene_number}: Agnes returned invalid Base64 image data.") from error
     if not image_bytes or len(image_bytes) > MAX_IMAGE_BYTES:
         raise RuntimeError(f"Scene {scene_number}: source image is empty or exceeds 20 MB.")
     return image_bytes
-
 
 def finalize_png(source_bytes, scene_number):
     try:
@@ -250,12 +290,12 @@ def download_existing_image(endpoint, api_key, file_id, scene_number):
 
 def main():
     endpoint = os.environ.get("IMAGE_WORKER_URL", "").strip()
-    image_key = os.environ.get("IMAGE_API_KEY", "").strip()
+    agnes_key = os.environ.get("AGNES_API_KEY", "").strip()
     drive_key = os.environ.get("MCP_API_KEY", "").strip()
     if not endpoint.startswith("https://"):
         raise RuntimeError("IMAGE_WORKER_URL must be the public HTTPS Cloudflare Worker URL.")
-    if not image_key:
-        raise RuntimeError("IMAGE_API_KEY GitHub secret is missing.")
+    if not agnes_key:
+        raise RuntimeError("AGNES_API_KEY GitHub secret is missing. Add the Agnes API key to GitHub Actions secrets.")
     if not drive_key:
         raise RuntimeError("MCP_API_KEY GitHub secret is missing. Add the same value used by the Cloudflare Worker.")
     source = latest_prompt_file()
@@ -297,7 +337,7 @@ def main():
                 time.sleep(wait)
         print(f"Generating Agnes 2K image {scene_number}/7...")
         last_generation_started = time.monotonic()
-        source_bytes = generate_source_image(endpoint, image_key, prompt, scene_number)
+        source_bytes = generate_source_image(agnes_key, prompt, scene_number)
         final_bytes = finalize_png(source_bytes, scene_number)
         local_image_dir = Path("video_assets") / "images"
         local_image_dir.mkdir(parents=True, exist_ok=True)
