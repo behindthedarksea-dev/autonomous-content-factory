@@ -7,7 +7,7 @@ from assemble_video import extract_narration, extract_scene_intervals, srt_times
 
 class VideoAssemblyTests(unittest.TestCase):
     def test_extracts_arabic_narration(self):
-        spoken = " ".join(["هذا اختبار للنص الصوتي ويجب استخراجه بشكل صحيح دون حذف الكلمات أو تغيير ترتيبها"] * 24)
+        spoken = " ".join(["هذا اختبار للنص الصوتي ويجب استخراجه بشكل صحيح دون حذف الكلمات أو تغيير ترتيبها"] * 23)
         source = "# عنوان\nالنص الصوتي:\n(النص كاملًا)\n" + spoken + "\nالمشاهد:\nالمشهد 1"
         self.assertIn("هذا اختبار للنص الصوتي", extract_narration(source))
 
