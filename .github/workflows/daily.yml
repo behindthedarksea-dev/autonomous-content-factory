@@ -32,11 +32,11 @@ jobs:
         run: python generate.py
       - name: Validate content package
         run: python verify_content.py
-      - name: Generate ten cinematic scene image prompts
+      - name: Generate seven cinematic story-scene image prompts
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python generate_image_prompts.py
-      - name: Generate ten scene images and save them to Google Drive
+      - name: Generate seven scene images and save them to Google Drive
         timeout-minutes: 45
         env:
           IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
