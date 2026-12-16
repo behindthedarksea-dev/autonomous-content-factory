@@ -25,9 +25,18 @@ def extract_narration(markdown):
     if not match:
         raise ValueError("Narration section was not found.")
     text = re.sub(r"^\(النص كاملًا\)\s*", "", match.group(1)).strip()
-    text = re.sub(r"\s+", " ", text)
+    text = re.sub(
+        r"[\(（]?\s*\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}\s*[\)）]?\s*",
+        "",
+        text,
+    )
+    text = re.sub(r"\s+", " ", text).strip()
     if len(text) < 100:
         raise ValueError("Narration is too short.")
+    if re.search(r"[0-9٠-٩۰-۹]", text):
+        raise ValueError("Narration contains digits; refusing to use timecodes/numerals as spoken text.")
+    if not 160 <= len(text.split()) <= 220:
+        raise ValueError(f"Narration must contain 160-220 words; found {len(text.split())}.")
     return text
 
 
