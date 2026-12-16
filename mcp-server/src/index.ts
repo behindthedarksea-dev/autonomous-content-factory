@@ -22,7 +22,7 @@ async function generateVerticalImage(apiKey: string, prompt: string): Promise<{ 
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: "agnes-image-2.1-flash",
+      model: "agnes-image-2.5-flash",
       prompt,
       size: "1024x1792",
       return_base64: true,
@@ -77,6 +77,13 @@ const OAUTH_REDIRECT_URI = "https://autonomous-content-factory.behindthedarksea.
 const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
 const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file";
+
+class AgnesUpstreamError extends Error {
+  constructor(message: string, readonly status: number, readonly requestId?: string) {
+    super(message);
+    this.name = "AgnesUpstreamError";
+  }
+}
 
 function jsonResponse(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
@@ -667,7 +674,7 @@ export default {
             method: "POST",
             headers: { Authorization: `Bearer ${env.AGNES_API_KEY}`, "Content-Type": "application/json" },
             body: JSON.stringify({
-              model: "agnes-image-2.1-flash",
+              model: "agnes-image-2.5-flash",
               prompt: input.prompt.trim(),
               size: "2K",
               ratio: "9:16",
@@ -682,12 +689,22 @@ export default {
         } finally {
           clearTimeout(timeout);
         }
-        if (!generatedResponse!.ok) throw new Error(result!.error?.message || result!.message || `Agnes image generation failed: HTTP ${generatedResponse!.status}`);
+        if (!generatedResponse!.ok) {
+          const requestId = generatedResponse!.headers.get("x-request-id") || generatedResponse!.headers.get("request-id") || undefined;
+          const detail = result!.error?.message || result!.message || `Agnes returned HTTP ${generatedResponse!.status}`;
+          console.error("AGNES_UPSTREAM_ERROR", JSON.stringify({ status: generatedResponse!.status, requestId, detail: detail.slice(0, 1200) }));
+          throw new AgnesUpstreamError(detail, generatedResponse!.status, requestId);
+        }
         const image = result!.data?.[0]?.b64_json;
         if (!image || image.length > 16_800_000) throw new Error("Agnes returned no image or the Base64 image exceeded the safety limit.");
-        return jsonResponse({ success: true, generated: true, model: "agnes-image-2.1-flash", requested_size: "2K", requested_ratio: "9:16", mimeType: "image/png", image });
+        return jsonResponse({ success: true, generated: true, model: "agnes-image-2.5-flash", requested_size: "2K", requested_ratio: "9:16", mimeType: "image/png", image });
       } catch (error) {
-        return jsonResponse({ error: error instanceof Error ? error.message : "Agnes 2K image generation failed." }, 502);
+        if (error instanceof AgnesUpstreamError) {
+          return jsonResponse({ error: error.message, upstream_status: error.status, request_id: error.requestId || null }, error.status);
+        }
+        const message = error instanceof Error ? error.message : "Agnes 2K image generation failed.";
+        console.error("AGNES_PROXY_ERROR", message);
+        return jsonResponse({ error: message, upstream_status: null }, 502);
       }
     }
 
