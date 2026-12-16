@@ -31,16 +31,16 @@ def api_json(url: str, method: str = "GET", payload: bytes | None = None):
 
 
 def extract_narration(markdown: str) -> str:
-    match = re.search(r"النص الصوتي\\s*:\\s*(.*?)\\n\\s*المشاهد\\s*:", markdown, flags=re.DOTALL)
+    match = re.search(r"النص الصوتي\s*:\s*(.*?)\n\s*المشاهد\s*:", markdown, flags=re.DOTALL)
     if not match:
         raise ValueError("Could not find narration between النص الصوتي and المشاهد.")
     narration = match.group(1).strip()
-    narration = re.sub(r"^\\(النص كاملًا\\)\\s*", "", narration)
+    narration = re.sub(r"^\(النص كاملًا\)\s*", "", narration)
     narration = re.sub(
-        r"[\\(（]?\\s*\\d{1,2}:\\d{2}\\s*[-–—]\\s*\\d{1,2}:\\d{2}\\s*[\\)）]?\\s*",
+        r"[\(（]?\s*\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}\s*[\)）]?\s*",
         "", narration,
     )
-    narration = re.sub(r"\\s+", " ", narration).strip().replace("يححصلك", "يحصل لك")
+    narration = re.sub(r"\s+", " ", narration).strip().replace("يححصلك", "يحصل لك")
     if len(narration) < 100:
         raise ValueError(f"Narration is unexpectedly short ({len(narration)} characters).")
     if re.search(r"[0-9٠-٩۰-۹]", narration):
@@ -119,7 +119,7 @@ def main() -> None:
     output = output_dir / (source.stem + ".mp3")
     output.write_bytes(audio)
     alignment_path = output_dir / (source.stem + "_alignment.json")
-    alignment_path.write_text(json.dumps(alignment, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    alignment_path.write_text(json.dumps(alignment, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"ELEVENLABS_TTS_SUCCESS: {output} ({len(audio)} bytes)")
     print(f"ELEVENLABS_CHARACTER_ALIGNMENT_SUCCESS: {len(chars)} characters")
     print(f"NARRATION_SOURCE: {source}")
