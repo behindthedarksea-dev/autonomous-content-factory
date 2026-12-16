@@ -41,8 +41,20 @@ def extract_narration(markdown: str) -> str:
         raise ValueError("Could not find narration between النص الصوتي and المشاهد.")
     narration = match.group(1).strip()
     narration = re.sub(r"^\(النص كاملًا\)\s*", "", narration)
+    # Remove accidental scene-time labels if the generator ever puts them in spoken text.
+    narration = re.sub(
+        r"[\(（]?\s*\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}\s*[\)）]?\s*",
+        "",
+        narration,
+    )
+    narration = re.sub(r"\s+", " ", narration).strip()
     if len(narration) < 100:
         raise ValueError(f"Narration is unexpectedly short ({len(narration)} characters).")
+    if re.search(r"[0-9٠-٩۰-۹]", narration):
+        raise ValueError("Narration still contains digits after removing scene timestamps; TTS was not started.")
+    words = len(narration.split())
+    if not 160 <= words <= 220:
+        raise ValueError(f"Narration must contain 160-220 spoken words for a <=150-second Short; found {words}.")
     return narration
 
 
