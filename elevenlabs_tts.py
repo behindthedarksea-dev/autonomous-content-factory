@@ -90,7 +90,7 @@ def main() -> None:
             "stability": 0.65,
             "similarity_boost": 0.78,
             "style": 0.0,
-            "speed": 0.95,
+            "speed": 1.0,
             "use_speaker_boost": True
         }
     }).encode("utf-8")
