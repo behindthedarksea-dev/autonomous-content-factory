@@ -222,6 +222,32 @@ def upload_final_image(endpoint, api_key, image_bytes, scene_number):
             time.sleep(delay)
 
 
+def download_existing_image(endpoint, api_key, file_id, scene_number):
+    url = endpoint.rstrip("/") + "/drive/download?file_id=" + quote(file_id, safe="")
+    request = urllib.request.Request(
+        url,
+        headers={"Authorization": f"Bearer {api_key}", "User-Agent": "BehindTheDarkSea-ContentFactory/2.2"},
+        method="GET",
+    )
+    with urllib.request.urlopen(request, timeout=240) as response:
+        data = response.read(MAX_IMAGE_BYTES + 1)
+    if not data or len(data) > MAX_IMAGE_BYTES:
+        raise RuntimeError(f"Scene {scene_number}: resumed Drive image is empty or exceeds 20 MB.")
+    # Validate dimensions and PNG format without re-encoding the already-finalized image.
+    from io import BytesIO
+    try:
+        with Image.open(BytesIO(data)) as image:
+            image.load()
+            if image.format != "PNG" or image.size != OUTPUT_SIZE:
+                raise RuntimeError(
+                    f"Scene {scene_number}: saved Drive image is {image.format} {image.size}; "
+                    f"expected PNG {OUTPUT_SIZE}."
+                )
+    except OSError as error:
+        raise RuntimeError(f"Scene {scene_number}: saved Drive image is corrupt.") from error
+    return data
+
+
 def main():
     endpoint = os.environ.get("IMAGE_WORKER_URL", "").strip()
     image_key = os.environ.get("IMAGE_API_KEY", "").strip()
@@ -235,8 +261,42 @@ def main():
     source = latest_prompt_file()
     prompts = extract_prompts(source.read_text(encoding="utf-8"))
     results = []
+    resume_ids = json.loads(os.environ.get("RESUME_IMAGE_FILE_IDS", "{}"))
+    if not isinstance(resume_ids, dict):
+        raise RuntimeError("RESUME_IMAGE_FILE_IDS must be a JSON object mapping scene numbers to Drive file IDs.")
+    interval = max(0, int(os.environ.get("IMAGE_REQUEST_INTERVAL_SECONDS", "150")))
+    last_generation_started = None
     for scene_number, prompt in enumerate(prompts, start=1):
+        print(f"Preparing Agnes 2K image {scene_number}/7...")
+        resumed_id = resume_ids.get(str(scene_number))
+        if resumed_id:
+            print(f"Resuming existing Drive image for scene {scene_number}; no Agnes generation request will be made.")
+            final_bytes = download_existing_image(endpoint, drive_key, str(resumed_id), scene_number)
+            local_image_dir = Path("video_assets") / "images"
+            local_image_dir.mkdir(parents=True, exist_ok=True)
+            local_image_path = local_image_dir / f"scene_{scene_number:02d}.png"
+            local_image_path.write_bytes(final_bytes)
+            results.append({
+                "scene": scene_number,
+                "name": f"BehindDarkSea_Scene{scene_number:02d}_resumed.png",
+                "file_id": str(resumed_id),
+                "mime_type": "image/png",
+                "size": len(final_bytes),
+                "width": OUTPUT_SIZE[0],
+                "height": OUTPUT_SIZE[1],
+                "drive_url": f"https://drive.google.com/file/d/{resumed_id}/view",
+                "resumed": True,
+            })
+            print(f"IMAGE_RESUMED scene={scene_number} drive_file_id={resumed_id}")
+            continue
+        if last_generation_started is not None and interval:
+            elapsed = time.monotonic() - last_generation_started
+            wait = max(0, interval - elapsed)
+            if wait:
+                print(f"IMAGE_RATE_LIMIT_GUARD: waiting {int(wait)} seconds before the next Agnes request.")
+                time.sleep(wait)
         print(f"Generating Agnes 2K image {scene_number}/7...")
+        last_generation_started = time.monotonic()
         source_bytes = generate_source_image(endpoint, image_key, prompt, scene_number)
         final_bytes = finalize_png(source_bytes, scene_number)
         local_image_dir = Path("video_assets") / "images"
