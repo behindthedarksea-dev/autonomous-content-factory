@@ -31,6 +31,28 @@ def extract_narration(markdown):
     return text
 
 
+
+def extract_scene_intervals(markdown):
+    lines = markdown.lstrip("\\ufeff").splitlines()
+    intervals = []
+    for line in lines:
+        match = re.match(r"^\\s*المشهد\\s*(\\d+)\\s*\\((\\d{2}):(\\d{2})-(\\d{2}):(\\d{2})\\)\\s*:", line)
+        if match:
+            number, sh, sm, eh, em = map(int, match.groups())
+            start = sh * 60 + sm
+            end = eh * 60 + em
+            intervals.append((number, start, end))
+    expected = list(range(1, 8))
+    if [item[0] for item in intervals] != expected:
+        raise RuntimeError(f"Expected seven timed story scenes 1-7; found {[item[0] for item in intervals]}")
+    if intervals[0][1] != 0 or intervals[-1][2] != 150:
+        raise RuntimeError("Seven scene timings must cover the full 00:00-02:30 story.")
+    for previous, current in zip(intervals, intervals[1:]):
+        if previous[2] != current[1]:
+            raise RuntimeError("Scene timings must be consecutive with no gaps or overlaps.")
+    return [(start, end) for _, start, end in intervals]
+
+
 def ffprobe_duration(path):
     result = subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration",
@@ -104,27 +126,35 @@ def main():
     audio = AUDIO_DIR / f"{source.stem}.mp3"
     if not audio.exists():
         raise FileNotFoundError(f"Voiceover is missing: {audio}")
-    images = [IMAGE_DIR / f"scene_{i:02d}.png" for i in range(1, 11)]
+    images = [IMAGE_DIR / f"scene_{i:02d}.png" for i in range(1, 8)]
     missing = [str(path) for path in images if not path.exists()]
     if missing:
         raise FileNotFoundError("Missing scene images: " + ", ".join(missing))
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     duration = ffprobe_duration(audio)
+    intervals = extract_scene_intervals(source.read_text(encoding="utf-8"))
+    scale = duration / 150.0
+    scene_durations = [(end - start) * scale for start, end in intervals]
     subtitles = OUTPUT_DIR / f"{source.stem}.srt"
     write_subtitles(narration, duration, subtitles)
     output = OUTPUT_DIR / f"BehindTheDarkSea_{source.stem}.mp4"
 
     command = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
-    for image in images:
-        command += ["-loop", "1", "-framerate", "30", "-t", f"{duration / 10:.4f}", "-i", str(image)]
+    for image, scene_duration in zip(images, scene_durations):
+        command += ["-loop", "1", "-framerate", "30", "-t", f"{scene_duration:.4f}", "-i", str(image)]
     filters = []
-    for i in range(10):
+    for i, scene_duration in enumerate(scene_durations):
+        fade_out = ""
+        if i < len(scene_durations) - 1:
+            fade_start = max(0.0, scene_duration - 0.35)
+            fade_out = f",fade=t=out:st={fade_start:.4f}:d=0.35"
+        fade_in = ",fade=t=in:st=0:d=0.35" if i > 0 else ""
         filters.append(
             f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,"
-            f"crop=1080:1920,setsar=1,fps=30,format=yuv420p[v{i}]"
+            f"crop=1080:1920,setsar=1,fps=30,format=yuv420p{fade_in}{fade_out}[v{i}]"
         )
-    filters.append("".join(f"[v{i}]" for i in range(10)) + "concat=n=10:v=1:a=0[base]")
+    filters.append("".join(f"[v{i}]" for i in range(7)) + "concat=n=7:v=1:a=0[base]")
     filters.append(
         f"[base]subtitles={subtitles.as_posix()}:"
         "force_style='FontName=Noto Sans Arabic,FontSize=22,PrimaryColour=&H00FFFFFF,"
@@ -132,7 +162,7 @@ def main():
     )
     command += [
         "-i", str(audio), "-filter_complex", ";".join(filters),
-        "-map", "[vout]", "-map", "10:a:0",
+        "-map", "[vout]", "-map", "7:a:0",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
         "-pix_fmt", "yuv420p", "-r", "30",
         "-c:a", "aac", "-b:a", "192k", "-shortest",
@@ -146,6 +176,9 @@ def main():
         "source_content": str(source),
         "voiceover": str(audio),
         "scene_images": [str(p) for p in images],
+        "scene_intervals_source_seconds": [{"start": start, "end": end} for start, end in intervals],
+        "scene_durations_audio_seconds": [round(value, 3) for value in scene_durations],
+        "scene_transition": "0.35-second fade at story-scene boundaries",
         "subtitles": str(subtitles),
         "video": str(output),
         "duration_seconds": round(duration, 2),
