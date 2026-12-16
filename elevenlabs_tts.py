@@ -97,10 +97,13 @@ def main() -> None:
     payload = json.dumps({
         "text": narration,
         "model_id": MODEL_ID,
+        "language_code": "ar",
+        "apply_text_normalization": "on",
         "voice_settings": {
-            "stability": 0.48,
+            "stability": 0.65,
             "similarity_boost": 0.78,
-            "style": 0.15,
+            "style": 0.0,
+            "speed": 1.05,
             "use_speaker_boost": True
         }
     }).encode("utf-8")
