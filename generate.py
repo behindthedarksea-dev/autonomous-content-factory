@@ -60,9 +60,10 @@ prompt = f"""
 """
 
 output = ""
+retry_prompt = prompt
 for attempt in range(5):
     try:
-        result = client.interactions.create(model="gemini-3.5-flash-lite", input=prompt)
+        result = client.interactions.create(model="gemini-3.5-flash-lite", input=retry_prompt)
         output = (result.output_text or "").strip()
         if len(output) < 1200:
             raise RuntimeError(f"Generated package too short ({len(output)} chars)")
@@ -89,6 +90,7 @@ for attempt in range(5):
         print(f"Generation attempt {attempt + 1} failed: {error}")
         if attempt == 4:
             raise
+        retry_prompt = prompt + f"\n\nتعليمات تصحيح إلزامية للمحاولة التالية: فشل التحقق السابق بسبب: {error}. أعد إنشاء الحزمة كاملة من البداية، ولا تكرر الخطأ. النص الصوتي يجب أن يكون بين 300 و330 كلمة فعلية. اكتب عناوين المشاهد السبعة كلّها حرفيًا، كل عنوان في سطر مستقل وبالترتيب: المشهد 1 (00:00-00:21): ثم المشهد 2 (00:21-00:43): ثم المشهد 3 (00:43-01:04): ثم المشهد 4 (01:04-01:26): ثم المشهد 5 (01:26-01:47): ثم المشهد 6 (01:47-02:09): ثم المشهد 7 (02:09-02:30):. لا تحذف أي مشهد ولا تدمج مشهدين. راجع عدد الكلمات وعناوين المشاهد بنفسك قبل إخراج الإجابة.\n")
         time.sleep(4 * (2 ** attempt))
 
 os.makedirs("content", exist_ok=True)
