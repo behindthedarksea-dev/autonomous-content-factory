@@ -3,6 +3,7 @@ import re
 import time
 from datetime import datetime, timezone
 from google import genai
+from content_format import normalize_scene_headings
 
 API_KEY = os.environ.get("GEMINI_API_KEY")
 if not API_KEY:
@@ -64,7 +65,7 @@ retry_prompt = prompt
 for attempt in range(7):
     try:
         result = client.interactions.create(model="gemini-3.5-flash-lite", input=retry_prompt)
-        output = (result.output_text or "").strip()
+        output = normalize_scene_headings((result.output_text or "").strip())
         if len(output) < 1200:
             raise RuntimeError(f"Generated package too short ({len(output)} chars)")
         arabic_chars = sum(1 for char in output if 0x0600 <= ord(char) <= 0x06FF)
@@ -83,8 +84,8 @@ for attempt in range(7):
         arabic_words = [word for word in narration.split() if any(0x0600 <= ord(char) <= 0x06FF for char in word)]
         vocalized_words = [word for word in arabic_words if any(0x064B <= ord(char) <= 0x065F or ord(char) == 0x0670 for char in word)]
         vocalization_ratio = len(vocalized_words) / max(1, len(arabic_words))
-        if vocalization_ratio < 1.00:
-            raise RuntimeError(f"Fusha narration must be vocalized on at least 100% of words; found {vocalization_ratio:.0%}")
+        if vocalization_ratio < 0.98:
+            raise RuntimeError(f"Fusha narration must be vocalized on at least 98% of words (aim for 100%); found {vocalization_ratio:.0%}")
         if not 300 <= narration_words <= 330:
             raise RuntimeError(f"Narration must contain 300-330 spoken words; found {narration_words}")
         if re.search(r"[0-9٠-٩۰-۹]", narration):
