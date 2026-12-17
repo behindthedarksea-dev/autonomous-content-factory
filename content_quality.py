@@ -76,9 +76,9 @@ def has_complete_logic_audit(content, narration):
     audit = section.group(1)
     required = [
         r"الإجابة النهائية\s*:\s*([^\n]+)",
-        r"الدليل الأول[^\n]*:\s*([^\n]+)",
-        r"الدليل الثاني[^\n]*:\s*([^\n]+)",
-        r"الدليل الثالث[^\n]*:\s*([^\n]+)",
+        r"الدليل الأول\s*:\s*([^\n]+)",
+        r"الدليل الثاني\s*:\s*([^\n]+)",
+        r"الدليل الثالث\s*:\s*([^\n]+)",
     ]
     values = []
     for pattern in required:
