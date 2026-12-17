@@ -28,7 +28,7 @@ jobs:
         run: pip install "Pillow>=10.4.0"
       - name: Validate prepared image prompts
         run: python generate_image_prompts.py
-      - name: Generate exactly one image (may incur Agnes usage)
+      - name: Generate exactly one 1K image (may incur Agnes usage)
         env:
           IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
