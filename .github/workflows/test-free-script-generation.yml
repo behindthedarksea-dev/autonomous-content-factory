@@ -1,10 +1,10 @@
-name: Test Free Script Generation
+name: Test ChatGPT-Prepared Script
 
 on:
   workflow_dispatch:
     inputs:
-      confirm_free_tier:
-        description: "Confirm the Gemini API project is on Free Tier with no billing account attached"
+      confirm_prepared_story:
+        description: "Confirm that a ChatGPT-authored story and its seven image prompts have been saved in content/"
         required: true
         type: boolean
         default: false
@@ -24,17 +24,15 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install text-generation dependency
-        run: pip install "google-genai>=2.3.0"
       - name: Run offline story-quality unit tests
         run: python -m unittest discover -s tests -p 'test_story_quality.py' -v
-      - name: Generate script package only (no images, voice, or video)
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Load ChatGPT-prepared script only (no images, voice, or video)
         run: python generate.py
-      - name: Validate generated script
+      - name: Validate prepared script
         run: python verify_content.py
-      - name: Preserve generated script as a workflow artifact
+      - name: Validate seven prepared image prompts
+        run: python generate_image_prompts.py
+      - name: Preserve prepared script and prompts as workflow artifacts
         uses: actions/upload-artifact@v4
         with:
           name: free-script-generation-test
