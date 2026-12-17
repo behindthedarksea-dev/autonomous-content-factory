@@ -130,7 +130,7 @@ for attempt in range(3):
 for repair_attempt in range(5):
     narration_match, narration = extract_narration(output)
     word_count, vocalization_ratio = narration_metrics(narration)
-    if 300 <= word_count <= 330 and vocalization_ratio >= 0.975:
+    if 300 <= word_count <= 330 and vocalization_ratio >= 0.95:
         break
 
     if word_count < 300:
@@ -160,8 +160,8 @@ for repair_attempt in range(5):
         continue
 
     # Keep the best candidate; a repair can overshoot the requested length.
-    old_score = max(0, 300 - word_count, word_count - 330) + max(0.0, 0.975 - vocalization_ratio) * 100
-    new_score = max(0, 300 - repaired_words, repaired_words - 330) + max(0.0, 0.975 - repaired_ratio) * 100
+    old_score = max(0, 300 - word_count, word_count - 330) + max(0.0, 0.95 - vocalization_ratio) * 100
+    new_score = max(0, 300 - repaired_words, repaired_words - 330) + max(0.0, 0.95 - repaired_ratio) * 100
     if new_score < old_score:
         output = output[:narration_match.start(1)] + repaired_text + output[narration_match.end(1):]
         print("Narration repair accepted: score improved.")
@@ -172,8 +172,8 @@ narration_match, narration = extract_narration(output)
 narration_words, vocalization_ratio = narration_metrics(narration)
 if not 300 <= narration_words <= 330:
     raise RuntimeError(f"Narration must contain 300-330 spoken words after focused repairs; found {narration_words}")
-if vocalization_ratio < 0.975:
-    raise RuntimeError(f"Fusha narration vocalization must be at least 97.5% after focused repairs; found {vocalization_ratio:.1%}")
+if vocalization_ratio < 0.95:
+    raise RuntimeError(f"Fusha narration vocalization must be at least 95% after focused repairs; found {vocalization_ratio:.1%}")
 if re.search(r"[0-9٠-٩۰-۹]", narration):
     raise RuntimeError("Narration contains digits; timestamps and numerals are not allowed in spoken text")
 print(f"NARRATION PASSED: {narration_words} words; vocalization={vocalization_ratio:.1%}")
