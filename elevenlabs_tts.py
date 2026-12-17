@@ -51,8 +51,13 @@ def extract_narration(markdown: str) -> str:
     return narration
 
 
-def check_exact_quota(required_characters: int) -> None:
-    data = api_json("https://api.elevenlabs.io/v1/user/subscription")
+def check_exact_quota(required_characters: int, api_key: str) -> int:
+    request = urllib.request.Request("https://api.elevenlabs.io/v1/user/subscription", headers={"xi-api-key": api_key, "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=90) as response:
+            data = json.loads(response.read().decode("utf-8"))
+    except Exception as exc:
+        raise RuntimeError(f"Subscription check failed: {exc}") from exc
     if not isinstance(data, dict):
         raise RuntimeError("ElevenLabs returned an invalid subscription response; TTS was not started.")
     try:
@@ -63,10 +68,8 @@ def check_exact_quota(required_characters: int) -> None:
     remaining = max(0, limit - used)
     print(f"ELEVENLABS_EXACT_QUOTA_CHECK: narration={required_characters} characters; remaining={remaining}; limit={limit}; status={data.get('status')}")
     if remaining < required_characters:
-        raise RuntimeError(
-            f"PRODUCTION_PAUSED: narration needs {required_characters} ElevenLabs characters, "
-            f"but only {remaining} remain. TTS was not started and no voice credits were consumed."
-        )
+        raise RuntimeError(f"Insufficient balance: {remaining} characters remain; {required_characters} required.")
+    return remaining
 
 
 
@@ -110,8 +113,16 @@ def save_temporary_drive_file(path: Path, mime_type: str) -> dict:
 
 
 def main() -> None:
-    if not API_KEY or not VOICE_ID:
-        raise RuntimeError("Add ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID as GitHub Actions secrets.")
+    global API_KEY, VOICE_ID
+    accounts = []
+    for index in range(1, 7):
+        suffix = "" if index == 1 else f"_{index}"
+        key = os.environ.get("ELEVENLABS_API_KEY" + suffix, "").strip()
+        voice = os.environ.get("ELEVENLABS_VOICE_ID" + suffix, "").strip() or os.environ.get("ELEVENLABS_VOICE_ID", "").strip()
+        if key:
+            accounts.append((index, key, voice))
+    if not accounts:
+        raise RuntimeError("Add at least ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID as GitHub Actions secrets.")
     today = datetime.now(timezone.utc)
     source = Path("content") / today.strftime("%Y-%m-%d.md")
     if not source.exists():
@@ -120,7 +131,21 @@ def main() -> None:
             raise FileNotFoundError("No generated content markdown file was found.")
         source = candidates[-1]
     narration = extract_narration(source.read_text(encoding="utf-8"))
-    check_exact_quota(len(narration))
+    selected = None
+    for index, key, voice in accounts:
+        if not voice:
+            print(f"ELEVENLABS_ACCOUNT_{index}: skipped; no voice ID configured.")
+            continue
+        try:
+            remaining = check_exact_quota(len(narration), key)
+            selected = (index, key, voice, remaining)
+            break
+        except Exception as exc:
+            print(f"ELEVENLABS_ACCOUNT_{index}_UNAVAILABLE: {exc}")
+    if selected is None:
+        raise RuntimeError(f"PRODUCTION_PAUSED: none of the {len(accounts)} configured ElevenLabs accounts has a verified sufficient balance. No TTS generation was started.")
+    account_number, API_KEY, VOICE_ID, remaining = selected
+    print(f"ELEVENLABS_SELECTED_ACCOUNT: {account_number}; remaining_before_generation={remaining}", flush=True)
 
     payload = json.dumps({
         "text": narration,
