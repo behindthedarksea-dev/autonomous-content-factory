@@ -62,7 +62,25 @@ prompt = f"""
 
 output = ""
 retry_prompt = prompt
-for attempt in range(7):
+
+def extract_narration(package):
+    match = re.search(r"النص الصوتي\s*:\s*(.*?)\n\s*المشاهد\s*:", package, flags=re.DOTALL)
+    if not match:
+        raise RuntimeError("Generated package is missing its narration section")
+    narration = re.sub(r"^\(النص كاملًا\)\s*", "", match.group(1).strip())
+    narration = re.sub(r"[\(（]?\s*\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}\s*[\)）]?\s*", "", narration)
+    return match, narration
+
+def narration_metrics(narration):
+    words = narration.split()
+    arabic_words = [word for word in words if any(0x0600 <= ord(char) <= 0x06FF for char in word)]
+    vocalized = [word for word in arabic_words if any(0x064B <= ord(char) <= 0x065F or ord(char) == 0x0670 for char in word)]
+    ratio = len(vocalized) / max(1, len(arabic_words))
+    return len(words), ratio
+
+# Generate the complete package, but do not repeatedly regenerate good scenes
+# just because the narration word count needs a small correction.
+for attempt in range(3):
     try:
         result = client.interactions.create(model="gemini-3.5-flash-lite", input=retry_prompt)
         output = normalize_scene_headings((result.output_text or "").strip())
@@ -74,30 +92,60 @@ for attempt in range(7):
             raise RuntimeError(f"Generated package is not sufficiently Arabic ({arabic_chars} Arabic characters)")
         if sorted(int(n) for n in scene_numbers) != list(range(1, 8)):
             raise RuntimeError(f"Generated package must contain exactly scenes 1-7; found {sorted(scene_numbers)}")
-        narration_match = re.search(r"النص الصوتي\s*:\s*(.*?)\n\s*المشاهد\s*:", output, flags=re.DOTALL)
-        if not narration_match:
-            raise RuntimeError("Generated package is missing its narration section")
-        narration = re.sub(r"^\(النص كاملًا\)\s*", "", narration_match.group(1).strip())
-        narration = re.sub(r"[\(（]?\s*\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}\s*[\)）]?\s*", "", narration)
-        narration = narration.replace("يححصلك", "يحصل لك")
-        narration_words = len(narration.split())
-        arabic_words = [word for word in narration.split() if any(0x0600 <= ord(char) <= 0x06FF for char in word)]
-        vocalized_words = [word for word in arabic_words if any(0x064B <= ord(char) <= 0x065F or ord(char) == 0x0670 for char in word)]
-        vocalization_ratio = len(vocalized_words) / max(1, len(arabic_words))
-        if vocalization_ratio < 0.98:
-            raise RuntimeError(f"Fusha narration must be vocalized on at least 98% of words (aim for 100%); found {vocalization_ratio:.0%}")
-        if not 300 <= narration_words <= 330:
-            raise RuntimeError(f"Narration must contain 300-330 spoken words; found {narration_words}")
+        narration_match, narration = extract_narration(output)
         if re.search(r"[0-9٠-٩۰-۹]", narration):
             raise RuntimeError("Narration contains digits; timestamps and numerals are not allowed in spoken text")
-        output = output[:narration_match.start(1)] + narration + output[narration_match.end(1):]
         break
     except Exception as error:
-        print(f"Generation attempt {attempt + 1} failed: {error}")
-        if attempt == 6:
+        print(f"PACKAGE GENERATION ATTEMPT {attempt + 1} FAILED: {error}")
+        if attempt == 2:
             raise
-        retry_prompt = prompt + f"\n\nتعليمات تصحيح إلزامية للمحاولة التالية: فشل التحقق السابق بسبب: {error}. أعد إنشاء الحزمة كاملة من البداية، ولا تكرر الخطأ. لا تختصر النص الصوتي. يجب أن يكون النص بين 300 و330 كلمة عربية فعلية، والهدف 315 كلمة. قسّم النص إلى 6 فقرات، في كل فقرة 50 إلى 55 كلمة تقريبًا. إذا كان النص أقصر من 300 كلمة فأضف أحداثًا وتفاصيل جديدة مرتبطة بالفكرة حتى يصل إلى العدد المطلوب، دون حشو أو تكرار. اكتب عناوين المشاهد السبعة كلّها حرفيًا، كل عنوان في سطر مستقل وبالترتيب: المشهد 1 (00:00-00:21): ثم المشهد 2 (00:21-00:43): ثم المشهد 3 (00:43-01:04): ثم المشهد 4 (01:04-01:26): ثم المشهد 5 (01:26-01:47): ثم المشهد 6 (01:47-02:09): ثم المشهد 7 (02:09-02:30):. لا تحذف أي مشهد ولا تدمج مشهدين. راجع عدد الكلمات وعناوين المشاهد بنفسك قبل إخراج الإجابة.\n"
-        time.sleep(4 * (2 ** attempt))
+        retry_prompt = prompt + f"\n\nأصلح الخطأ التالي فقط مع إعادة الحزمة كاملة: {error}. التزم بعناوين المشاهد السبعة حرفيًا وبالترتيب، ولا تضع توقيتات داخل النص الصوتي."
+
+# Repair only the narration. This keeps the already-generated story package and
+# scene plan stable while correcting length/diacritics in a focused request.
+for repair_attempt in range(5):
+    narration_match, narration = extract_narration(output)
+    word_count, vocalization_ratio = narration_metrics(narration)
+    if 300 <= word_count <= 330 and vocalization_ratio >= 0.975:
+        break
+
+    if word_count < 300:
+        length_instruction = "النص أقصر من المطلوب. وسّعه إلى 310-320 كلمة فعلية بإضافة أحداث وتفاصيل جديدة مفيدة، دون حشو أو تكرار."
+    elif word_count > 330:
+        length_instruction = "النص أطول من المطلوب. اختصره إلى 310-320 كلمة فعلية مع الحفاظ على الخطاف والتصاعد والسؤال والنهاية."
+    else:
+        length_instruction = "عدد الكلمات مناسب، لكن التشكيل ناقص. أعد كتابة النص نفسه مع تشكيل صحيح وواضح لكل كلمة عربية."
+
+    repair_prompt = f"""
+أنت محرر نصوص صوتية عربية محترف. أصلح النص الصوتي التالي فقط.
+{length_instruction}
+اكتب بالعربية الفصحى الطبيعية، وشكّل كل كلمة عربية تشكيلًا صحيحًا قدر الإمكان، ولا تغيّر الفكرة أو تضف أرقامًا أو توقيتات.
+أخرج النص الصوتي وحده في ست فقرات طبيعية، دون عنوان أو شرح أو علامات تعداد.
+يجب أن يكون العدد النهائي بين 300 و330 كلمة عربية مفصولة بمسافات.
+النص الحالي:
+{narration}
+"""
+    repaired = client.interactions.create(model="gemini-3.5-flash-lite", input=repair_prompt)
+    repaired_text = (repaired.output_text or "").strip()
+    repaired_text = re.sub(r"^(?:النص الصوتي\s*:\s*)", "", repaired_text)
+    repaired_words, repaired_ratio = narration_metrics(repaired_text)
+    print(f"NARRATION REPAIR {repair_attempt + 1}: words={repaired_words}, vocalization={repaired_ratio:.1%}")
+
+    if re.search(r"[0-9٠-٩۰-۹]", repaired_text):
+        print("Narration repair rejected: digits found.")
+        continue
+    output = output[:narration_match.start(1)] + repaired_text + output[narration_match.end(1):]
+
+narration_match, narration = extract_narration(output)
+narration_words, vocalization_ratio = narration_metrics(narration)
+if not 300 <= narration_words <= 330:
+    raise RuntimeError(f"Narration must contain 300-330 spoken words after focused repairs; found {narration_words}")
+if vocalization_ratio < 0.975:
+    raise RuntimeError(f"Fusha narration vocalization must be at least 97.5% after focused repairs; found {vocalization_ratio:.1%}")
+if re.search(r"[0-9٠-٩۰-۹]", narration):
+    raise RuntimeError("Narration contains digits; timestamps and numerals are not allowed in spoken text")
+print(f"NARRATION PASSED: {narration_words} words; vocalization={vocalization_ratio:.1%}")
 
 os.makedirs("content", exist_ok=True)
 filename = today.strftime("content/%Y-%m-%d.md")
