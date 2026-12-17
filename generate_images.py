@@ -15,17 +15,22 @@ PROMPT_DIR = Path("content")
 OUTPUT_SIZE = (1024, 1792)
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
 STYLE_SUFFIX = (
-    "Vertical 9:16 composition. LOCKED Behind The Dark Sea color grade, mandatory: "
-    "approximately 70% near-black darkness and deep black shadows, 20% extremely "
-    "dark midnight navy ocean-blue, 8% desaturated charcoal-gray fog, and at most "
-    "2% very dim cold neutral-white practical light. Black and midnight navy must "
-    "be the only dominant colors; keep saturation very low and exposure dark. "
-    "Recolor any lamp or practical light to a tiny cold neutral-white glow. "
-    "Absolutely no yellow, amber, orange, warm tungsten, gold, red, green, cyan, "
-    "purple, bright blue, colorful accents, vivid colors, or bright daylight. "
-    "Apply this palette across the entire scene regardless of its location; do not "
-    "add literal ocean scenery unless the scene itself requires it. Netflix "
-    "true-crime documentary atmosphere, subtle film grain, photorealistic low-key "
+    "Vertical 9:16 composition. LOCKED Behind The Dark Sea visual identity. "
+    "The palette proportions are mandatory in every single scene: about 70% near-black "
+    "blackness and deep black shadows; about 20% clearly visible, extremely dark midnight "
+    "navy-blue ocean water; about 8% desaturated charcoal-gray sea mist or atmospheric fog; "
+    "and no more than 2% very dim cold neutral-white light from the moon, a distant ship "
+    "spotlight, or a tiny practical source. The midnight navy ocean-blue must be unmistakably "
+    "visible as actual water with subtle waves, reflections, or a dark sea horizon, not merely "
+    "a vague blue color grade and never replaced by gray. Keep a visible dark-ocean element "
+    "in every scene; when the main action happens indoors or on land, integrate the sea as a "
+    "dark window view, distant horizon, wet-surface reflection, or atmospheric background "
+    "without changing the scene's main subject. Preserve the 70/20/8/2 balance; do not make "
+    "the image monochrome, grayscale, or black-and-white. Black and midnight navy must remain "
+    "the dominant colors, with low saturation and dark exposure. Use only tiny cold neutral-white "
+    "light; gray is limited to the fog. Absolutely no yellow, amber, orange, warm tungsten, gold, "
+    "red, green, cyan, purple, bright blue, colorful accents, vivid colors, or bright daylight. "
+    "Netflix true-crime documentary atmosphere, subtle film grain, photorealistic low-key "
     "cinematic lighting. No text, captions, logos, watermarks, borders, or UI."
 )
 
