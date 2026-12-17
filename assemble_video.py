@@ -193,8 +193,8 @@ def main():
             fade_out = f",fade=t=out:st={fade_start:.4f}:d=0.35"
         fade_in = ",fade=t=in:st=0:d=0.35" if i > 0 else ""
         filters.append(
-            f"[{i}:v]scale=1458:3240:force_original_aspect_ratio=increase,"
-            f"crop=1080:2400:(iw-1080)/2:(ih-2400)/2,setsar=1,fps=30,format=yuv420p{fade_in}{fade_out}[v{i}]"
+            f"[{i}:v]scale=1166:2074:force_original_aspect_ratio=increase,"
+            f"crop=1080:1920:(iw-1080)/2:(ih-1920)/2,setsar=1,fps=30,format=yuv420p{fade_in}{fade_out}[v{i}]"
         )
     filters.append("".join(f"[v{i}]" for i in range(7)) + "concat=n=7:v=1:a=0[base]")
     filters.append(
@@ -206,7 +206,7 @@ def main():
         "-i", str(audio), "-filter_complex", ";".join(filters),
         "-map", "[vout]", "-map", "7:a:0",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-        "-pix_fmt", "yuv420p", "-r", "30", "-s", "1080x2400",
+        "-pix_fmt", "yuv420p", "-r", "30", "-s", "1080x1920",
         "-c:a", "aac", "-b:a", "192k", "-af", "apad=pad_dur=1", "-t", "150",
         "-movflags", "+faststart", str(output),
     ]
@@ -229,7 +229,7 @@ def main():
         "scene_durations_audio_seconds": [round(value, 3) for value in scene_durations],
         "scene_transition": "0.35-second fade at story-scene boundaries",
         "subtitle_timing": "ElevenLabs character-level alignment grouped into five-word captions",
-        "image_framing": "1080x2400 full-screen 9:20 framing, center-cropped from vertical scene images to fit the phone screen without top/bottom letterboxing",
+        "image_framing": "1080x1920 full-screen 9:16 framing, center-cropped from vertical scene images to fit the phone screen without top/bottom letterboxing",
         "subtitles": str(subtitles),
         "video": str(output),
         "duration_seconds": round(final_duration, 2),
