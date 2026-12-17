@@ -16,11 +16,15 @@ def main():
     narration = re.sub(r"^\(النص كاملًا\)\s*", "", narration)
     narration = re.sub(r"[\(（]?\s*\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}\s*[\)）]?\s*", "", narration)
     narration_words = len(narration.split())
+    arabic_words = re.findall(r"[\\u0600-\\u06FF]+", narration)
+    vocalized_words = [word for word in arabic_words if re.search(r"[\\u064B-\\u065F\\u0670]", word)]
+    vocalization_ratio = len(vocalized_words) / max(1, len(arabic_words))
     checks = {
         "Arabic content exists": sum(1 for char in content if 0x0600 <= ord(char) <= 0x06FF) >= 100,
         "150-second maximum declared": "150 ثانية" in content,
         "voiceover section exists": "النص الصوتي:" in content,
         "spoken narration is 300-330 words": 300 <= narration_words <= 330,
+        "spoken narration has correct Arabic vocalization on at least 90% of words": vocalization_ratio >= 0.90,
         "spoken narration has no digits": not re.search(r"[0-9٠-٩۰-۹]", narration),
         "7-scene plan exists": len(re.findall(r"المشهد\s+\d+\s*\(", content)) >= 7,
         "engagement question exists": "سؤال التفاعل:" in content,
