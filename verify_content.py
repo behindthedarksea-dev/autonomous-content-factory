@@ -16,8 +16,8 @@ def main():
     narration = re.sub(r"^\(النص كاملًا\)\s*", "", narration)
     narration = re.sub(r"[\(（]?\s*\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}\s*[\)）]?\s*", "", narration)
     narration_words = len(narration.split())
-    arabic_words = re.findall(r"[\\u0600-\\u06FF]+", narration)
-    vocalized_words = [word for word in arabic_words if re.search(r"[\\u064B-\\u065F\\u0670]", word)]
+    arabic_words = [word for word in narration.split() if any(0x0600 <= ord(char) <= 0x06FF for char in word)]
+    vocalized_words = [word for word in arabic_words if any(0x064B <= ord(char) <= 0x065F or ord(char) == 0x0670 for char in word)]
     vocalization_ratio = len(vocalized_words) / max(1, len(arabic_words))
     checks = {
         "Arabic content exists": sum(1 for char in content if 0x0600 <= ord(char) <= 0x06FF) >= 100,
