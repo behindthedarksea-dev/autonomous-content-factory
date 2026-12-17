@@ -4,6 +4,7 @@ import time
 from datetime import datetime, timezone
 from google import genai
 from content_format import normalize_scene_headings
+from content_quality import has_complete_logic_audit
 
 API_KEY = os.environ.get("GEMINI_API_KEY")
 if not API_KEY:
@@ -182,6 +183,46 @@ if vocalization_ratio < 0.95:
 if re.search(r"[0-9٠-٩۰-۹]", narration):
     raise RuntimeError("Narration contains digits; timestamps and numerals are not allowed in spoken text")
 print(f"NARRATION PASSED: {narration_words} words; vocalization={vocalization_ratio:.1%}")
+
+# Narration repairs can change wording. Refresh the internal audit against the
+# final narration so every quoted clue is copied verbatim from what viewers hear.
+audit_section = re.search(
+    r"مخطط الحل للمراجعة فقط\\s*:\\s*(.*?)\\n\\s*النص الصوتي\\s*:",
+    output,
+    flags=re.DOTALL,
+)
+if not audit_section:
+    raise RuntimeError("Generated package is missing its internal logic-audit section")
+
+audit_updated = False
+for audit_attempt in range(3):
+    audit_prompt = f"""
+أنت مدقق ألغاز. حدّث مخطط الحل فقط ليتوافق مع النص الصوتي النهائي أدناه.
+اكتب إجابة نهائية واحدة وثلاثة أدلة واضحة.
+شرط حاسم: كل دليل يجب أن يكون اقتباسًا حرفيًا متصلًا من النص الصوتي، بنفس الكلمات والترتيب، دون إعادة صياغة أو تغيير أي حرف. اختر ثلاثة اقتباسات مختلفة، كل واحد لا يقل عن أربع كلمات، وتظهر قبل كشف الحل.
+لا تخترع دليلًا ولا تضف معلومة غير موجودة في النص.
+أخرج أربعة أسطر فقط بهذا التنسيق، دون مقدمة أو علامات Markdown:
+الإجابة النهائية: [الإجابة]
+الدليل الأول: [اقتباس حرفي]
+الدليل الثاني: [اقتباس حرفي]
+الدليل الثالث: [اقتباس حرفي]
+
+النص الصوتي النهائي:
+{narration}
+"""
+    audit_response = client.interactions.create(model="gemini-3.5-flash-lite", input=audit_prompt)
+    audit_text = (audit_response.output_text or "").strip()
+    candidate = output[:audit_section.start(1)] + audit_text + output[audit_section.end(1):]
+    passed, audit_issues = has_complete_logic_audit(candidate, narration)
+    if passed:
+        output = candidate
+        audit_updated = True
+        print("LOGIC AUDIT PASSED: all three clues match the final narration verbatim.")
+        break
+    print(f"LOGIC AUDIT REPAIR {audit_attempt + 1} REJECTED: {'; '.join(audit_issues)}")
+
+if not audit_updated:
+    raise RuntimeError("Could not produce three verbatim logic-audit clues matching the final narration")
 
 os.makedirs("content", exist_ok=True)
 filename = today.strftime("content/%Y-%m-%d.md")
