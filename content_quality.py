@@ -11,6 +11,7 @@ def strip_arabic_marks(text):
 
 def has_unanchored_countdown(narration):
     """Reject a last-second countdown twist unless the countdown was established first."""
+    narration = strip_arabic_marks(narration)
     reveal_patterns = [
         r"الثواني\s+المتبقية",
         r"عدد\s+الثواني",
