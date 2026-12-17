@@ -126,10 +126,16 @@ def main() -> None:
     today = datetime.now(timezone.utc)
     source = Path("content") / today.strftime("%Y-%m-%d.md")
     if not source.exists():
-        candidates = sorted(Path("content").glob("*.md"))
+        # Only dated story-package files are valid narration sources.
+        # Exclude *_image_prompts.md and other auxiliary Markdown files.
+        candidates = sorted(
+            path for path in Path("content").glob("*.md")
+            if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}\\.md", path.name)
+        )
         if not candidates:
-            raise FileNotFoundError("No generated content markdown file was found.")
+            raise FileNotFoundError("No dated content package (YYYY-MM-DD.md) was found.")
         source = candidates[-1]
+    print(f"NARRATION_SOURCE_SELECTED: {source}", flush=True)
     narration = extract_narration(source.read_text(encoding="utf-8"))
     selected = None
     for index, key, voice in accounts:
