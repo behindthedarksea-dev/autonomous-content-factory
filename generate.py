@@ -187,7 +187,7 @@ print(f"NARRATION PASSED: {narration_words} words; vocalization={vocalization_ra
 # Narration repairs can change wording. Refresh the internal audit against the
 # final narration so every quoted clue is copied verbatim from what viewers hear.
 audit_section = re.search(
-    r"مخطط الحل للمراجعة فقط\\s*:\\s*(.*?)\\n\\s*النص الصوتي\\s*:",
+    r"مخطط الحل للمراجعة فقط\s*:\s*(.*?)\n\s*النص الصوتي\s*:",
     output,
     flags=re.DOTALL,
 )
