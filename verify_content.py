@@ -26,19 +26,19 @@ def main():
     with open(latest, encoding="utf-8") as f:
         content = normalize_scene_headings(f.read())
 
-    narration_match = re.search(r"النص الصوتي\\s*:\\s*(.*?)\\n\\s*المشاهد\\s*:", content, flags=re.DOTALL)
+    narration_match = re.search(r"النص الصوتي\s*:\s*(.*?)\n\s*المشاهد\s*:", content, flags=re.DOTALL)
     narration = narration_match.group(1).strip() if narration_match else ""
-    narration = re.sub(r"^\\(النص كاملًا\\)\\s*", "", narration)
-    narration = re.sub(r"[\\(（]?\\s*\\d{1,2}:\\d{2}\\s*[-–—]\\s*\\d{1,2}:\\d{2}\\s*[\\)）]?\\s*", "", narration)
+    narration = re.sub(r"^\(النص كاملًا\)\s*", "", narration)
+    narration = re.sub(r"[\(（]?\s*\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}\s*[\)）]?\s*", "", narration)
     narration_words = len(narration.split())
     arabic_words = [word for word in narration.split() if any(0x0600 <= ord(char) <= 0x06FF for char in word)]
     vocalized_words = [word for word in arabic_words if any(0x064B <= ord(char) <= 0x065F or ord(char) == 0x0670 for char in word)]
     vocalization_ratio = len(vocalized_words) / max(1, len(arabic_words))
-    fictional_label = re.search(r"هل القصة خيالية؟\\s*:\\s*(.*)", content)
+    fictional_label = re.search(r"هل القصة خيالية؟\s*:\s*(.*)", content)
     is_explicit_fiction = bool(fictional_label and re.search(r"نعم|خيالي|خيالية", fictional_label.group(1)))
     contradictory_real_claim = bool(is_explicit_fiction and re.search(r"هل.{0,20}(?:حقيقية|حقيقيّة)|(?:قصة|حكاية).{0,20}(?:حقيقية|حقيقيّة)", narration))
-    invented_authority_claim = bool(re.search(r"يؤكد(?:ون)?\\s+(?:الخبراء|العلماء)|أثبت(?:وا)?\\s+(?:العلماء|الخبراء)|الدراسات\\s+تؤكد", narration))
-    scene_times = re.findall(r"المشهد\\s+\\d+\\s*\\((\\d{2}:\\d{2}-\\d{2}:\\d{2})\\)", content)
+    invented_authority_claim = bool(re.search(r"يؤكد(?:ون)?\s+(?:الخبراء|العلماء)|أثبت(?:وا)?\s+(?:العلماء|الخبراء)|الدراسات\s+تؤكد", narration))
+    scene_times = re.findall(r"المشهد\s+\d+\s*\((\d{2}:\d{2}-\d{2}:\d{2})\)", content)
     logic_issues = find_story_logic_issues(narration)
     screen_typos = find_screen_text_typos(content)
 
@@ -49,7 +49,7 @@ def main():
         "spoken narration is 300-330 words": 300 <= narration_words <= 330,
         "spoken narration has near-complete Arabic vocalization (at least 97.5%)": vocalization_ratio >= 0.975,
         "spoken narration has no digits": not re.search(r"[0-9٠-٩۰-۹]", narration),
-        "7-scene plan exists": len(re.findall(r"المشهد\\s+\\d+\\s*\\(", content)) == 7,
+        "7-scene plan exists": len(re.findall(r"المشهد\s+\d+\s*\(", content)) == 7,
         "scene timings are continuous and cover the planned 150 seconds": scene_times == EXPECTED_SCENE_TIMES,
         "engagement question exists": "سؤال التفاعل:" in content,
         "post description exists": "وصف المنشور:" in content,
