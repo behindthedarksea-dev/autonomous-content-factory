@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install generation and image processing dependencies
-        run: pip install "google-genai>=2.3.0" "Pillow>=10.4.0"
+        run: pip install "Pillow>=10.4.0"
       - name: Check ElevenLabs and Stable Audio quota before story generation
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -36,17 +36,13 @@ jobs:
           ELEVENLABS_MIN_REMAINING_CHARS: "1"
           STABILITY_MIN_CREDITS: "8"
         run: python preflight_audio.py
-      - name: Generate 150-second content package
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Load ChatGPT-prepared story package (no Gemini or text API)
         run: python generate.py
       - name: Validate content package
         run: python verify_content.py
-      - name: Generate seven cinematic story-scene image prompts
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Validate ChatGPT-prepared image prompts (no Gemini or text API)
         run: python generate_image_prompts.py
-      - name: Save generated content and scene prompts before image production
+      - name: Save ChatGPT-prepared content and scene prompts before image production
         run: |
           git config user.name "Content Factory Bot"
           git config user.email "actions@github.com"
