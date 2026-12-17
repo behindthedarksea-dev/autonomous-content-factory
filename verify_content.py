@@ -20,6 +20,11 @@ def main():
     arabic_words = [word for word in narration.split() if any(0x0600 <= ord(char) <= 0x06FF for char in word)]
     vocalized_words = [word for word in arabic_words if any(0x064B <= ord(char) <= 0x065F or ord(char) == 0x0670 for char in word)]
     vocalization_ratio = len(vocalized_words) / max(1, len(arabic_words))
+    fictional_label = re.search(r"هل القصة خيالية؟\s*:\s*(.*)", content)
+    is_explicit_fiction = bool(fictional_label and re.search(r"نعم|خيالي|خيالية", fictional_label.group(1)))
+    contradictory_real_claim = bool(is_explicit_fiction and re.search(r"هل.{0,20}(?:حقيقية|حقيقيّة)|(?:قصة|حكاية).{0,20}(?:حقيقية|حقيقيّة)", narration))
+    invented_authority_claim = bool(re.search(r"يؤكد(?:ون)?\s+(?:الخبراء|العلماء)|أثبت(?:وا)?\s+(?:العلماء|الخبراء)|الدراسات\s+تؤكد", narration))
+    obvious_screen_typos = any(term in content for term in ["أضوار", "هاذا", "اللذي"])
     checks = {
         "Arabic content exists": sum(1 for char in content if 0x0600 <= ord(char) <= 0x06FF) >= 100,
         "150-second maximum declared": "150 ثانية" in content,
@@ -32,6 +37,9 @@ def main():
         "post description exists": "وصف المنشور:" in content,
         "hashtags exist": "الهاشتاجات:" in content,
         "fiction labeling field exists": "هل القصة خيالية؟:" in content,
+        "fiction label is not contradicted by narration": not contradictory_real_claim,
+        "no fabricated expert/scientist attribution": not invented_authority_claim,
+        "no known spelling errors in generated screen text": not obvious_screen_typos,
     }
     print(f"QUALITY CHECK: {latest}")
     for name, passed in checks.items():
