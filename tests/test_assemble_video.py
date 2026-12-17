@@ -56,6 +56,20 @@ class VideoAssemblyTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             extract_scene_intervals(source)
 
+    def test_subtitles_remove_punctuation_but_keep_arabic_diacritics(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "captions.srt"
+            narration = "هَذِهِ، لَيْلَةٌ. مُخِيفَةٌ!"
+            alignment = {
+                "characters": list(narration),
+                "character_start_times_seconds": [i * 0.1 for i in range(len(narration))],
+                "character_end_times_seconds": [(i + 1) * 0.1 for i in range(len(narration))],
+            }
+            write_subtitles(narration, alignment, 12.0, target)
+            content = target.read_text(encoding="utf-8")
+            self.assertIn("هَذِهِ لَيْلَةٌ مُخِيفَةٌ", content)
+            self.assertNotRegex(content, r"[،؛,:.!؟…]")
+
     def test_srt_timestamp_format(self):
         self.assertEqual(srt_timestamp(65.25), "00:01:05,250")
 
