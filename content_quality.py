@@ -15,9 +15,9 @@ def has_unanchored_countdown(narration):
         r"الثواني\s+المتبقية",
         r"عدد\s+الثواني",
         r"الوقت\s+المتبقي",
-        r"قبل\s+أن\s+تبتلع",
+        r"قبل\s+ان\s+تبتلع",
     ]
-    setup_pattern = r"(?:بدأ|انطلق|ظهر|شاهد|لاحظ).{0,55}(?:العد\s+التنازلي|مؤقت|عداد\s+تنازلي|ساعة\s+رقمية)"
+    setup_pattern = r"(?:بدا|انطلق|ظهر|شاهد|لاحظ).{0,55}(?:العد\s+التنازلي|مؤقت|عداد\s+تنازلي|ساعة\s+رقمية)"
     reveal_positions = [
         match.start()
         for pattern in reveal_patterns
@@ -34,7 +34,7 @@ def find_story_logic_issues(narration):
     plain = strip_arabic_marks(narration)
     if has_unanchored_countdown(plain):
         issues.append("A countdown/remaining-time twist appears without an earlier countdown setup.")
-    if "سترة النجاة" in plain and re.search(r"مما يعني انهم لم يحتاجوا لها", plain):
+    if re.search(r"ستر(?:ة|ات) النجاة", plain) and re.search(r"مما يعني انهم لم يحتاجوا لها", plain):
         issues.append("The narration incorrectly infers that unused life jackets mean they were unnecessary.")
     awkward_phrases = [
         "عرار معركة",
