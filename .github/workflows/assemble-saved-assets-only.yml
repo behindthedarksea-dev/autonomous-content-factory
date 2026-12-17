@@ -1,0 +1,86 @@
+name: Assemble Saved Assets Only
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout saved story and assembly code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg and Arabic fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fontconfig
+          sudo fc-cache -f
+          fc-match 'Noto Naskh Arabic'
+
+      - name: Restore existing paid assets from Google Drive (no generation)
+        env:
+          IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os
+          import urllib.request
+          from pathlib import Path
+
+          endpoint = os.environ["IMAGE_WORKER_URL"].rstrip("/")
+          key = os.environ["MCP_API_KEY"]
+          assets = [
+              ("1gM1LOWvz9unG1S054Jfwx4nE-4poWyfa", "audio/2026-12-16.mp3"),
+              ("1FFFiEiewJSne--OqKWbiTZSvl8J_w13H", "audio/2026-12-16_alignment.json"),
+              ("1WBbUNvePuRpG56Y0fSV0lmZBad9cbO2T", "video_assets/images/scene_01.png"),
+              ("1aq-FFWXo-A80TbCmJd7Wk22oFIc8lCaf", "video_assets/images/scene_02.png"),
+              ("1ollyM2N6ss7zzti0FIPDv7wffH0uBuMj", "video_assets/images/scene_03.png"),
+              ("1AlrneoMDXZG_P4p5IJx719KCcO9MNRH0", "video_assets/images/scene_04.png"),
+              ("15xM0GgpaRT88w9IpSL_J16nTBpd5P5Jv", "video_assets/images/scene_05.png"),
+              ("1xc247C_5Fk7dnUMqLO17vBfw_43aZFRg", "video_assets/images/scene_06.png"),
+              ("1ucVN1Oe_ptZZLqz3qc84QipSwGl8I4Cf", "video_assets/images/scene_07.png"),
+          ]
+          if not key:
+              raise RuntimeError("MCP_API_KEY is missing.")
+          for file_id, destination in assets:
+              path = Path(destination)
+              path.parent.mkdir(parents=True, exist_ok=True)
+              request = urllib.request.Request(
+                  endpoint + "/drive/download?file_id=" + file_id,
+                  headers={"Authorization": "Bearer " + key, "User-Agent": "BehindTheDarkSea-AssemblyOnly/1.0"}
+              )
+              with urllib.request.urlopen(request, timeout=240) as response:
+                  data = response.read(25 * 1024 * 1024 + 1)
+              if not data or len(data) > 25 * 1024 * 1024:
+                  raise RuntimeError(f"Invalid asset size: {destination}")
+              path.write_bytes(data)
+              print(f"RESTORED_EXISTING_ASSET: {destination} ({len(data)} bytes)")
+          print("ALL_EXISTING_ASSETS_RESTORED; NO PAID GENERATION SERVICE WAS CALLED.")
+          PY
+
+      - name: Assemble MP4 and upload to Google Drive
+        env:
+          IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+        run: python assemble_video.py
+
+      - name: Preserve assembly outputs in GitHub Artifacts
+        if: ${{ always() && hashFiles('video/*') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: behind-dark-sea-assembly-only
+          path: |
+            video/*.mp4
+            video/*.srt
+            video/*_manifest.json
+          if-no-files-found: warn
+          retention-days: 30
