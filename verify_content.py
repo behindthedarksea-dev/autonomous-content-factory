@@ -19,7 +19,7 @@ EXPECTED_SCENE_TIMES = [
 
 
 def main():
-    files = [p for p in glob.glob("content/*.md") if "verification_report_" not in p]
+    files = [p for p in glob.glob("content/*.md") if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.md", os.path.basename(p))]
     if not files:
         raise RuntimeError("No generated content file found")
     latest = max(files, key=os.path.getmtime)
