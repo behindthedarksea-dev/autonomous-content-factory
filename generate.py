@@ -30,7 +30,7 @@ prompt = f"""
 - خطاف صادم/فضولي في أول 3 ثوانٍ، وتصاعد مستمر، وسؤال تفاعلي في المنتصف، ونهاية تشجع التعليقات.
 - النص الصوتي بين 300 و330 كلمة عربية فقط، ومناسب لإلقاء واضح يملأ 150 ثانية كاملة. لا تطِل النص بالحشو أو التكرار.
 - قسم النص الصوتي إلى فقرات طبيعية دون عناوين أو أرقام أو توقيتات أو أرقام مشاهد. ممنوع تماماً إدراج أي صيغة وقت مثل (00:00 - 00:20) داخل النص الصوتي؛ التوقيتات مكانها قسم المشاهد فقط.
-- ابدأ بجملة فصحى واضحة وجذابة وسهلة النطق، وتجنب الكلمات المعقدة أو غير المألوفة. راجع الإملاء والتشكيل جيدًا قبل إخراج النص، خصوصًا أول جملتين، ولا تكرر الحروف بالخطأ.\n- يجب أن يحتوي النص الصوتي على التشكيل العربي الصحيح في 90% على الأقل من كلماته.
+- ابدأ بجملة فصحى واضحة وجذابة وسهلة النطق، وتجنب الكلمات المعقدة أو غير المألوفة. راجع الإملاء والتشكيل جيدًا قبل إخراج النص، خصوصًا أول جملتين، ولا تكرر الحروف بالخطأ.\n- يجب أن يحتوي النص الصوتي على التشكيل العربي الصحيح في 100% على الأقل من كلماته.
 - لا تقدم الخيال على أنه حقيقة. اكتب بوضوح "قصة خيالية" عند استخدامه.
 - في الحقائق التاريخية/العلمية/النفسية لا تخترع أرقامًا أو مصادر أو نتائج؛ إذا لم تكن متأكدًا حوّل الفكرة إلى سؤال أو رأي أو سيناريو افتراضي.
 - ابتعد عن الأفكار العامة المكررة، واجعل السؤال النهائي محددًا ويقسم الآراء.
@@ -83,8 +83,8 @@ for attempt in range(5):
         arabic_words = [word for word in narration.split() if any(0x0600 <= ord(char) <= 0x06FF for char in word)]
         vocalized_words = [word for word in arabic_words if any(0x064B <= ord(char) <= 0x065F or ord(char) == 0x0670 for char in word)]
         vocalization_ratio = len(vocalized_words) / max(1, len(arabic_words))
-        if vocalization_ratio < 0.90:
-            raise RuntimeError(f"Fusha narration must be vocalized on at least 90% of words; found {vocalization_ratio:.0%}")
+        if vocalization_ratio < 1.00:
+            raise RuntimeError(f"Fusha narration must be vocalized on at least 100% of words; found {vocalization_ratio:.0%}")
         if not 300 <= narration_words <= 330:
             raise RuntimeError(f"Narration must contain 300-330 spoken words; found {narration_words}")
         if re.search(r"[0-9٠-٩۰-۹]", narration):
