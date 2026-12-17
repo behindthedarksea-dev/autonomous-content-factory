@@ -1,9 +1,6 @@
 name: Single Image Cost-Gated Test
 
 on:
-  push:
-    paths:
-      - '.github/single-image-test-trigger.txt'
   workflow_dispatch:
     inputs:
       confirm_possible_cost:
