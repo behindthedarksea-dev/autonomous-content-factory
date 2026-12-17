@@ -60,3 +60,38 @@ def find_screen_text_typos(content):
     screen_lines = re.findall(r"نص الشاشة\s*:\s*([^\n]+)", plain)
     known_typos = ("الشاطع", "اضوار", "هاذا", "اللذي", "الزمنه")
     return [typo for line in screen_lines for typo in known_typos if typo in line]
+
+
+def has_complete_logic_audit(content, narration):
+    """Require three verbatim clues and a stated solution in a separate audit."""
+    plain_content = strip_arabic_marks(content)
+    plain_narration = strip_arabic_marks(narration)
+    section = re.search(
+        r"مخطط الحل للمراجعة فقط\s*:\s*(.*?)\n\s*النص الصوتي\s*:",
+        plain_content,
+        flags=re.DOTALL,
+    )
+    if not section:
+        return False, ["Missing internal logic-audit section before narration."]
+    audit = section.group(1)
+    required = [
+        r"الإجابة النهائية\s*:\s*([^\n]+)",
+        r"الدليل الأول[^\n]*:\s*([^\n]+)",
+        r"الدليل الثاني[^\n]*:\s*([^\n]+)",
+        r"الدليل الثالث[^\n]*:\s*([^\n]+)",
+    ]
+    values = []
+    for pattern in required:
+        match = re.search(pattern, audit)
+        if not match or not match.group(1).strip():
+            return False, ["Logic audit must state one answer and quote all three clues."]
+        values.append(match.group(1).strip().strip('"“”«»'))
+    answer, *clues = values
+    if len(answer.split()) < 2:
+        return False, ["The final answer in the logic audit is too vague."]
+    for index, clue in enumerate(clues, start=1):
+        if len(clue.split()) < 4:
+            return False, [f"Clue {index} must be a meaningful phrase of at least four words."]
+        if clue not in plain_narration:
+            return False, [f"Clue {index} is not quoted verbatim from the spoken narration."]
+    return True, []
