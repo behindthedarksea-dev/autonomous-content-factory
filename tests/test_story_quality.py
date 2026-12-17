@@ -9,7 +9,7 @@ class StoryQualityTests(unittest.TestCase):
         self.assertTrue(has_unanchored_countdown(narration))
 
     def test_accepts_countdown_that_was_established_earlier(self):
-        narration = "رأى عدادا تنازليا بدأ قبل دخوله السفينة. وبعد ذلك اكتشف الثواني المتبقية."
+        narration = "بدأ العد التنازلي أمامه قبل دخوله السفينة. وبعد ذلك اكتشف الثواني المتبقية."
         self.assertFalse(has_unanchored_countdown(narration))
 
     def test_rejects_invalid_life_jacket_inference(self):
@@ -17,7 +17,7 @@ class StoryQualityTests(unittest.TestCase):
         self.assertTrue(find_story_logic_issues(narration))
 
     def test_detects_vocalized_screen_spelling_error(self):
-        content = "المشهد 1:\\nنص الشاشة: ظاهرة غريبة على الشَّاطِعِ"
+        content = "المشهد 1:\nنص الشاشة: ظاهرة غريبة على الشَّاطِعِ"
         self.assertIn("الشاطع", find_screen_text_typos(content))
 
 
