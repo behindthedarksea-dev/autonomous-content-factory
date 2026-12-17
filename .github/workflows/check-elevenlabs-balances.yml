@@ -1,0 +1,63 @@
+name: Check ElevenLabs Account Balances
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-balances:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check all six ElevenLabs accounts without generating audio
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
+          ELEVENLABS_API_KEY_3: ${{ secrets.ELEVENLABS_API_KEY_3 }}
+          ELEVENLABS_API_KEY_4: ${{ secrets.ELEVENLABS_API_KEY_4 }}
+          ELEVENLABS_API_KEY_5: ${{ secrets.ELEVENLABS_API_KEY_5 }}
+          ELEVENLABS_API_KEY_6: ${{ secrets.ELEVENLABS_API_KEY_6 }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request, urllib.error, sys
+
+          configured = 0
+          usable = 0
+          failures = []
+          for i in range(1, 7):
+              suffix = "" if i == 1 else f"_{i}"
+              key = os.getenv("ELEVENLABS_API_KEY" + suffix, "").strip()
+              if not key:
+                  print(f"Account {i}: MISSING SECRET")
+                  failures.append(i)
+                  continue
+              configured += 1
+              req = urllib.request.Request(
+                  "https://api.elevenlabs.io/v1/user/subscription",
+                  headers={"xi-api-key": key, "Accept": "application/json"}
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      data = json.loads(response.read().decode("utf-8"))
+                  limit = int(data.get("character_limit", 0))
+                  used = int(data.get("character_count", 0))
+                  remaining = max(0, limit - used)
+                  status = data.get("status", "unknown")
+                  print(f"Account {i}: OK | {remaining} characters remaining of {limit} | status={status}")
+                  usable += 1
+              except urllib.error.HTTPError as exc:
+                  detail = exc.read(500).decode("utf-8", errors="replace")
+                  print(f"Account {i}: API ERROR HTTP {exc.code} | {detail}")
+                  failures.append(i)
+              except Exception as exc:
+                  print(f"Account {i}: CHECK FAILED | {exc}")
+                  failures.append(i)
+
+          print(f"\nSUMMARY: {configured}/6 secrets configured; {usable}/6 accounts checked successfully.")
+          if configured != 6 or usable != 6:
+              print("BALANCE CHECK INCOMPLETE: fix the missing/invalid account secrets.")
+              sys.exit(1)
+          print("BALANCE CHECK PASSED: all six accounts were checked. No audio was generated.")
+          PY
