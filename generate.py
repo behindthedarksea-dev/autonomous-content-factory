@@ -149,7 +149,15 @@ for repair_attempt in range(5):
     if re.search(r"[0-9٠-٩۰-۹]", repaired_text):
         print("Narration repair rejected: digits found.")
         continue
-    output = output[:narration_match.start(1)] + repaired_text + output[narration_match.end(1):]
+
+    # Keep the best candidate; a repair can overshoot the requested length.
+    old_score = max(0, 300 - word_count, word_count - 330) + max(0.0, 0.975 - vocalization_ratio) * 100
+    new_score = max(0, 300 - repaired_words, repaired_words - 330) + max(0.0, 0.975 - repaired_ratio) * 100
+    if new_score < old_score:
+        output = output[:narration_match.start(1)] + repaired_text + output[narration_match.end(1):]
+        print("Narration repair accepted: score improved.")
+    else:
+        print("Narration repair rejected: score did not improve.")
 
 narration_match, narration = extract_narration(output)
 narration_words, vocalization_ratio = narration_metrics(narration)
