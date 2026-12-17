@@ -12,7 +12,7 @@ from urllib.parse import quote
 from PIL import Image, ImageOps
 
 PROMPT_DIR = Path("content")
-OUTPUT_SIZE = (1024, 1792)
+OUTPUT_SIZE = (736, 1312)
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
 STYLE_SUFFIX = (
     "Vertical 9:16 composition. LOCKED Behind The Dark Sea visual identity. "
@@ -205,7 +205,7 @@ def finalize_png(source_bytes, scene_number):
             width, height = source.size
             if width < OUTPUT_SIZE[0] or height < OUTPUT_SIZE[1]:
                 raise RuntimeError(
-                    f"Scene {scene_number}: source is only {width}x{height}; refusing to upscale to 1080x1920."
+                    f"Scene {scene_number}: source is only {width}x{height}; refusing to upscale beyond the native 1K output size."
                 )
             ratio = width / height
             if abs(ratio - (9 / 16)) > 0.015:
@@ -231,7 +231,7 @@ def finalize_png(source_bytes, scene_number):
 
 def upload_final_image(endpoint, api_key, image_bytes, scene_number):
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
-    filename = f"BehindDarkSea_Scene{scene_number:02d}_1024x1792_{timestamp}.png"
+    filename = f"BehindDarkSea_Scene{scene_number:02d}_736x1312_{timestamp}.png"
     request = urllib.request.Request(
         endpoint.rstrip("/") + "/drive/upload",
         data=image_bytes,
@@ -372,19 +372,19 @@ def main():
             "height": OUTPUT_SIZE[1],
             "drive_url": result.get("webViewLink"),
         })
-        print(f"IMAGE_SAVED scene={scene_number} dimensions=1024x1792 drive_url={result.get('webViewLink')}")
+        print(f"IMAGE_SAVED scene={scene_number} dimensions=736x1312 drive_url={result.get('webViewLink')}")
     output_dir = Path("content") / "images" / datetime.now(timezone.utc).strftime("%Y-%m-%d")
     output_dir.mkdir(parents=True, exist_ok=True)
     manifest = {
         "source_prompts": source.as_posix(),
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "count": len(results),
-        "final_dimensions": "1024x1792",
+        "final_dimensions": "736x1312",
         "images": results,
     }
     manifest_path = output_dir / "image_manifest.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"IMAGE_GENERATION_SUCCESS: {len(results)} finalized 1024x1792 images saved to Google Drive.")
+    print(f"IMAGE_GENERATION_SUCCESS: {len(results)} finalized 736x1312 images saved to Google Drive.")
     print(f"IMAGE_MANIFEST: {manifest_path}")
 
 
