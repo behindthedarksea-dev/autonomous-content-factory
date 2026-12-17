@@ -130,7 +130,7 @@ def main() -> None:
         # Exclude *_image_prompts.md and other auxiliary Markdown files.
         candidates = sorted(
             path for path in Path("content").glob("*.md")
-            if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}\\.md", path.name)
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.md", path.name)
         )
         if not candidates:
             raise FileNotFoundError("No dated content package (YYYY-MM-DD.md) was found.")
