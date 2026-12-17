@@ -1,6 +1,6 @@
 import unittest
 
-from content_quality import find_screen_text_typos, find_story_logic_issues, has_unanchored_countdown
+from content_quality import find_screen_text_typos, find_story_logic_issues, has_unanchored_countdown, has_complete_logic_audit
 
 
 class StoryQualityTests(unittest.TestCase):
@@ -19,6 +19,38 @@ class StoryQualityTests(unittest.TestCase):
     def test_detects_vocalized_screen_spelling_error(self):
         content = "المشهد 1:\nنص الشاشة: ظاهرة غريبة على الشَّاطِعِ"
         self.assertIn("الشاطع", find_screen_text_typos(content))
+
+
+    def test_requires_three_verbatim_clues_and_a_clear_answer(self):
+        narration = "وجد الباب مفتوحا وسمع صوت المطر ورأى آثار الطين قرب النافذة ثم فهم الحقيقة."
+        content = """مخطط الحل للمراجعة فقط:
+الإجابة النهائية: دخل اللص من النافذة
+الدليل الأول: وجد الباب مفتوحا
+تفسير الدليل الأول: الباب لم يكن مغلقا
+الدليل الثاني: سمع صوت المطر
+تفسير الدليل الثاني: المطر كان يهطل
+الدليل الثالث: رأى آثار الطين قرب النافذة
+تفسير الدليل الثالث: القادم دخل من الخارج
+النص الصوتي:
+""" + narration
+        passed, issues = has_complete_logic_audit(content, narration)
+        self.assertTrue(passed, issues)
+
+    def test_rejects_clue_not_present_in_narration(self):
+        narration = "وجد الباب مفتوحا وسمع صوت المطر ورأى آثار الطين قرب النافذة ثم فهم الحقيقة."
+        content = """مخطط الحل للمراجعة فقط:
+الإجابة النهائية: دخل اللص من النافذة
+الدليل الأول: وجد الباب مفتوحا
+تفسير الدليل الأول: الباب لم يكن مغلقا
+الدليل الثاني: رأى ضوءا أزرق خلف الباب
+تفسير الدليل الثاني: الضوء كشف مكان اللص
+الدليل الثالث: رأى آثار الطين قرب النافذة
+تفسير الدليل الثالث: القادم دخل من الخارج
+النص الصوتي:
+""" + narration
+        passed, issues = has_complete_logic_audit(content, narration)
+        self.assertFalse(passed)
+        self.assertTrue(issues)
 
 
 if __name__ == "__main__":
