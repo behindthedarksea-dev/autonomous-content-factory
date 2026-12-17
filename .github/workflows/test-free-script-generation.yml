@@ -26,6 +26,8 @@ jobs:
           python-version: "3.12"
       - name: Install text-generation dependency
         run: pip install "google-genai>=2.3.0"
+      - name: Run offline story-quality unit tests
+        run: python -m unittest discover -s tests -p 'test_story_quality.py' -v
       - name: Generate script package only (no images, voice, or video)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
