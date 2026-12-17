@@ -15,9 +15,10 @@ LOCKED CHANNEL BRAND — NON-NEGOTIABLE COLOR GRADE FOR ALL SEVEN IMAGES:
 - Convert every lamp, bulb, window, moon, reflection, and practical light in the
   source scene into a weak, cold, neutral-white glow. Never use yellow, orange,
   amber, warm tungsten, gold, red, green, cyan, purple, or bright blue lighting.
-- If the story location is an apartment, bathroom, hallway, or any place other
-  than the sea, preserve the same black/navy/gray palette; the channel identity
-  is a color grade, not a requirement to add literal ocean scenery.
+- Every single frame must contain a clearly visible deep midnight-navy ocean-water
+  element: visible water, a dark sea horizon, or a recognizable water reflection.
+  This is mandatory even for indoor or land-based scenes; show it through a window,
+  doorway, reflective surface, or distant background without changing the main action.
 - Apply the palette to the entire image, including skin, clothing, walls, props,
   reflections, glass, and background. No colorful objects may become focal points.
 - Vertical 9:16 cinematic composition for Shorts/Reels. Netflix true-crime
@@ -87,11 +88,13 @@ For each scene:
 - Make all seven images feel like one coherent film with the exact same locked
   near-black / midnight-navy / charcoal-fog / dim-neutral-white color grade.
 - The channel palette overrides any conflicting color or lighting mentioned in
-  an original scene direction. For example, rewrite a yellow tungsten lamp as a
-  tiny cold neutral-white glow; never preserve warm color just because the story
-  mentions it. Do not add literal ocean imagery unless the scene calls for it.
-- Every prompt must explicitly repeat the palette and explicitly forbid warm
-  yellow/orange light, saturated colors, bright exposure, and colorful accents.
+  an original scene direction. Every scene must visibly include deep navy ocean
+  water, a sea horizon, or a water reflection, including indoor scenes. Rewrite
+  yellow tungsten lamps as tiny cold neutral-white glows; never preserve warm colors.
+- Every prompt must explicitly require clearly visible midnight-navy ocean water
+  or a recognizable sea horizon/reflection, repeat the 70/20/8/2 palette, and
+  explicitly forbid warm yellow/orange light, saturated colors, bright exposure,
+  grayscale, and colorful accents.
 - Do not ask the image model to render any text; screen captions will be added in editing.
 - Output exactly this format and nothing else:
 ## المشهد 1
