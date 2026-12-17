@@ -143,7 +143,7 @@ def generate_source_image(api_key, prompt, scene_number):
     payload = {
         "model": "agnes-image-2.5-flash",
         "prompt": prompt,
-        "size": "2K",
+        "size": "1K",
         "ratio": "9:16",
         "return_base64": True,
     }
@@ -324,7 +324,7 @@ def main():
     print(f"IMAGE_SCENE_LIMIT: generating {len(selected_prompts)} of 7 available scenes.")
     last_generation_started = None
     for scene_number, prompt in enumerate(selected_prompts, start=1):
-        print(f"Preparing Agnes 2K image {scene_number}/7...")
+        print(f"Preparing Agnes 1K image {scene_number}/7...")
         resumed_id = resume_ids.get(str(scene_number))
         if resumed_id:
             print(f"Resuming existing Drive image for scene {scene_number}; no Agnes generation request will be made.")
@@ -352,7 +352,7 @@ def main():
             if wait:
                 print(f"IMAGE_RATE_LIMIT_GUARD: waiting {int(wait)} seconds before the next Agnes request.")
                 time.sleep(wait)
-        print(f"Generating Agnes 2K image {scene_number}/7...")
+        print(f"Generating Agnes 1K image {scene_number}/7...")
         last_generation_started = time.monotonic()
         source_bytes = generate_source_image(agnes_key, prompt, scene_number)
         final_bytes = finalize_png(source_bytes, scene_number)
