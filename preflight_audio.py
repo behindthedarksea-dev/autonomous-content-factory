@@ -45,25 +45,33 @@ def check_stability():
 
 
 def check_elevenlabs():
-    key = os.getenv("ELEVENLABS_API_KEY", "").strip()
-    if not key:
-        raise RuntimeError("ElevenLabs: ELEVENLABS_API_KEY secret is missing.")
-    data = get_json(
-        "https://api.elevenlabs.io/v1/user/subscription",
-        {"xi-api-key": key, "Accept": "application/json"},
-        "ElevenLabs",
-    )
-    used = int(data.get("character_count", 0))
-    limit = int(data.get("character_limit", 0))
-    remaining = max(0, limit - used)
-    status = data.get("status", "unknown")
-    print(f"ELEVENLABS_SUBSCRIPTION_STATUS: {status}")
-    print(f"ELEVENLABS_INITIAL_BALANCE: {remaining} characters remaining of {limit}")
-    # Free plans are valid for API use; the usable character balance is the gate.
-    if remaining < ELEVENLABS_MIN_REMAINING_CHARS:
-        raise RuntimeError(
-            "PAUSED: ElevenLabs does not have enough remaining characters before story generation."
-        )
+    accounts = []
+    for index in range(1, 7):
+        suffix = "" if index == 1 else f"_{index}"
+        key = os.getenv("ELEVENLABS_API_KEY" + suffix, "").strip()
+        if key:
+            accounts.append((index, key))
+    if not accounts:
+        raise RuntimeError("ElevenLabs: add ELEVENLABS_API_KEY (and optional _2 through _6) GitHub secrets.")
+    eligible = []
+    for index, key in accounts:
+        try:
+            data = get_json(
+                "https://api.elevenlabs.io/v1/user/subscription",
+                {"xi-api-key": key, "Accept": "application/json"},
+                f"ElevenLabs account {index}",
+            )
+            used = int(data.get("character_count", 0))
+            limit = int(data.get("character_limit", 0))
+            remaining = max(0, limit - used)
+            print(f"ELEVENLABS_ACCOUNT_{index}: {remaining} characters remaining of {limit}; status={data.get('status', 'unknown')}")
+            if remaining >= ELEVENLABS_MIN_REMAINING_CHARS:
+                eligible.append(index)
+        except Exception as exc:
+            print(f"ELEVENLABS_ACCOUNT_{index}_CHECK_FAILED: {exc}")
+    if not eligible:
+        raise RuntimeError("PAUSED: no configured ElevenLabs account has a verified usable character balance.")
+    print("ELEVENLABS_ELIGIBLE_ACCOUNTS: " + ", ".join(map(str, eligible)))
 
 
 def main():
