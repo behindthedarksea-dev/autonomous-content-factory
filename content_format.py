@@ -27,7 +27,7 @@ def normalize_scene_headings(text):
     """Normalize Arabic ordinal/Arabic-digit scene labels to the timed numeric format."""
     normalized = text.translate(ARABIC_DIGITS)
     ordinal_pattern = re.compile(
-        r"^(\\s*المشهد\\s+)(الأول|الاول|الأولى|الاولى|الثاني|الثانية|الثالث|الثالثة|الرابع|الرابعة|الخامس|الخامسة|السادس|السادسة|السابع|السابعة)(?=\\s|\\(|:)",
+        r"^(\s*المشهد\s+)(الأول|الاول|الأولى|الاولى|الثاني|الثانية|الثالث|الثالثة|الرابع|الرابعة|الخامس|الخامسة|السادس|السادسة|السابع|السابعة)(?=\s|\(|:)",
         re.MULTILINE,
     )
     normalized = ordinal_pattern.sub(
@@ -38,14 +38,13 @@ def normalize_scene_headings(text):
     def add_time(match):
         number = int(match.group(1))
         rest = match.group(2)
-        if number not in SCENE_TIMES or re.match(r"\\s*\\(", rest):
+        if number not in SCENE_TIMES or re.match(r"\s*\(", rest):
             return match.group(0)
         return f"المشهد {number} ({SCENE_TIMES[number]}):"
 
-    normalized = re.sub(
-        r"^\\s*المشهد\\s*(\\d+)\\s*:(.*)$",
-        lambda match: add_time(match),
+    return re.sub(
+        r"^\s*المشهد\s*(\d+)\s*:(.*)$",
+        add_time,
         normalized,
         flags=re.MULTILINE,
     )
-    return normalized
