@@ -64,7 +64,7 @@ def find_screen_text_typos(content):
 
 def has_complete_logic_audit(content, narration):
     """Require three verbatim clues and a stated solution in a separate audit."""
-    plain_content = strip_arabic_marks(content)
+    plain_content = content
     plain_narration = strip_arabic_marks(narration)
     section = re.search(
         r"مخطط الحل للمراجعة فقط\s*:\s*(.*?)\n\s*النص الصوتي\s*:",
@@ -85,7 +85,7 @@ def has_complete_logic_audit(content, narration):
         match = re.search(pattern, audit)
         if not match or not match.group(1).strip():
             return False, ["Logic audit must state one answer and quote all three clues."]
-        values.append(match.group(1).strip().strip('"“”«»'))
+        values.append(strip_arabic_marks(match.group(1).strip().strip('"“”«»')))
     answer, *clues = values
     if len(answer.split()) < 2:
         return False, ["The final answer in the logic audit is too vague."]
