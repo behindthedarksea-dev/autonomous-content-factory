@@ -22,7 +22,7 @@ def main():
     files = [p for p in glob.glob("content/*.md") if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.md", os.path.basename(p))]
     if not files:
         raise RuntimeError("No generated content file found")
-    latest = max(files, key=os.path.getmtime)
+    latest = max(files, key=lambda path: os.path.basename(path))  # ISO dates sort chronologically
     with open(latest, encoding="utf-8") as f:
         content = normalize_scene_headings(f.read())
 
