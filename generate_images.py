@@ -317,8 +317,13 @@ def main():
     if not isinstance(resume_ids, dict):
         raise RuntimeError("RESUME_IMAGE_FILE_IDS must be a JSON object mapping scene numbers to Drive file IDs.")
     interval = max(0, int(os.environ.get("IMAGE_REQUEST_INTERVAL_SECONDS", "150")))
+    scene_limit = int(os.environ.get("IMAGE_SCENE_LIMIT", "7"))
+    if scene_limit < 1 or scene_limit > 7:
+        raise RuntimeError("IMAGE_SCENE_LIMIT must be between 1 and 7.")
+    selected_prompts = prompts[:scene_limit]
+    print(f"IMAGE_SCENE_LIMIT: generating {len(selected_prompts)} of 7 available scenes.")
     last_generation_started = None
-    for scene_number, prompt in enumerate(prompts, start=1):
+    for scene_number, prompt in enumerate(selected_prompts, start=1):
         print(f"Preparing Agnes 2K image {scene_number}/7...")
         resumed_id = resume_ids.get(str(scene_number))
         if resumed_id:
@@ -379,7 +384,7 @@ def main():
     }
     manifest_path = output_dir / "image_manifest.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"IMAGE_GENERATION_SUCCESS: {len(results)} finalized 1024x1792 images saved to Google Drive (seven scenes)")
+    print(f"IMAGE_GENERATION_SUCCESS: {len(results)} finalized 1024x1792 images saved to Google Drive.")
     print(f"IMAGE_MANIFEST: {manifest_path}")
 
 
