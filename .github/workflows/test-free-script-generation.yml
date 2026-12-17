@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   script-only:
-    if: ${{ inputs.confirm_free_tier == true }}
+    if: ${{ inputs.confirm_prepared_story == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -35,6 +35,6 @@ jobs:
       - name: Preserve prepared script and prompts as workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: free-script-generation-test
+          name: chatgpt-prepared-script-test
           path: content/*.md
           retention-days: 7
