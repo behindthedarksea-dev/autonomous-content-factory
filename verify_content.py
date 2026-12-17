@@ -4,7 +4,7 @@ import re
 import sys
 
 from content_format import normalize_scene_headings
-from content_quality import find_screen_text_typos, find_story_logic_issues
+from content_quality import find_screen_text_typos, find_story_logic_issues, has_complete_logic_audit
 
 
 EXPECTED_SCENE_TIMES = [
@@ -41,6 +41,7 @@ def main():
     scene_times = re.findall(r"المشهد\s+\d+\s*\((\d{2}:\d{2}-\d{2}:\d{2})\)", content)
     logic_issues = find_story_logic_issues(narration)
     screen_typos = find_screen_text_typos(content)
+    logic_audit_passed, logic_audit_issues = has_complete_logic_audit(content, narration)
 
     checks = {
         "Arabic content exists": sum(1 for char in content if 0x0600 <= ord(char) <= 0x06FF) >= 100,
@@ -58,6 +59,7 @@ def main():
         "fiction label is not contradicted by narration": not contradictory_real_claim,
         "no fabricated expert/scientist attribution": not invented_authority_claim,
         "story clues and ending have no detected logic contradictions": not logic_issues,
+        "three explicit clues are quoted in a separate logic audit": logic_audit_passed,
         "on-screen text has no detected common spelling errors": not screen_typos,
     }
     print(f"QUALITY CHECK: {latest}")
@@ -67,6 +69,8 @@ def main():
         print(f"STORY LOGIC ISSUE: {issue}")
     for typo in screen_typos:
         print(f"SCREEN TEXT TYPO: {typo}")
+    for issue in logic_audit_issues:
+        print(f"LOGIC AUDIT ISSUE: {issue}")
     if not all(checks.values()):
         sys.exit("CONTENT QUALITY CHECK FAILED")
     print("CONTENT QUALITY CHECK PASSED")
