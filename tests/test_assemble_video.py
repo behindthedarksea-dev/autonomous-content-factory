@@ -68,7 +68,9 @@ class VideoAssemblyTests(unittest.TestCase):
             write_subtitles(narration, alignment, 12.0, target)
             content = target.read_text(encoding="utf-8")
             self.assertIn("هَذِهِ لَيْلَةٌ مُخِيفَةٌ", content)
-            self.assertNotRegex(content, r"[،؛,:.!؟…]")
+            caption_lines = [line for line in content.splitlines() if "-->" not in line and not line.strip().isdigit() and line.strip()]
+            self.assertTrue(caption_lines)
+            self.assertNotRegex("\\n".join(caption_lines), r"[،؛,:.!؟…]")
 
     def test_srt_timestamp_format(self):
         self.assertEqual(srt_timestamp(65.25), "00:01:05,250")
