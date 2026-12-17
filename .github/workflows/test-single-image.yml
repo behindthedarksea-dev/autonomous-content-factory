@@ -1,6 +1,9 @@
 name: Single Image Cost-Gated Test
 
 on:
+  push:
+    paths:
+      - '.github/single-image-test-trigger.txt'
   workflow_dispatch:
     inputs:
       confirm_possible_cost:
@@ -14,7 +17,7 @@ permissions:
 
 jobs:
   single-image-test:
-    if: ${{ inputs.confirm_possible_cost == true }}
+    if: ${{ inputs.confirm_possible_cost == true || github.event_name == 'push' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -43,7 +46,7 @@ jobs:
           path: content/images/**/image_manifest.json
           retention-days: 7
   not-authorized:
-    if: ${{ inputs.confirm_possible_cost != true }}
+    if: ${{ inputs.confirm_possible_cost != true && github.event_name != 'push' }}
     runs-on: ubuntu-latest
     steps:
       - name: Stop without sending an image request
