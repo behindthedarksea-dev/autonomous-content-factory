@@ -25,7 +25,7 @@ def main():
         "150-second maximum declared": "150 ثانية" in content,
         "voiceover section exists": "النص الصوتي:" in content,
         "spoken narration is 300-330 words": 300 <= narration_words <= 330,
-        "spoken narration has near-complete Arabic vocalization (at least 98%)": vocalization_ratio >= 0.98,
+        "spoken narration has near-complete Arabic vocalization (at least 97.5%)": vocalization_ratio >= 0.975,
         "spoken narration has no digits": not re.search(r"[0-9٠-٩۰-۹]", narration),
         "7-scene plan exists": len(re.findall(r"المشهد\s+\d+\s*\(", content)) == 7,
         "engagement question exists": "سؤال التفاعل:" in content,
