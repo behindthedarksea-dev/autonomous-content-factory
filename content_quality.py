@@ -12,12 +12,12 @@ def strip_arabic_marks(text):
 def has_unanchored_countdown(narration):
     """Reject a last-second countdown twist unless the countdown was established first."""
     reveal_patterns = [
-        r"الثواني\\s+المتبقية",
-        r"عدد\\s+الثواني",
-        r"الوقت\\s+المتبقي",
-        r"قبل\\s+أن\\s+تبتلع",
+        r"الثواني\s+المتبقية",
+        r"عدد\s+الثواني",
+        r"الوقت\s+المتبقي",
+        r"قبل\s+أن\s+تبتلع",
     ]
-    setup_pattern = r"(?:بدأ|انطلق|ظهر|شاهد|لاحظ).{0,55}(?:العد\\s+التنازلي|مؤقت|عداد\\s+تنازلي|ساعة\\s+رقمية)"
+    setup_pattern = r"(?:بدأ|انطلق|ظهر|شاهد|لاحظ).{0,55}(?:العد\s+التنازلي|مؤقت|عداد\s+تنازلي|ساعة\s+رقمية)"
     reveal_positions = [
         match.start()
         for pattern in reveal_patterns
@@ -51,6 +51,6 @@ def find_story_logic_issues(narration):
 
 def find_screen_text_typos(content):
     plain = strip_arabic_marks(content)
-    screen_lines = re.findall(r"نص الشاشة\\s*:\\s*([^\\n]+)", plain)
+    screen_lines = re.findall(r"نص الشاشة\s*:\s*([^\n]+)", plain)
     known_typos = ("الشاطع", "اضوار", "هاذا", "اللذي", "الزمنه")
     return [typo for line in screen_lines for typo in known_typos if typo in line]
