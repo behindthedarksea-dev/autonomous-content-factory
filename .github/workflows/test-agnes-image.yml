@@ -35,7 +35,7 @@ jobs:
               raise SystemExit("AGNES_API_KEY secret is missing; no image request was sent.")
           payload = {
               "model": "agnes-image-2.5-flash",
-              "prompt": "A mysterious abandoned ship in the middle of a vast dark ocean at night, dense gray sea fog, a tiny distant dim white light, almost black shadows, very dark navy water, cinematic photorealistic true-crime documentary photography, subtle film grain, no people, no text, no logos. Vertical 9:16 composition.",
+              "prompt": "A quiet empty archive room inside an old public library at night, a simple wooden desk with a closed notebook and a small desk lamp, realistic ordinary interior details, balanced natural-looking exposure, photorealistic documentary photography, subtle film grain, no people, no readable text, no logos, no decorative scenery. Vertical 9:16 composition.",
               "size": "2K",
               "ratio": "9:16",
               "return_base64": True,
