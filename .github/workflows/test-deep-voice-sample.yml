@@ -36,7 +36,7 @@ jobs:
 
       - name: Download and process existing MP3 (no ElevenLabs request)
         env:
-          DRIVE_FILE_ID: ${{ inputs.drive_file_id }}
+          DRIVE_FILE_ID: ${{ github.event.inputs.drive_file_id || '1gM1LOWvz9unG1S054Jfwx4nE-4poWyfa' }}
         run: python test_deep_voice_sample.py
 
       - name: Save original and processed audio as downloadable artifacts
