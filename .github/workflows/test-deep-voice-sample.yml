@@ -1,6 +1,9 @@
 name: Test Deep Voice on Existing ElevenLabs Audio
 
 on:
+  push:
+    paths:
+      - ".github/workflows/test-deep-voice-sample.yml"
   workflow_dispatch:
     inputs:
       drive_file_id:
