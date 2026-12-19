@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageEnhance, ImageOps
 
 PROMPT_DIR = Path("content")
 OUTPUT_SIZE = (720, 1600)
@@ -226,6 +226,32 @@ def generate_source_image(api_key, prompt, scene_number):
         raise RuntimeError(f"Scene {scene_number}: source image is empty or exceeds 20 MB.")
     return image_bytes
 
+def apply_channel_theme(image):
+    """
+    Apply Behind The Dark Sea's visual identity after generation, without
+    changing the scene content: deep near-black shadows, restrained navy
+    midtones, fog-gray highlights, and very limited soft-white highlights.
+    """
+    image = image.convert("RGB")
+    image = ImageEnhance.Color(image).enhance(0.78)
+    image = ImageEnhance.Contrast(image).enhance(1.12)
+    image = ImageEnhance.Brightness(image).enhance(0.90)
+
+    # A restrained monochrome navy/fog grade blended with the original keeps
+    # natural skin tones and story-specific colors recognizable.
+    luminance = ImageOps.grayscale(image)
+    graded = ImageOps.colorize(
+        luminance,
+        black="#030609",
+        blackpoint=0,
+        white="#c4cbd1",
+        whitepoint=255,
+        mid="#172536",
+    )
+    image = Image.blend(image, graded, 0.38)
+    return image
+
+
 def finalize_png(source_bytes, scene_number):
     try:
         from io import BytesIO
@@ -255,6 +281,7 @@ def finalize_png(source_bytes, scene_number):
                 OUTPUT_SIZE,
                 resample=Image.Resampling.LANCZOS,
             )
+            final = apply_channel_theme(final)
             output = BytesIO()
             final.save(output, format="PNG", optimize=True)
             result = output.getvalue()
@@ -401,19 +428,19 @@ def main():
             "height": OUTPUT_SIZE[1],
             "drive_url": result.get("webViewLink"),
         })
-        print(f"IMAGE_SAVED scene={scene_number} dimensions=720x1280 drive_url={result.get('webViewLink')}")
+        print(f"IMAGE_SAVED scene={scene_number} dimensions=720x1600 drive_url={result.get('webViewLink')}")
     output_dir = Path("content") / "images" / datetime.now(timezone.utc).strftime("%Y-%m-%d")
     output_dir.mkdir(parents=True, exist_ok=True)
     manifest = {
         "source_prompts": source.as_posix(),
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "count": len(results),
-        "final_dimensions": "720x1280 (exact 9:16)",
+        "final_dimensions": "720x1600 (exact 9:20; channel theme grade applied)",
         "images": results,
     }
     manifest_path = output_dir / "image_manifest.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"IMAGE_GENERATION_SUCCESS: {len(results)} finalized exact-9:16 720x1280 images saved to Google Drive.")
+    print(f"IMAGE_GENERATION_SUCCESS: {len(results)} finalized exact-9:20 720x1600 images with channel theme grade saved to Google Drive.")
     print(f"IMAGE_MANIFEST: {manifest_path}")
 
 
