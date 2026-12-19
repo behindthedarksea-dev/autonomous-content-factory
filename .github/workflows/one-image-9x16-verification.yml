@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   generate-one-image:
-    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[RUN_ONE_IMAGE_9X16_TEST]') }}
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[RUN_ONE_IMAGE_9X20_TEST]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
