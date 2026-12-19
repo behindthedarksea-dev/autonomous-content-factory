@@ -21,7 +21,12 @@ STYLE_SUFFIX = (
     "Use believable natural or practical lighting appropriate to the described location and time. "
     "Realistic textures, clear subject focus, coherent anatomy, and subtle film grain. "
     "Do not add scenery, locations, people, objects, or visual motifs that are not explicitly "
-    "described in the scene prompt. No text, captions, logos, watermarks, borders, or UI."
+    "described in the scene prompt. No text, captions, logos, watermarks, borders, or UI. "
+    "Full-bleed edge-to-edge vertical image: the actual scene must extend continuously to the top, "
+    "bottom, left, and right edges of the canvas. Fill the entire 9:16 frame with scene content. "
+    "Absolutely no letterboxing, pillarboxing, blank bands, empty margins, padding, inset frames, "
+    "or artificial solid-color space at the top or bottom. Compose the subject and environment "
+    "within the full-height frame, not inside a smaller image placed on a larger canvas."
 )
 
 
