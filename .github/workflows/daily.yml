@@ -2,6 +2,12 @@ name: Daily Content Generator
 
 on:
   workflow_dispatch:
+    inputs:
+      resume_image_file_ids:
+        description: 'Existing Google Drive image IDs by scene (leave {} only for a fresh image generation run)'
+        required: false
+        type: string
+        default: '{}'
 
 permissions:
   contents: write
@@ -60,6 +66,7 @@ jobs:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
           IMAGE_REQUEST_INTERVAL_SECONDS: "150"
+          RESUME_IMAGE_FILE_IDS: ${{ inputs.resume_image_file_ids }}
         run: python generate_images.py
       - name: Install FFmpeg and Arabic subtitle fonts
         run: |
