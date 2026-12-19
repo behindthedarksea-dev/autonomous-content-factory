@@ -76,6 +76,23 @@ def ffprobe_duration(path):
     return duration
 
 
+def validate_scene_image(path):
+    result = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0",
+         "-show_entries", "stream=width,height", "-of", "json", str(path)],
+        check=True, capture_output=True, text=True,
+    )
+    streams = json.loads(result.stdout).get("streams") or []
+    if not streams:
+        raise RuntimeError(f"Scene image has no readable video stream: {path}")
+    dimensions = (int(streams[0]["width"]), int(streams[0]["height"]))
+    if dimensions != (720, 1280):
+        raise RuntimeError(
+            f"Scene image {path} is {dimensions[0]}x{dimensions[1]}; "
+            "expected exact 9:16 dimensions 720x1280. Re-run image normalization."
+        )
+
+
 def dark_voice_filter():
     # Slightly reduce the heavy rasp while retaining a calm mysterious tone.
     # Compensate tempo so the processed voice stays synchronized with captions.
@@ -197,6 +214,8 @@ def main():
     missing = [str(path) for path in images if not path.exists()]
     if missing:
         raise FileNotFoundError("Missing scene images: " + ", ".join(missing))
+    for image in images:
+        validate_scene_image(image)
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     duration = ffprobe_duration(audio)
@@ -230,12 +249,11 @@ def main():
         if i < len(scene_durations) - 1:
             fade_start = max(0.0, scene_duration - 0.35)
             fade_out = f",fade=t=out:st={fade_start:.4f}:d=0.35"
-        # Full-screen 9:16 framing: scale to cover, then crop to exact canvas.
-        # This deliberately removes all top/bottom/side empty bands; no blurred background.
+        # Source images are validated as exact 9:16 (720x1280), so resize
+        # directly to the 1080x1920 canvas without cropping or empty bands.
         fade_in = ",fade=t=in:st=0:d=0.55"
         filters.append(
-            f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,"
-            f"crop=1080:1920,setsar=1,fps=30,format=yuv420p{fade_in}{fade_out}[v{i}]"
+            f"[{i}:v]scale=1080:1920,setsar=1,fps=30,format=yuv420p{fade_in}{fade_out}[v{i}]"
         )
     filters.append("".join(f"[v{i}]" for i in range(7)) + "concat=n=7:v=1:a=0[base]")
     # Apply the channel's navy/black identity after image generation, in post.
@@ -300,7 +318,7 @@ def main():
         "scene_timing": "Seven scene intervals are proportionally mapped to actual narration duration, with up to one second of final visual hold.",
         "subtitle_timing": "ElevenLabs character-level alignment displayed one word at a time; quoted dialogue remains grouped; Arabic diacritics hidden in displayed captions only",
         "subtitle_position": "Bottom aligned with 65px vertical margin",
-        "image_framing": "Full-bleed 1080x1920: scale-to-cover and center-crop every scene to exact 9:16; no inset image and no blurred background. Some source edges may be cropped.",
+        "image_framing": "Full-bleed 1080x1920: exact 9:16 source images (720x1280) resized directly to canvas; no crop, no inset image, no blurred background, and no empty bands.",
         "color_grading": "Post-production FFmpeg color grade: near-black shadows with restrained deep-navy shadow/midtone tint, muted saturation and controlled highlights; no ocean objects are generated for branding.",
         "subtitles": str(subtitles),
         "video": str(output),
