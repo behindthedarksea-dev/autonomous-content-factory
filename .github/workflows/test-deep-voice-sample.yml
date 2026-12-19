@@ -1,0 +1,46 @@
+name: Test Deep Voice on Existing ElevenLabs Audio
+
+on:
+  workflow_dispatch:
+    inputs:
+      drive_file_id:
+        description: "Google Drive file ID for the existing MP3"
+        required: true
+        type: string
+        default: "1gM1LOWvz9unG1S054Jfwx4nE-4poWyfa"
+
+permissions:
+  contents: read
+
+jobs:
+  process-sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install download helper and FFmpeg
+        run: |
+          pip install "gdown>=5.2,<6"
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Download and process existing MP3 (no ElevenLabs request)
+        env:
+          DRIVE_FILE_ID: ${{ inputs.drive_file_id }}
+        run: python test_deep_voice_sample.py
+
+      - name: Save original and processed audio as downloadable artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: behind-dark-sea-deep-voice-sample
+          path: |
+            audio_sample_original.mp3
+            audio_sample_deep_voice.mp3
+          retention-days: 7
