@@ -86,10 +86,10 @@ def validate_scene_image(path):
     if not streams:
         raise RuntimeError(f"Scene image has no readable video stream: {path}")
     dimensions = (int(streams[0]["width"]), int(streams[0]["height"]))
-    if dimensions != (720, 1280):
+    if dimensions != (720, 1600):
         raise RuntimeError(
             f"Scene image {path} is {dimensions[0]}x{dimensions[1]}; "
-            "expected exact 9:16 dimensions 720x1280. Re-run image normalization."
+            "expected exact 9:20 dimensions 720x1600. Re-run image normalization."
         )
 
 
@@ -249,11 +249,11 @@ def main():
         if i < len(scene_durations) - 1:
             fade_start = max(0.0, scene_duration - 0.35)
             fade_out = f",fade=t=out:st={fade_start:.4f}:d=0.35"
-        # Source images are validated as exact 9:16 (720x1280), so resize
-        # directly to the 1080x1920 canvas without cropping or empty bands.
+        # Source images are validated as exact 9:20 (720x1600), so resize
+        # directly to the 1080x2400 canvas without cropping or empty bands.
         fade_in = ",fade=t=in:st=0:d=0.55"
         filters.append(
-            f"[{i}:v]scale=1080:1920,setsar=1,fps=30,format=yuv420p{fade_in}{fade_out}[v{i}]"
+            f"[{i}:v]scale=1080:2400,setsar=1,fps=30,format=yuv420p{fade_in}{fade_out}[v{i}]"
         )
     filters.append("".join(f"[v{i}]" for i in range(7)) + "concat=n=7:v=1:a=0[base]")
     # Apply the channel's navy/black identity after image generation, in post.
@@ -265,7 +265,7 @@ def main():
     filters.append(
         f"[graded]subtitles={subtitles.as_posix()}:"
         "force_style='FontName=Noto Naskh Arabic,FontSize=30,PrimaryColour=&H00FFFFFF,"
-        "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=65'[vout]"
+        "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=650'[vout]"
     )
     # Create a standalone deep-voice MP3 while preserving the original TTS file.
     processed_audio = AUDIO_DIR / f"{source.stem}_deep_voice.mp3"
@@ -290,7 +290,7 @@ def main():
         "-i", str(processed_audio), "-filter_complex", ";".join(filters),
         "-map", "[vout]", "-map", "7:a:0",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-        "-pix_fmt", "yuv420p", "-r", "30", "-s", "1080x1920",
+        "-pix_fmt", "yuv420p", "-r", "30", "-s", "1080x2400",
         "-c:a", "aac", "-b:a", "192k", "-af", "apad=pad_dur=1", "-t", f"{final_target_duration:.3f}",
         "-movflags", "+faststart", str(output),
     ]
@@ -317,8 +317,8 @@ def main():
         "scene_transition": "0.55-second fade-in for every scene and 0.35-second fade-out at scene boundaries",
         "scene_timing": "Seven scene intervals are proportionally mapped to actual narration duration, with up to one second of final visual hold.",
         "subtitle_timing": "ElevenLabs character-level alignment displayed one word at a time; quoted dialogue remains grouped; Arabic diacritics hidden in displayed captions only",
-        "subtitle_position": "Bottom aligned with 65px vertical margin",
-        "image_framing": "Full-bleed 1080x1920: exact 9:16 source images (720x1280) resized directly to canvas; no crop, no inset image, no blurred background, and no empty bands.",
+        "subtitle_position": "Placed inside the upper 80 percent 9:16-compatible safe viewport, 650px above the bottom of the 9:20 master.",
+        "image_framing": "9:20 master 1080x2400 from 720x1600 images. Agnes 9:16 source is center-cropped horizontally to 9:20; critical content stays within central width and upper 80 percent so a bottom-only 20 percent crop can produce a 9:16 viewport.",
         "color_grading": "Post-production FFmpeg color grade: near-black shadows with restrained deep-navy shadow/midtone tint, muted saturation and controlled highlights; no ocean objects are generated for branding.",
         "subtitles": str(subtitles),
         "video": str(output),
