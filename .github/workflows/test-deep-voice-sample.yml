@@ -47,4 +47,5 @@ jobs:
           path: |
             audio_sample_original.mp3
             audio_sample_deep_voice.mp3
+            audio_sample_deeper_whisper.mp3
           retention-days: 7
