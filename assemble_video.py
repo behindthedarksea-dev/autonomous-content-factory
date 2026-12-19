@@ -230,16 +230,12 @@ def main():
         if i < len(scene_durations) - 1:
             fade_start = max(0.0, scene_duration - 0.35)
             fade_out = f",fade=t=out:st={fade_start:.4f}:d=0.35"
-        # Fill the canvas with a softly blurred, darkened copy of the scene;
-        # preserve the complete original image in front to avoid empty bands.
+        # Full-screen 9:16 framing: scale to cover, then crop to exact canvas.
+        # This deliberately removes all top/bottom/side empty bands; no blurred background.
         fade_in = ",fade=t=in:st=0:d=0.55"
         filters.append(
-            f"[{i}:v]split=2[bgsrc{i}][fgsrc{i}];"
-            f"[bgsrc{i}]scale=1080:1920:force_original_aspect_ratio=increase,"
-            f"crop=1080:1920,boxblur=28:10,eq=brightness=-0.16:saturation=0.78[bg{i}];"
-            f"[fgsrc{i}]scale=994:1766:force_original_aspect_ratio=decrease[fg{i}];"
-            f"[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30,"
-            f"format=yuv420p{fade_in}{fade_out}[v{i}]"
+            f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,"
+            f"crop=1080:1920,setsar=1,fps=30,format=yuv420p{fade_in}{fade_out}[v{i}]"
         )
     filters.append("".join(f"[v{i}]" for i in range(7)) + "concat=n=7:v=1:a=0[base]")
     # Apply the channel's navy/black identity after image generation, in post.
@@ -304,7 +300,7 @@ def main():
         "scene_timing": "Seven scene intervals are proportionally mapped to actual narration duration, with up to one second of final visual hold.",
         "subtitle_timing": "ElevenLabs character-level alignment displayed one word at a time; quoted dialogue remains grouped; Arabic diacritics hidden in displayed captions only",
         "subtitle_position": "Bottom aligned with 65px vertical margin",
-        "image_framing": "1080x1920 canvas with a 92-percent inset original scene centered over a full-canvas softly blurred enlargement of the same image, visibly filling the top, bottom and side margins",
+        "image_framing": "Full-bleed 1080x1920: scale-to-cover and center-crop every scene to exact 9:16; no inset image and no blurred background. Some source edges may be cropped.",
         "color_grading": "Post-production FFmpeg color grade: near-black shadows with restrained deep-navy shadow/midtone tint, muted saturation and controlled highlights; no ocean objects are generated for branding.",
         "subtitles": str(subtitles),
         "video": str(output),
