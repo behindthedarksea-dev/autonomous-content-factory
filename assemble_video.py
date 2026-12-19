@@ -202,6 +202,7 @@ def upload_video(path):
     return result
 
 
+# Subtitle margins are expressed in libass script units, not output pixels.
 def main():
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
         raise RuntimeError("FFmpeg and FFprobe are not installed.")
