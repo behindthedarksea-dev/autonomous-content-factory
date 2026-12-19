@@ -35,6 +35,28 @@ def latest_prompt_file():
     return max(files, key=lambda p: p.name)
 
 
+def clean_agnes_prompt(text):
+    # Remove marine-scene sentences and explicit color/palette wording before
+    # any prompt reaches Agnes. Preserve the scene's actual actions and lighting.
+    marine_terms = re.compile(
+        r"\b(?:sea|ocean|seascape|coastline|coast|beach|ship|boat|navy|"
+        r"marine|seafront|waterfront)\b",
+        re.IGNORECASE,
+    )
+    color_terms = re.compile(
+        r"\b(?:black|white|gray|grey|blue|red|green|yellow|orange|purple|"
+        r"pink|brown|cyan|magenta|teal|beige|gold|silver|monochrome|"
+        r"grayscale|colour|color|colors|colours|palette|tint|colorgrading|"
+        r"colourgrading|desaturated|saturated)\b",
+        re.IGNORECASE,
+    )
+    sentences = re.split(r"(?<=[.!?])\s+", text)
+    sentences = [sentence for sentence in sentences if not marine_terms.search(sentence)]
+    cleaned = " ".join(sentences)
+    cleaned = color_terms.sub("", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
 def extract_prompts(markdown):
     matches = list(re.finditer(r"(?m)^##\s*المشهد\s+(\d+)\s*$", markdown))
     numbers = [int(m.group(1)) for m in matches]
@@ -48,14 +70,19 @@ def extract_prompts(markdown):
         prompt = markdown[match.end():end].strip()
         prompt = re.sub(r"^\[[^\]]*\]\s*", "", prompt)
         prompt = re.sub(r"\s+", " ", prompt).strip()
+        prompt = clean_agnes_prompt(prompt)
         if len(prompt) < 80:
-            raise RuntimeError(f"Scene {i + 1} prompt is too short ({len(prompt)} chars).")
-        combined = f"{prompt} {STYLE_SUFFIX}"
+            raise RuntimeError(f"Scene {i + 1} prompt is too short after cleaning ({len(prompt)} chars).")
+        combined = clean_agnes_prompt(f"{prompt} {STYLE_SUFFIX}")
         if len(combined) > 2048:
-            combined = prompt[:2048 - len(STYLE_SUFFIX) - 1].rstrip() + " " + STYLE_SUFFIX
+            combined = combined[:2048].rstrip()
+        if re.search(r"\b(?:sea|ocean|seascape|coastline|beach|ship|boat|navy|"
+                     r"black|white|gray|grey|blue|red|green|yellow|orange|purple|"
+                     r"pink|brown|cyan|magenta|teal|beige|gold|silver|palette|tint)\b",
+                     combined, re.IGNORECASE):
+            raise RuntimeError(f"Scene {i + 1}: marine or color wording remains in Agnes prompt.")
         prompts.append(combined)
     return prompts
-
 
 def request_json(url, api_key, payload, timeout=240, max_attempts=6):
     body = json.dumps(payload).encode("utf-8")
