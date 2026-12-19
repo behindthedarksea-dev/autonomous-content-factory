@@ -53,8 +53,8 @@ def extract_narration(markdown: str) -> str:
 
 def build_performance_text(narration: str) -> str:
     """Add restrained phrase-level pauses without changing subtitle source text."""
-    text = re.sub(r"([.!؟])\\s+", r'\\1 <break time="0.38s" /> ', narration)
-    text = re.sub(r"([،؛])\\s+", r'\\1 <break time="0.16s" /> ', text)
+    text = re.sub(r"([.!؟])\s+", r'\1 <break time="0.38s" /> ', narration)
+    text = re.sub(r"([،؛])\s+", r'\1 <break time="0.16s" /> ', text)
     return text.strip()
 
 
