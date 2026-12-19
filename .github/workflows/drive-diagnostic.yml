@@ -1,0 +1,64 @@
+name: Drive Upload Diagnostic
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/drive-diagnostic.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Test Worker Drive upload with a tiny synthetic PNG
+        env:
+          IMAGE_WORKER_URL: ${{ secrets.IMAGE_WORKER_URL }}
+          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os, struct, zlib, urllib.request, urllib.error, json
+          def chunk(kind, data):
+              return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xffffffff)
+          raw = b"\x00\x00\x00\x00"
+          png = (b"\x89PNG\r\n\x1a\n" +
+                 chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0)) +
+                 chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+          endpoint = os.environ["IMAGE_WORKER_URL"].rstrip("/") + "/drive/upload"
+          key = os.environ["MCP_API_KEY"]
+          if not endpoint.startswith("https://") or not key:
+              raise SystemExit("Missing IMAGE_WORKER_URL or MCP_API_KEY secret.")
+          req = urllib.request.Request(
+              endpoint, data=png,
+              headers={
+                  "Authorization": "Bearer " + key,
+                  "Content-Type": "image/png",
+                  "Content-Length": str(len(png)),
+                  "X-File-Name": "BehindDarkSea_DriveDiagnostic_1x1.png",
+                  "User-Agent": "BehindTheDarkSea-DriveDiagnostic/1.0",
+              }, method="POST")
+          try:
+              with urllib.request.urlopen(req, timeout=90) as response:
+                  data = response.read(8192).decode("utf-8", errors="replace")
+                  print("DIAGNOSTIC_HTTP_STATUS:", response.status)
+                  print("DIAGNOSTIC_RESPONSE:", data[:4000])
+                  try:
+                      result = json.loads(data)
+                      if result.get("uploaded") and result.get("id"):
+                          print("DIAGNOSTIC_UPLOAD_SUCCESS: file_id=" + str(result["id"]))
+                      else:
+                          raise SystemExit("Worker returned HTTP success but an incomplete upload response.")
+                  except json.JSONDecodeError:
+                      raise SystemExit("Worker returned a non-JSON success response.")
+          except urllib.error.HTTPError as e:
+              detail = e.read(16000).decode("utf-8", errors="replace")
+              print("DIAGNOSTIC_HTTP_STATUS:", e.code)
+              print("DIAGNOSTIC_CF_RAY:", e.headers.get("cf-ray", "unavailable"))
+              print("DIAGNOSTIC_CONTENT_TYPE:", e.headers.get("Content-Type", "unknown"))
+              print("DIAGNOSTIC_RESPONSE_BODY:", detail[:6000] or "No response body")
+              raise SystemExit("Drive diagnostic upload failed.")
+          PY
