@@ -330,12 +330,39 @@ def upload_final_image(endpoint, api_key, image_bytes, scene_number):
                 raise RuntimeError(f"Scene {scene_number}: Drive upload response was incomplete.")
             return result
         except urllib.error.HTTPError as error:
+            # Capture the Worker response body and correlation headers so a 5xx
+            # can be diagnosed from Actions logs without exposing credentials.
+            raw_error = error.read(16_384).decode("utf-8", errors="replace")
+            request_id = (
+                error.headers.get("cf-ray")
+                or error.headers.get("x-request-id")
+                or error.headers.get("request-id")
+                or "unavailable"
+            )
+            content_type = error.headers.get("Content-Type", "unknown")
+            detail = raw_error[:2000] if raw_error else "No response body."
+            try:
+                error_data = json.loads(raw_error)
+                detail = str(
+                    error_data.get("error")
+                    or error_data.get("message")
+                    or error_data.get("detail")
+                    or detail
+                )[:2000]
+                request_id = error_data.get("request_id") or request_id
+            except (json.JSONDecodeError, AttributeError):
+                pass
+            diagnostic = (
+                f"Drive upload failed: HTTP {error.code}; scene={scene_number}; "
+                f"attempt={attempt}/4; request_id={request_id}; "
+                f"content_type={content_type}; response={detail}"
+            )
+            print(f"DRIVE_UPLOAD_HTTP_ERROR: {diagnostic}", flush=True)
             if error.code not in retryable_statuses or attempt == 4:
-                raise
+                raise RuntimeError(diagnostic) from error
             delay = min(30, 3 * (2 ** (attempt - 1)))
             print(
-                f"Temporary Drive upload HTTP {error.code} for scene {scene_number}; "
-                f"retrying attempt {attempt + 1}/4 in {delay}s...",
+                f"Temporary Drive upload failure; retrying attempt {attempt + 1}/4 in {delay}s...",
                 flush=True,
             )
             time.sleep(delay)
