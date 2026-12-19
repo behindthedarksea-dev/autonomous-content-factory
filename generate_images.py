@@ -26,7 +26,14 @@ STYLE_SUFFIX = (
     "bottom, left, and right edges of the canvas. Fill the entire 9:16 frame with scene content. "
     "Absolutely no letterboxing, pillarboxing, blank bands, empty margins, padding, inset frames, "
     "or artificial solid-color space at the top or bottom. Compose the subject and environment "
-    "within the full-height frame, not inside a smaller image placed on a larger canvas."
+    "within the full-height frame, not inside a smaller image placed on a larger canvas. "
+    "Use purposeful close or medium-close framing suited to the described action, rather than a distant wide shot. "
+    "The main person, object, or action should occupy most of the vertical frame, ideally about 70 to 85 percent "
+    "of its height when the scene allows. Keep the camera close enough to make the story action immediately clear. "
+    "Avoid excessive headroom, large empty ceilings, oversized empty floors, and unused space above or below "
+    "the subject. Position the key subject near the visual center while keeping all story-critical objects visible. "
+    "Do not cut off faces, heads, hands, or objects essential to understanding the scene; widen the framing only "
+    "as much as needed to preserve those essential details."
 )
 
 
