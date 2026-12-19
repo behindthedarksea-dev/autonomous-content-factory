@@ -206,8 +206,13 @@ def main():
             "The video was not assembled or uploaded; adjust the narration before retrying."
         )
     intervals = extract_scene_intervals(source.read_text(encoding="utf-8"))
-    scale = 1.0
-    scene_durations = [(end - start) * scale for start, end in intervals]
+    # Fit the seven story scenes to the actual narration duration instead of
+    # leaving the final scene after the voice has already ended.
+    timeline_scale = duration / 150.0
+    end_hold = min(1.0, max(0.0, 150.0 - duration))
+    scene_durations = [(end - start) * timeline_scale for start, end in intervals]
+    scene_durations[-1] += end_hold
+    final_target_duration = duration + end_hold
     alignment_path = AUDIO_DIR / f"{source.stem}_alignment.json"
     if not alignment_path.exists():
         raise FileNotFoundError(f"ElevenLabs character timing data is missing: {alignment_path}")
@@ -232,13 +237,19 @@ def main():
             f"[{i}:v]split=2[bgsrc{i}][fgsrc{i}];"
             f"[bgsrc{i}]scale=1080:1920:force_original_aspect_ratio=increase,"
             f"crop=1080:1920,boxblur=28:10,eq=brightness=-0.16:saturation=0.78[bg{i}];"
-            f"[fgsrc{i}]scale=1080:1920:force_original_aspect_ratio=decrease[fg{i}];"
+            f"[fgsrc{i}]scale=994:1766:force_original_aspect_ratio=decrease[fg{i}];"
             f"[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30,"
             f"format=yuv420p{fade_in}{fade_out}[v{i}]"
         )
     filters.append("".join(f"[v{i}]" for i in range(7)) + "concat=n=7:v=1:a=0[base]")
+    # Apply the channel's navy/black identity after image generation, in post.
     filters.append(
-        f"[base]subtitles={subtitles.as_posix()}:"
+        "[base]colorbalance=rs=-0.02:gs=-0.01:bs=0.10:"
+        "rm=-0.015:gm=0:bm=0.055:rh=0:gh=0:bh=0.01,"
+        "eq=contrast=1.06:saturation=0.92[graded]"
+    )
+    filters.append(
+        f"[graded]subtitles={subtitles.as_posix()}:"
         "force_style='FontName=Noto Naskh Arabic,FontSize=30,PrimaryColour=&H00FFFFFF,"
         "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=65'[vout]"
     )
@@ -266,17 +277,17 @@ def main():
         "-map", "[vout]", "-map", "7:a:0",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
         "-pix_fmt", "yuv420p", "-r", "30", "-s", "1080x1920",
-        "-c:a", "aac", "-b:a", "192k", "-af", "apad=pad_dur=1", "-t", "150",
+        "-c:a", "aac", "-b:a", "192k", "-af", "apad=pad_dur=1", "-t", f"{final_target_duration:.3f}",
         "-movflags", "+faststart", str(output),
     ]
     subprocess.run(command, check=True)
     if not output.exists() or output.stat().st_size < 100_000:
         raise RuntimeError("FFmpeg did not create a valid MP4.")
     final_duration = ffprobe_duration(output)
-    if abs(final_duration - 150.0) > 0.15:
+    if abs(final_duration - final_target_duration) > 0.15:
         output.unlink(missing_ok=True)
         raise RuntimeError(
-            f"FINAL_DURATION_CHECK_FAILED: MP4 is {final_duration:.2f}s; required duration is exactly 150 seconds. "
+            f"FINAL_DURATION_CHECK_FAILED: MP4 is {final_duration:.2f}s; expected {final_target_duration:.2f}s. "
             "The video was deleted locally and was not uploaded."
         )
     drive = upload_video(output)
@@ -290,9 +301,11 @@ def main():
         "scene_intervals_source_seconds": [{"start": start, "end": end} for start, end in intervals],
         "scene_durations_audio_seconds": [round(value, 3) for value in scene_durations],
         "scene_transition": "0.55-second fade-in for every scene and 0.35-second fade-out at scene boundaries",
-        "subtitle_timing": "ElevenLabs character-level alignment grouped into five-word captions; Arabic diacritics hidden in displayed captions only",
+        "scene_timing": "Seven scene intervals are proportionally mapped to actual narration duration, with up to one second of final visual hold.",
+        "subtitle_timing": "ElevenLabs character-level alignment displayed one word at a time; quoted dialogue remains grouped; Arabic diacritics hidden in displayed captions only",
         "subtitle_position": "Bottom aligned with 65px vertical margin",
-        "image_framing": "1080x1920 canvas with full original scene centered over a softly blurred, darkened enlargement of the same image to avoid empty bands",
+        "image_framing": "1080x1920 canvas with a 92-percent inset original scene centered over a full-canvas softly blurred enlargement of the same image, visibly filling the top, bottom and side margins",
+        "color_grading": "Post-production FFmpeg color grade: near-black shadows with restrained deep-navy shadow/midtone tint, muted saturation and controlled highlights; no ocean objects are generated for branding.",
         "subtitles": str(subtitles),
         "video": str(output),
         "duration_seconds": round(final_duration, 2),
