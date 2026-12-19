@@ -1,0 +1,45 @@
+name: One Image 9x16 Verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/one-image-9x16-test.trigger"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-one-image:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[RUN_ONE_IMAGE_9X16_TEST]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image processing dependency
+        run: pip install "Pillow>=10.4.0"
+      - name: Validate prepared image prompts
+        run: python generate_image_prompts.py
+      - name: Generate exactly one Agnes image
+        env:
+          IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+          IMAGE_SCENE_LIMIT: "1"
+          IMAGE_REQUEST_INTERVAL_SECONDS: "0"
+        run: python generate_images.py
+      - name: Upload generated image and manifest
+        if: ${{ success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: one-image-exact-9x16-verification
+          path: |
+            video_assets/images/scene_01.png
+            content/images/**/image_manifest.json
+          retention-days: 7
