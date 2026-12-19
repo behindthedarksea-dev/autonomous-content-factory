@@ -265,7 +265,7 @@ def main():
     filters.append(
         f"[graded]subtitles={subtitles.as_posix()}:"
         "force_style='FontName=Noto Naskh Arabic,FontSize=30,PrimaryColour=&H00FFFFFF,"
-        "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=650'[vout]"
+        "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=75'[vout]"
     )
     # Create a standalone deep-voice MP3 while preserving the original TTS file.
     processed_audio = AUDIO_DIR / f"{source.stem}_deep_voice.mp3"
@@ -317,7 +317,7 @@ def main():
         "scene_transition": "0.55-second fade-in for every scene and 0.35-second fade-out at scene boundaries",
         "scene_timing": "Seven scene intervals are proportionally mapped to actual narration duration, with up to one second of final visual hold.",
         "subtitle_timing": "ElevenLabs character-level alignment displayed one word at a time; quoted dialogue remains grouped; Arabic diacritics hidden in displayed captions only",
-        "subtitle_position": "Placed inside the upper 80 percent 9:16-compatible safe viewport, 650px above the bottom of the 9:20 master.",
+        "subtitle_position": "Placed in the lower safe area of the 9:20 master using a scaled libass margin (75 script units), remaining visible in the 9:16-compatible viewport.",
         "image_framing": "9:20 master 1080x2400 from 720x1600 images. Agnes 9:16 source is center-cropped horizontally to 9:20; critical content stays within central width and upper 80 percent so a bottom-only 20 percent crop can produce a 9:16 viewport.",
         "color_grading": "Post-production FFmpeg color grade: near-black shadows with restrained deep-navy shadow/midtone tint, muted saturation and controlled highlights; no ocean objects are generated for branding.",
         "subtitles": str(subtitles),
