@@ -12,7 +12,7 @@ class VideoAssemblyTests(unittest.TestCase):
         self.assertIn("هذا اختبار للنص الصوتي", extract_narration(source))
 
     def test_removes_scene_timestamps_from_spoken_text(self):
-        spoken = " ".join(["كلمة اختبار واضحة للنص الصوتي"] * 36)
+        spoken = " ".join(["كلمة اختبار واضحة للنص الصوتي"] * 21)
         source = "النص الصوتي:\n(00:00 - 00:20) " + spoken + "\n(00:20 - 00:40) " + spoken + "\nالمشاهد:\nالمشهد 1"
         result = extract_narration(source)
         self.assertNotRegex(result, r"\d")
