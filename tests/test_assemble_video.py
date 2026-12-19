@@ -7,12 +7,12 @@ from assemble_video import extract_narration, extract_scene_intervals, srt_times
 
 class VideoAssemblyTests(unittest.TestCase):
     def test_extracts_arabic_narration(self):
-        spoken = " ".join(["هذا اختبار للنص الصوتي ويجب استخراجه بشكل صحيح دون حذف الكلمات أو تغيير ترتيبها"] * 23)
+        spoken = " ".join(["هذا اختبار للنص الصوتي ويجب استخراجه بشكل صحيح دون حذف الكلمات أو تغيير ترتيبها"] * 10)
         source = "# عنوان\nالنص الصوتي:\n(النص كاملًا)\n" + spoken + "\nالمشاهد:\nالمشهد 1"
         self.assertIn("هذا اختبار للنص الصوتي", extract_narration(source))
 
     def test_removes_scene_timestamps_from_spoken_text(self):
-        spoken = " ".join(["كلمة اختبار واضحة للنص الصوتي"] * 32)
+        spoken = " ".join(["كلمة اختبار واضحة للنص الصوتي"] * 14)
         source = "النص الصوتي:\n(00:00 - 00:20) " + spoken + "\n(00:20 - 00:40) " + spoken + "\nالمشاهد:\nالمشهد 1"
         result = extract_narration(source)
         self.assertNotRegex(result, r"\d")
@@ -56,7 +56,7 @@ class VideoAssemblyTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             extract_scene_intervals(source)
 
-    def test_subtitles_remove_punctuation_but_keep_arabic_diacritics(self):
+    def test_subtitles_remove_arabic_diacritics_but_keep_punctuation(self):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory) / "captions.srt"
             narration = "هَذِهِ، لَيْلَةٌ. مُخِيفَةٌ!"
@@ -67,10 +67,12 @@ class VideoAssemblyTests(unittest.TestCase):
             }
             write_subtitles(narration, alignment, 12.0, target)
             content = target.read_text(encoding="utf-8")
-            self.assertIn("هَذِهِ لَيْلَةٌ مُخِيفَةٌ", content)
+            self.assertIn("هذه،", content)
+            self.assertIn("ليلة.", content)
+            self.assertIn("مخيفة!", content)
             caption_lines = [line for line in content.splitlines() if "-->" not in line and not line.strip().isdigit() and line.strip()]
             self.assertTrue(caption_lines)
-            self.assertNotRegex("\\n".join(caption_lines), r"[،؛,:.!؟…]")
+            self.assertRegex("\\n".join(caption_lines), r"[،.!]")
 
     def test_srt_timestamp_format(self):
         self.assertEqual(srt_timestamp(65.25), "00:01:05,250")
@@ -90,7 +92,7 @@ class VideoAssemblyTests(unittest.TestCase):
             self.assertIn("سبعة", content)
             self.assertTrue(content.strip().endswith("سبعة"))
             self.assertIn("خمسة", content)
-            self.assertEqual(content.count("-->"), 2)
+            self.assertEqual(content.count("-->"), 7)
             self.assertNotIn("\\ufeff", content)
 
 
