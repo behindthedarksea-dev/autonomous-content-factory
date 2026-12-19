@@ -1,0 +1,103 @@
+name: Rebuild Dec 20 Video at 1.0x
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/rebuild-dec20-1x.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout updated story and 1.0x production code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg and Arabic subtitle fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fontconfig
+          sudo fc-cache -f
+          fc-match 'Noto Naskh Arabic'
+
+      - name: Restore the seven existing images from Google Drive (no image generation)
+        env:
+          IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os
+          import urllib.parse
+          import urllib.request
+          from pathlib import Path
+
+          endpoint = os.environ["IMAGE_WORKER_URL"].rstrip("/")
+          key = os.environ["MCP_API_KEY"]
+          assets = [
+              ("1byYBYwLU4DaXHim5GVEVQbjkK-1L-nl8", "video_assets/images/scene_01.png"),
+              ("1Ufk46cddYryXIwEBkYVKgCGHgrfjulV7", "video_assets/images/scene_02.png"),
+              ("1MeenJGSgcFwJwAAPYAOuDmj--yfU3X-j", "video_assets/images/scene_03.png"),
+              ("16lEeIDHsE5lEJ9oDEWwFVHDLFGjelBg5", "video_assets/images/scene_04.png"),
+              ("1jfBF_eOIyUDsmcuHDGWLAChyXIaYntKd", "video_assets/images/scene_05.png"),
+              ("1vyt5u7JmvSX_II5Z8Lb-XlAlHjAmjsTB", "video_assets/images/scene_06.png"),
+              ("1mIWU0mGj_EaxyAWhmhjM9BdQg25IqvNj", "video_assets/images/scene_07.png"),
+          ]
+          for file_id, destination in assets:
+              path = Path(destination)
+              path.parent.mkdir(parents=True, exist_ok=True)
+              url = endpoint + "/drive/download?file_id=" + urllib.parse.quote(file_id)
+              request = urllib.request.Request(url, headers={"Authorization": "Bearer " + key})
+              with urllib.request.urlopen(request, timeout=180) as response:
+                  data = response.read(25 * 1024 * 1024 + 1)
+              if not data or len(data) > 25 * 1024 * 1024:
+                  raise RuntimeError("Invalid restored image: " + destination)
+              path.write_bytes(data)
+              print(f"RESTORED {destination}: {len(data)} bytes")
+          PY
+
+      - name: Generate new 1.0x voiceover and preserve it in Drive
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
+          ELEVENLABS_API_KEY_3: ${{ secrets.ELEVENLABS_API_KEY_3 }}
+          ELEVENLABS_API_KEY_4: ${{ secrets.ELEVENLABS_API_KEY_4 }}
+          ELEVENLABS_API_KEY_5: ${{ secrets.ELEVENLABS_API_KEY_5 }}
+          ELEVENLABS_API_KEY_6: ${{ secrets.ELEVENLABS_API_KEY_6 }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_VOICE_ID_2: ${{ secrets.ELEVENLABS_VOICE_ID_2 }}
+          ELEVENLABS_VOICE_ID_3: ${{ secrets.ELEVENLABS_VOICE_ID_3 }}
+          ELEVENLABS_VOICE_ID_4: ${{ secrets.ELEVENLABS_VOICE_ID_4 }}
+          ELEVENLABS_VOICE_ID_5: ${{ secrets.ELEVENLABS_VOICE_ID_5 }}
+          ELEVENLABS_VOICE_ID_6: ${{ secrets.ELEVENLABS_VOICE_ID_6 }}
+          ELEVENLABS_MODEL_ID: eleven_multilingual_v2
+          IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+        run: python elevenlabs_tts.py
+
+      - name: Assemble and upload the updated 1.0x MP4
+        env:
+          IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+        run: python assemble_video.py
+
+      - name: Preserve finished video and subtitles as GitHub artifacts
+        if: ${{ always() && hashFiles('video/*') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: behind-dark-sea-dec20-1x-rebuilt
+          path: |
+            video/*.mp4
+            video/*.srt
+            video/*_manifest.json
+            audio/*.mp3
+            audio/*_alignment.json
+          retention-days: 30
