@@ -227,11 +227,12 @@ def finalize_png(source_bytes, scene_number):
             ratio = width / height
             if abs(ratio - (9 / 16)) > 0.015:
                 raise RuntimeError(f"Scene {scene_number}: source ratio {width}:{height} is not sufficiently close to 9:16.")
-            final = ImageOps.fit(
-                source.convert("RGB"),
+            # Preserve the entire generated frame. The source ratio can differ
+            # from exact 9:16 by a fraction of a percent, so resize directly
+            # instead of cropping any edge content.
+            final = source.convert("RGB").resize(
                 OUTPUT_SIZE,
-                method=Image.Resampling.LANCZOS,
-                centering=(0.5, 0.5),
+                resample=Image.Resampling.LANCZOS,
             )
             output = BytesIO()
             final.save(output, format="PNG", optimize=True)
