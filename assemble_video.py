@@ -77,14 +77,19 @@ def ffprobe_duration(path):
 
 
 def dark_voice_filter():
-    # Lower the narrator by about 1.44 semitones, then restore the original
-    # duration so ElevenLabs word-alignment subtitles stay synchronized.
-    pitch_ratio = 0.92
+    # Match the approved deeper whisper-like Adam sample while preserving
+    # the 0.8x ElevenLabs narration duration and subtitle synchronization.
+    pitch_ratio = 0.82
     tempo_compensation = 1.0 / pitch_ratio
     return (
         f"asetrate=44100*{pitch_ratio},aresample=44100,"
         f"atempo={tempo_compensation:.8f},"
-        "bass=g=2:f=120,treble=g=-2:f=4500"
+        "bass=g=2.0:f=105,"
+        "equalizer=f=260:t=q:w=1:g=-1.2,"
+        "equalizer=f=3000:t=q:w=1:g=-2.0,"
+        "equalizer=f=7600:t=q:w=1:g=2.0,"
+        "treble=g=-2.0:f=3900,"
+        "acompressor=threshold=-23dB:ratio=2.2:attack=18:release=240:makeup=1.7"
     )
 
 
