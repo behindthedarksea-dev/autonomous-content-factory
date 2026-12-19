@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/one-image-9x20-test.trigger"
+      - ".github/one-image-9x16-test.trigger"
   workflow_dispatch:
 
 permissions:
