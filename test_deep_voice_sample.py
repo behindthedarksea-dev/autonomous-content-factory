@@ -1,0 +1,41 @@
+import os
+import subprocess
+from pathlib import Path
+
+FILE_ID = os.getenv("DRIVE_FILE_ID", "").strip()
+if not FILE_ID:
+    raise RuntimeError("DRIVE_FILE_ID is required.")
+
+source = Path("audio_sample_original.mp3")
+output = Path("audio_sample_deep_voice.mp3")
+
+# Download the user-shared Drive file. The Drive file must be shared as
+# "Anyone with the link – Viewer" for this unauthenticated download method.
+subprocess.run(
+    ["gdown", f"https://drive.google.com/uc?id={FILE_ID}", "-O", str(source), "--fuzzy"],
+    check=True,
+)
+if not source.exists() or source.stat().st_size < 1000:
+    raise RuntimeError("Drive download failed or returned an empty file.")
+
+audio_filter = (
+    "asetrate=44100*0.92,aresample=44100,"
+    "atempo=1.08695652,bass=g=2:f=120,treble=g=-2:f=4500"
+)
+subprocess.run(
+    [
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+        "-i", str(source), "-vn", "-af", audio_filter,
+        "-codec:a", "libmp3lame", "-b:a", "192k", str(output),
+    ],
+    check=True,
+)
+if not output.exists() or output.stat().st_size < 1000:
+    raise RuntimeError("FFmpeg did not create a valid processed MP3.")
+
+probe = subprocess.run(
+    ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+     "-of", "default=noprint_wrappers=1:nokey=1", str(output)],
+    check=True, capture_output=True, text=True,
+)
+print(f"VOICE_SAMPLE_READY: {output} ({float(probe.stdout.strip()):.2f}s)")
