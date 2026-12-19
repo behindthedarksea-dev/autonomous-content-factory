@@ -45,7 +45,7 @@ def clean_agnes_prompt(text):
     )
     color_terms = re.compile(
         r"\b(?:black|white|gray|grey|blue|red|green|yellow|orange|purple|"
-        r"pink|brown|cyan|magenta|teal|beige|gold|silver|dark|monochrome|"
+        r"pink|brown|cyan|magenta|teal|beige|gold|silver|dark|neutral|warm|cool|monochrome|"
         r"grayscale|colour|color|colors|colours|palette|tint|colorgrading|"
         r"colourgrading|desaturated|saturated)\b",
         re.IGNORECASE,
