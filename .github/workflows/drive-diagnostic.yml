@@ -17,7 +17,7 @@ jobs:
     steps:
       - name: Test Worker Drive upload with a tiny synthetic PNG
         env:
-          IMAGE_WORKER_URL: ${{ secrets.IMAGE_WORKER_URL }}
+          IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
           MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
         run: |
           python - <<'PY'
