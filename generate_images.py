@@ -241,10 +241,22 @@ def finalize_png(source_bytes, scene_number):
             ratio = width / height
             if abs(ratio - (9 / 16)) > 0.015:
                 raise RuntimeError(f"Scene {scene_number}: source ratio {width}:{height} is not sufficiently close to 9:16.")
-            # Preserve the entire generated frame. The source ratio can differ
-            # from exact 9:16 by a fraction of a percent, so resize directly
-            # instead of cropping any edge content.
-            final = source.convert("RGB").resize(
+            # Apply a real centered 1.25x crop to remove excessive headroom
+            # and empty floor/ceiling from the generated composition, then
+            # resize the cropped image to the exact 9:16 delivery dimensions.
+            # This intentionally trims all four edges to preserve the aspect ratio.
+            crop_zoom = 1.25
+            crop_width = max(1, int(width / crop_zoom))
+            crop_height = max(1, int(height / crop_zoom))
+            left = (width - crop_width) // 2
+            top = (height - crop_height) // 2
+            cropped = source.crop((
+                left,
+                top,
+                left + crop_width,
+                top + crop_height,
+            ))
+            final = cropped.convert("RGB").resize(
                 OUTPUT_SIZE,
                 resample=Image.Resampling.LANCZOS,
             )
