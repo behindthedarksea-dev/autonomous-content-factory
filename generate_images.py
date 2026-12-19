@@ -234,9 +234,9 @@ def finalize_png(source_bytes, scene_number):
             if source.format != "PNG":
                 raise RuntimeError(f"Scene {scene_number}: Agnes output is not PNG.")
             width, height = source.size
-            if width < OUTPUT_SIZE[0] or height < OUTPUT_SIZE[1]:
+            if width < 720 or height < 1280:
                 raise RuntimeError(
-                    f"Scene {scene_number}: source is only {width}x{height}; refusing to upscale beyond the native 1K output size."
+                    f"Scene {scene_number}: source is only {width}x{height}; refusing to upscale beyond the native 1K source dimensions."
                 )
             ratio = width / height
             if abs(ratio - (9 / 16)) > 0.015:
