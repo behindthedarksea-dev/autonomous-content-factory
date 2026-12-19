@@ -1,10 +1,10 @@
-name: One Image 9x16 Verification
+name: One Image 9x20 Verification
 
 on:
   push:
     branches: [main]
     paths:
-      - ".github/one-image-9x16-test.trigger"
+      - ".github/one-image-9x20-test.trigger"
   workflow_dispatch:
 
 permissions:
@@ -38,7 +38,7 @@ jobs:
         if: ${{ success() }}
         uses: actions/upload-artifact@v4
         with:
-          name: one-image-exact-9x16-verification
+          name: one-image-exact-9x20-verification
           path: |
             video_assets/images/scene_01.png
             content/images/**/image_manifest.json
