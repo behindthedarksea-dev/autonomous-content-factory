@@ -76,6 +76,18 @@ def ffprobe_duration(path):
     return duration
 
 
+def dark_voice_filter():
+    # Lower the narrator by about 1.44 semitones, then restore the original
+    # duration so ElevenLabs word-alignment subtitles stay synchronized.
+    pitch_ratio = 0.92
+    tempo_compensation = 1.0 / pitch_ratio
+    return (
+        f"asetrate=44100*{pitch_ratio},aresample=44100,"
+        f"atempo={tempo_compensation:.8f},"
+        "bass=g=2:f=120,treble=g=-2:f=4500"
+    )
+
+
 def srt_timestamp(seconds):
     milliseconds = int(round(seconds * 1000))
     hours, remainder = divmod(milliseconds, 3_600_000)
@@ -207,7 +219,7 @@ def main():
         "-map", "[vout]", "-map", "7:a:0",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
         "-pix_fmt", "yuv420p", "-r", "30", "-s", "1080x1920",
-        "-c:a", "aac", "-b:a", "192k", "-af", "apad=pad_dur=1", "-t", "150",
+        "-c:a", "aac", "-b:a", "192k", "-af", dark_voice_filter() + ",apad=pad_dur=1", "-t", "150",
         "-movflags", "+faststart", str(output),
     ]
     subprocess.run(command, check=True)
