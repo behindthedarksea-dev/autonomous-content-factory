@@ -214,12 +214,31 @@ def main():
         "force_style='FontName=Noto Naskh Arabic,FontSize=30,PrimaryColour=&H00FFFFFF,"
         "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=210'[vout]"
     )
+    # Create a standalone deep-voice MP3 while preserving the original TTS file.
+    processed_audio = AUDIO_DIR / f"{source.stem}_deep_voice.mp3"
+    audio_filter = dark_voice_filter()
+    subprocess.run(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(audio),
+         "-af", audio_filter, "-c:a", "libmp3lame", "-q:a", "2", str(processed_audio)],
+        check=True,
+    )
+    if not processed_audio.exists() or processed_audio.stat().st_size < 1000:
+        raise RuntimeError("Deep-voice MP3 was not created correctly.")
+    processed_duration = ffprobe_duration(processed_audio)
+    if abs(processed_duration - duration) > 0.15:
+        processed_audio.unlink(missing_ok=True)
+        raise RuntimeError(
+            f"DEEP_VOICE_DURATION_CHECK_FAILED: source={duration:.3f}s, processed={processed_duration:.3f}s. "
+            "Video assembly stopped to protect subtitle synchronization."
+        )
+    print(f"DEEP_VOICE_AUDIO_SUCCESS: {processed_audio}; duration={processed_duration:.3f}s", flush=True)
+
     command += [
-        "-i", str(audio), "-filter_complex", ";".join(filters),
+        "-i", str(processed_audio), "-filter_complex", ";".join(filters),
         "-map", "[vout]", "-map", "7:a:0",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
         "-pix_fmt", "yuv420p", "-r", "30", "-s", "1080x1920",
-        "-c:a", "aac", "-b:a", "192k", "-af", dark_voice_filter() + ",apad=pad_dur=1", "-t", "150",
+        "-c:a", "aac", "-b:a", "192k", "-af", "apad=pad_dur=1", "-t", "150",
         "-movflags", "+faststart", str(output),
     ]
     subprocess.run(command, check=True)
