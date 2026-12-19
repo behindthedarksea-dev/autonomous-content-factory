@@ -254,7 +254,10 @@ def main():
     drive = upload_video(output)
     manifest = {
         "source_content": str(source),
-        "voiceover": str(audio),
+        "voiceover_original": str(audio),
+        "voiceover_deep_processed": str(processed_audio),
+        "voiceover_original_duration_seconds": round(duration, 3),
+        "voiceover_deep_duration_seconds": round(processed_duration, 3),
         "scene_images": [str(p) for p in images],
         "scene_intervals_source_seconds": [{"start": start, "end": end} for start, end in intervals],
         "scene_durations_audio_seconds": [round(value, 3) for value in scene_durations],
