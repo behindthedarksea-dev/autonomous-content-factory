@@ -37,8 +37,8 @@ def extract_narration(markdown):
         raise ValueError("Narration is too short.")
     if re.search(r"[0-9٠-٩۰-۹]", text):
         raise ValueError("Narration contains digits; refusing to use timecodes/numerals as spoken text.")
-    if not 190 <= len(text.split()) <= 200:
-        raise ValueError(f"Narration must contain 190-200 words for 1.0x voiceover; found {len(text.split())}.")
+    if not 210 <= len(text.split()) <= 220:
+        raise ValueError(f"Narration must contain 210-220 words for 1.0x voiceover; found {len(text.split())}.")
     return text
 
 
@@ -219,16 +219,16 @@ def main():
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     duration = ffprobe_duration(audio)
-    if duration < 120.0 or duration > 150.0:
+    if duration < 148.0 or duration > 150.0:
         raise RuntimeError(
-            f"PRODUCTION_PAUSED: ElevenLabs voiceover is {duration:.2f}s; it must be between 120 and 150 seconds. "
+            f"PRODUCTION_PAUSED: ElevenLabs voiceover is {duration:.2f}s; it must be between 148 and 150 seconds to preserve the 2:30 target. "
             "The video was not assembled or uploaded; adjust the narration before retrying."
         )
     intervals = extract_scene_intervals(source.read_text(encoding="utf-8"))
     # Fit the seven story scenes to the actual narration duration instead of
     # leaving the final scene after the voice has already ended.
     timeline_scale = duration / 150.0
-    end_hold = min(1.0, max(0.0, 150.0 - duration))
+    end_hold = min(2.0, max(0.0, 150.0 - duration))
     scene_durations = [(end - start) * timeline_scale for start, end in intervals]
     scene_durations[-1] += end_hold
     final_target_duration = duration + end_hold
