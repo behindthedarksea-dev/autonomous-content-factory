@@ -51,6 +51,13 @@ def extract_narration(markdown: str) -> str:
     return narration
 
 
+def build_performance_text(narration: str) -> str:
+    """Add restrained phrase-level pauses without changing subtitle source text."""
+    text = re.sub(r"([.!؟])\\s+", r'\\1 <break time="0.38s" /> ', narration)
+    text = re.sub(r"([،؛])\\s+", r'\\1 <break time="0.16s" /> ', text)
+    return text.strip()
+
+
 def check_exact_quota(required_characters: int, api_key: str) -> int:
     request = urllib.request.Request("https://api.elevenlabs.io/v1/user/subscription", headers={"xi-api-key": api_key, "Accept": "application/json"})
     try:
@@ -154,13 +161,13 @@ def main() -> None:
     print(f"ELEVENLABS_SELECTED_ACCOUNT: {account_number}; remaining_before_generation={remaining}", flush=True)
 
     payload = json.dumps({
-        "text": narration,
+        "text": build_performance_text(narration),
         "model_id": MODEL_ID,
         "apply_text_normalization": "on",
         "voice_settings": {
-            "stability": 0.65,
+            "stability": 0.50,
             "similarity_boost": 0.78,
-            "style": 0.0,
+            "style": 0.15,
             "speed": 0.8,
             "use_speaker_boost": True
         }
