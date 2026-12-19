@@ -14,6 +14,18 @@ from PIL import Image, ImageEnhance, ImageOps
 PROMPT_DIR = Path("content")
 OUTPUT_SIZE = (720, 1600)
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
+CHANNEL_THEME_SUFFIX = (
+    "MANDATORY CHANNEL COLOR IDENTITY — apply this palette visibly in the actual scene, not as a barely noticeable filter: "
+    "approximately 70 percent near-black / deep black darkness; 20 percent clearly visible very deep navy blue "
+    "(midnight navy, almost black but unmistakably blue) in suitable background areas, shadows, walls, clothing, "
+    "or environmental surfaces that naturally belong in this exact scene; 8 percent muted fog gray in atmospheric "
+    "haze or softly lit surfaces; and 2 percent dim soft-white light reserved for the real light source or practical "
+    "lamp when appropriate. The navy blue must be visibly recognizable as deep blue, not neutral black or gray. "
+    "Keep the overall image predominantly black. Do not invent an ocean, sea, ship, water, moon, fog, lamp, or any "
+    "object that the scene itself does not call for; express the palette through existing scene elements and "
+    "believable lighting. These percentages describe the approximate visual balance of the whole frame. "
+)
+
 STYLE_SUFFIX = (
     "Vertical 9:16 source composition for a final 9:20 master. Photorealistic cinematic documentary photography. "
     "Preserve the exact people, location, objects, and action described in the scene prompt. "
@@ -87,14 +99,15 @@ def extract_prompts(markdown):
         prompt = clean_agnes_prompt(prompt)
         if len(prompt) < 80:
             raise RuntimeError(f"Scene {i + 1} prompt is too short after cleaning ({len(prompt)} chars).")
-        combined = clean_agnes_prompt(f"{prompt} {STYLE_SUFFIX}")
+        base_prompt = clean_agnes_prompt(f"{prompt} {STYLE_SUFFIX}")
+        if re.search(r"\\b(?:sea|ocean|seascape|coastline|beach|ship|boat|navy|"
+                     r"black|white|gray|grey|blue|red|green|yellow|orange|purple|"
+                     r"pink|brown|cyan|magenta|teal|beige|gold|silver|palette|tint)\\b",
+                     base_prompt, re.IGNORECASE):
+            raise RuntimeError(f"Scene {i + 1}: forbidden marine or color wording remains in the scene prompt.")
+        combined = f"{base_prompt} {CHANNEL_THEME_SUFFIX}"
         if len(combined) > 2048:
             combined = combined[:2048].rstrip()
-        if re.search(r"\b(?:sea|ocean|seascape|coastline|beach|ship|boat|navy|"
-                     r"black|white|gray|grey|blue|red|green|yellow|orange|purple|"
-                     r"pink|brown|cyan|magenta|teal|beige|gold|silver|palette|tint)\b",
-                     combined, re.IGNORECASE):
-            raise RuntimeError(f"Scene {i + 1}: marine or color wording remains in Agnes prompt.")
         prompts.append(combined)
     return prompts
 
@@ -228,27 +241,25 @@ def generate_source_image(api_key, prompt, scene_number):
 
 def apply_channel_theme(image):
     """
-    Apply Behind The Dark Sea's visual identity after generation, without
-    changing the scene content: deep near-black shadows, restrained navy
-    midtones, fog-gray highlights, and very limited soft-white highlights.
+    Reinforce the channel's unmistakable midnight-navy palette while
+    retaining scene details, natural textures, and readable faces.
+    Prompt guidance requests the approximate 70/20/8/2 visual balance.
     """
     image = image.convert("RGB")
-    image = ImageEnhance.Color(image).enhance(0.78)
-    image = ImageEnhance.Contrast(image).enhance(1.12)
-    image = ImageEnhance.Brightness(image).enhance(0.90)
-
-    # A restrained monochrome navy/fog grade blended with the original keeps
-    # natural skin tones and story-specific colors recognizable.
+    image = ImageEnhance.Color(image).enhance(0.72)
+    image = ImageEnhance.Contrast(image).enhance(1.18)
+    image = ImageEnhance.Brightness(image).enhance(0.84)
     luminance = ImageOps.grayscale(image)
     graded = ImageOps.colorize(
         luminance,
-        black="#030609",
+        black="#020306",
         blackpoint=0,
-        white="#c4cbd1",
+        white="#aeb8c2",
         whitepoint=255,
-        mid="#172536",
+        mid="#102747",
+        midpoint=118,
     )
-    image = Image.blend(image, graded, 0.38)
+    image = Image.blend(image, graded, 0.58)
     return image
 
 
