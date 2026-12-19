@@ -1,6 +1,11 @@
 name: Daily Content Generator
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/*.md'
+      - 'content/*_image_prompts.md'
   workflow_dispatch:
     inputs:
       resume_image_file_ids:
