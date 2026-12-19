@@ -1,3 +1,3 @@
-One-time trigger for the user-approved single Agnes image verification after exact 9:16 normalization changes.
+One-time trigger for the user-approved single Agnes image verification after close-framing prompt update.
 
-Full-bleed edge-to-edge framing verification after prompt update.
+[RUN_ONE_IMAGE_9X16_TEST] Verify tighter subject framing and reduced empty space above and below.
