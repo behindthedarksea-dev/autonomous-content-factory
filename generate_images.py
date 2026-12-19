@@ -15,23 +15,13 @@ PROMPT_DIR = Path("content")
 OUTPUT_SIZE = (736, 1312)
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
 STYLE_SUFFIX = (
-    "Vertical 9:16 composition. LOCKED Behind The Dark Sea visual identity. "
-    "The palette proportions are mandatory in every single scene: about 70% near-black "
-    "blackness and deep black shadows; about 20% clearly visible, extremely dark midnight "
-    "navy-blue ocean water; about 8% desaturated charcoal-gray sea mist or atmospheric fog; "
-    "and no more than 2% very dim cold neutral-white light from the moon, a distant ship "
-    "spotlight, or a tiny practical source. The midnight navy ocean-blue must be unmistakably "
-    "visible as actual water with subtle waves, reflections, or a dark sea horizon, not merely "
-    "a vague blue color grade and never replaced by gray. Keep a visible dark-ocean element "
-    "in every scene; when the main action happens indoors or on land, integrate the sea as a "
-    "dark window view, distant horizon, wet-surface reflection, or atmospheric background "
-    "without changing the scene's main subject. Preserve the 70/20/8/2 balance; do not make "
-    "the image monochrome, grayscale, or black-and-white. Black and midnight navy must remain "
-    "the dominant colors, with low saturation and dark exposure. Use only tiny cold neutral-white "
-    "light; gray is limited to the fog. Absolutely no yellow, amber, orange, warm tungsten, gold, "
-    "red, green, cyan, purple, bright blue, colorful accents, vivid colors, or bright daylight. "
-    "Netflix true-crime documentary atmosphere, subtle film grain, photorealistic low-key "
-    "cinematic lighting. No text, captions, logos, watermarks, borders, or UI."
+    "Vertical 9:16 composition. Photorealistic cinematic documentary photography. "
+    "Preserve the exact people, location, objects, and action described in the scene prompt. "
+    "Keep recurring characters visually consistent when their appearance is specified. "
+    "Use believable natural or practical lighting appropriate to the described location and time. "
+    "Realistic textures, clear subject focus, coherent anatomy, and subtle film grain. "
+    "Do not add scenery, locations, people, objects, or visual motifs that are not explicitly "
+    "described in the scene prompt. No text, captions, logos, watermarks, borders, or UI."
 )
 
 
