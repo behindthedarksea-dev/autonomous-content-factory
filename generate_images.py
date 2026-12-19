@@ -380,7 +380,7 @@ def main():
     source = latest_prompt_file()
     prompts = extract_prompts(source.read_text(encoding="utf-8"))
     results = []
-    resume_ids = json.loads(os.environ.get("RESUME_IMAGE_FILE_IDS", "{}"))
+    resume_ids = json.loads(os.environ.get("RESUME_IMAGE_FILE_IDS") or "{}")
     if not isinstance(resume_ids, dict):
         raise RuntimeError("RESUME_IMAGE_FILE_IDS must be a JSON object mapping scene numbers to Drive file IDs.")
     interval = max(0, int(os.environ.get("IMAGE_REQUEST_INTERVAL_SECONDS", "150")))
