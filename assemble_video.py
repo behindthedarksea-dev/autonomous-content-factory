@@ -77,18 +77,18 @@ def ffprobe_duration(path):
 
 
 def dark_voice_filter():
-    # Match the approved deeper whisper-like Adam sample while preserving
-    # the 0.8x ElevenLabs narration duration and subtitle synchronization.
-    pitch_ratio = 0.82
+    # Slightly reduce the heavy rasp while retaining a calm mysterious tone.
+    # Compensate tempo so the processed voice stays synchronized with captions.
+    pitch_ratio = 0.92
     tempo_compensation = 1.0 / pitch_ratio
     return (
         f"asetrate=44100*{pitch_ratio},aresample=44100,"
         f"atempo={tempo_compensation:.8f},"
-        "bass=g=2.0:f=105,"
-        "equalizer=f=260:t=q:w=1:g=-1.2,"
-        "equalizer=f=3000:t=q:w=1:g=-2.0,"
-        "equalizer=f=7600:t=q:w=1:g=2.0,"
-        "treble=g=-2.0:f=3900,"
+        "bass=g=0.8:f=110,"
+        "equalizer=f=260:t=q:w=1:g=-0.4,"
+        "equalizer=f=3000:t=q:w=1:g=-0.8,"
+        "equalizer=f=7600:t=q:w=1:g=1.0,"
+        "treble=g=-0.8:f=3900,"
         "acompressor=threshold=-23dB:ratio=2.2:attack=18:release=240:makeup=1.7"
     )
 
@@ -127,9 +127,10 @@ def write_subtitles(narration, alignment, duration, path):
     for offset in range(0, len(timed_words), 5):
         group = timed_words[offset:offset + 5]
         chunk = " ".join(item[0] for item in group)
-        # Keep Arabic diacritics, but remove all Unicode punctuation from captions.
-        chunk = "".join(char for char in chunk if unicodedata.category(char)[0] != "P")
-        chunk = re.sub(r"\\s+", " ", chunk).strip()
+        # Keep the fully vocalized narration for TTS/alignment, but hide Arabic
+        # diacritic marks in the viewer-facing subtitle text.
+        chunk = "".join(char for char in chunk if unicodedata.category(char)[0] != "M")
+        chunk = re.sub(r"\s+", " ", chunk).strip()
         if not chunk:
             continue
         start_time = max(0.0, group[0][1])
@@ -208,16 +209,22 @@ def main():
         if i < len(scene_durations) - 1:
             fade_start = max(0.0, scene_duration - 0.35)
             fade_out = f",fade=t=out:st={fade_start:.4f}:d=0.35"
-        fade_in = ",fade=t=in:st=0:d=0.35" if i > 0 else ""
+        # Fill the canvas with a softly blurred, darkened copy of the scene;
+        # preserve the complete original image in front to avoid empty bands.
+        fade_in = ",fade=t=in:st=0:d=0.55"
         filters.append(
-            f"[{i}:v]scale=1166:2074:force_original_aspect_ratio=increase,"
-            f"crop=1080:1920:(iw-1080)/2:(ih-1920)/2,setsar=1,fps=30,format=yuv420p{fade_in}{fade_out}[v{i}]"
+            f"[{i}:v]split=2[bgsrc{i}][fgsrc{i}];"
+            f"[bgsrc{i}]scale=1080:1920:force_original_aspect_ratio=increase,"
+            f"crop=1080:1920,boxblur=28:10,eq=brightness=-0.16:saturation=0.78[bg{i}];"
+            f"[fgsrc{i}]scale=1080:1920:force_original_aspect_ratio=decrease[fg{i}];"
+            f"[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30,"
+            f"format=yuv420p{fade_in}{fade_out}[v{i}]"
         )
     filters.append("".join(f"[v{i}]" for i in range(7)) + "concat=n=7:v=1:a=0[base]")
     filters.append(
         f"[base]subtitles={subtitles.as_posix()}:"
         "force_style='FontName=Noto Naskh Arabic,FontSize=30,PrimaryColour=&H00FFFFFF,"
-        "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=210'[vout]"
+        "OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=65'[vout]"
     )
     # Create a standalone deep-voice MP3 while preserving the original TTS file.
     processed_audio = AUDIO_DIR / f"{source.stem}_deep_voice.mp3"
@@ -266,9 +273,10 @@ def main():
         "scene_images": [str(p) for p in images],
         "scene_intervals_source_seconds": [{"start": start, "end": end} for start, end in intervals],
         "scene_durations_audio_seconds": [round(value, 3) for value in scene_durations],
-        "scene_transition": "0.35-second fade at story-scene boundaries",
-        "subtitle_timing": "ElevenLabs character-level alignment grouped into five-word captions",
-        "image_framing": "1080x1920 full-screen 9:16 framing, center-cropped from vertical scene images to fit the phone screen without top/bottom letterboxing",
+        "scene_transition": "0.55-second fade-in for every scene and 0.35-second fade-out at scene boundaries",
+        "subtitle_timing": "ElevenLabs character-level alignment grouped into five-word captions; Arabic diacritics hidden in displayed captions only",
+        "subtitle_position": "Bottom aligned with 65px vertical margin",
+        "image_framing": "1080x1920 canvas with full original scene centered over a softly blurred, darkened enlargement of the same image to avoid empty bands",
         "subtitles": str(subtitles),
         "video": str(output),
         "duration_seconds": round(final_duration, 2),
