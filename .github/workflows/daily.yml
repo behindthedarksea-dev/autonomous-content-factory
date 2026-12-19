@@ -6,6 +6,7 @@ on:
     paths:
       - 'content/*.md'
       - 'content/*_image_prompts.md'
+      - 'assemble_video.py'
   workflow_dispatch:
     inputs:
       resume_image_file_ids:
