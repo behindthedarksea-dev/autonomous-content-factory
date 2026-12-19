@@ -12,10 +12,10 @@ from urllib.parse import quote
 from PIL import Image, ImageOps
 
 PROMPT_DIR = Path("content")
-OUTPUT_SIZE = (720, 1280)
+OUTPUT_SIZE = (720, 1600)
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
 STYLE_SUFFIX = (
-    "Vertical 9:16 composition. Photorealistic cinematic documentary photography. "
+    "Vertical 9:16 source composition for a final 9:20 master. Photorealistic cinematic documentary photography. "
     "Preserve the exact people, location, objects, and action described in the scene prompt. "
     "Keep recurring characters visually consistent when their appearance is specified. "
     "Use believable natural or practical lighting appropriate to the described location and time. "
@@ -241,21 +241,16 @@ def finalize_png(source_bytes, scene_number):
             ratio = width / height
             if abs(ratio - (9 / 16)) > 0.015:
                 raise RuntimeError(f"Scene {scene_number}: source ratio {width}:{height} is not sufficiently close to 9:16.")
-            # Apply a real centered 1.25x crop to remove excessive headroom
-            # and empty floor/ceiling from the generated composition, then
-            # resize the cropped image to the exact 9:16 delivery dimensions.
-            # This intentionally trims all four edges to preserve the aspect ratio.
-            crop_zoom = 1.25
-            crop_width = max(1, int(width / crop_zoom))
-            crop_height = max(1, int(height / crop_zoom))
+            # Agnes supports 9:16 but not native 9:20. Preserve the full
+            # generated height and crop the sides to create a true 9:20 master.
+            target_ratio = 9 / 20
+            crop_width = max(1, int(height * target_ratio))
+            if crop_width > width:
+                raise RuntimeError(
+                    f"Scene {scene_number}: source is too narrow for a 9:20 center crop."
+                )
             left = (width - crop_width) // 2
-            top = (height - crop_height) // 2
-            cropped = source.crop((
-                left,
-                top,
-                left + crop_width,
-                top + crop_height,
-            ))
+            cropped = source.crop((left, 0, left + crop_width, height))
             final = cropped.convert("RGB").resize(
                 OUTPUT_SIZE,
                 resample=Image.Resampling.LANCZOS,
@@ -275,7 +270,7 @@ def finalize_png(source_bytes, scene_number):
 
 def upload_final_image(endpoint, api_key, image_bytes, scene_number):
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
-    filename = f"BehindDarkSea_Scene{scene_number:02d}_720x1280_{timestamp}.png"
+    filename = f"BehindDarkSea_Scene{scene_number:02d}_720x1600_{timestamp}.png"
     request = urllib.request.Request(
         endpoint.rstrip("/") + "/drive/upload",
         data=image_bytes,
@@ -329,7 +324,7 @@ def download_existing_image(endpoint, api_key, file_id, scene_number):
         data = response.read(MAX_IMAGE_BYTES + 1)
     if not data or len(data) > MAX_IMAGE_BYTES:
         raise RuntimeError(f"Scene {scene_number}: resumed Drive image is empty or exceeds 20 MB.")
-    # Older saved assets may be 736x1312. Normalize them to exact 9:16
+    # Older saved assets may be 736x1312. Normalize them to exact 9:20
     # before video assembly, just like newly generated images.
     return finalize_png(data, scene_number)
 
