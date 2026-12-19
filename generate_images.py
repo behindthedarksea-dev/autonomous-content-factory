@@ -12,7 +12,7 @@ from urllib.parse import quote
 from PIL import Image, ImageOps
 
 PROMPT_DIR = Path("content")
-OUTPUT_SIZE = (736, 1312)
+OUTPUT_SIZE = (720, 1280)
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
 STYLE_SUFFIX = (
     "Vertical 9:16 composition. Photorealistic cinematic documentary photography. "
@@ -248,7 +248,7 @@ def finalize_png(source_bytes, scene_number):
 
 def upload_final_image(endpoint, api_key, image_bytes, scene_number):
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
-    filename = f"BehindDarkSea_Scene{scene_number:02d}_736x1312_{timestamp}.png"
+    filename = f"BehindDarkSea_Scene{scene_number:02d}_720x1280_{timestamp}.png"
     request = urllib.request.Request(
         endpoint.rstrip("/") + "/drive/upload",
         data=image_bytes,
@@ -302,19 +302,9 @@ def download_existing_image(endpoint, api_key, file_id, scene_number):
         data = response.read(MAX_IMAGE_BYTES + 1)
     if not data or len(data) > MAX_IMAGE_BYTES:
         raise RuntimeError(f"Scene {scene_number}: resumed Drive image is empty or exceeds 20 MB.")
-    # Validate dimensions and PNG format without re-encoding the already-finalized image.
-    from io import BytesIO
-    try:
-        with Image.open(BytesIO(data)) as image:
-            image.load()
-            if image.format != "PNG" or image.size != OUTPUT_SIZE:
-                raise RuntimeError(
-                    f"Scene {scene_number}: saved Drive image is {image.format} {image.size}; "
-                    f"expected PNG {OUTPUT_SIZE}."
-                )
-    except OSError as error:
-        raise RuntimeError(f"Scene {scene_number}: saved Drive image is corrupt.") from error
-    return data
+    # Older saved assets may be 736x1312. Normalize them to exact 9:16
+    # before video assembly, just like newly generated images.
+    return finalize_png(data, scene_number)
 
 
 def main():
@@ -389,19 +379,19 @@ def main():
             "height": OUTPUT_SIZE[1],
             "drive_url": result.get("webViewLink"),
         })
-        print(f"IMAGE_SAVED scene={scene_number} dimensions=736x1312 drive_url={result.get('webViewLink')}")
+        print(f"IMAGE_SAVED scene={scene_number} dimensions=720x1280 drive_url={result.get('webViewLink')}")
     output_dir = Path("content") / "images" / datetime.now(timezone.utc).strftime("%Y-%m-%d")
     output_dir.mkdir(parents=True, exist_ok=True)
     manifest = {
         "source_prompts": source.as_posix(),
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "count": len(results),
-        "final_dimensions": "736x1312",
+        "final_dimensions": "720x1280 (exact 9:16)",
         "images": results,
     }
     manifest_path = output_dir / "image_manifest.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"IMAGE_GENERATION_SUCCESS: {len(results)} finalized 736x1312 images saved to Google Drive.")
+    print(f"IMAGE_GENERATION_SUCCESS: {len(results)} finalized exact-9:16 720x1280 images saved to Google Drive.")
     print(f"IMAGE_MANIFEST: {manifest_path}")
 
 
