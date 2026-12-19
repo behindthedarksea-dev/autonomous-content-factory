@@ -19,8 +19,8 @@ if not source.exists() or source.stat().st_size < 1000:
     raise RuntimeError("Drive download failed or returned an empty file.")
 
 audio_filter = (
-    "asetrate=44100*0.92,aresample=44100,"
-    "atempo=1.08695652,bass=g=2:f=120,treble=g=-2:f=4500"
+    "asetrate=44100*0.88,aresample=44100,"
+    "atempo=1.13636364,bass=g=1.5:f=110,treble=g=-3:f=4200"
 )
 subprocess.run(
     [
