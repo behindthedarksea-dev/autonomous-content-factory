@@ -108,10 +108,18 @@ def write_subtitles(narration, alignment, duration, path):
     if not aligned_chars or len(aligned_chars) != len(starts) or len(aligned_chars) != len(ends):
         raise RuntimeError("Character-level timing data is missing or inconsistent.")
     aligned_text = "".join(aligned_chars)
-    words = narration.split()
+
+    # Find quoted dialogue spans. A complete spoken line inside quotation marks
+    # is displayed as one standalone caption, separate from the narrator's words.
+    quote_spans = [
+        (match.start(), match.end())
+        for match in re.finditer(r"«.*?»|“.*?”|\".*?\"|「.*?」", narration)
+    ]
+
     timed_words = []
     cursor = 0
-    for word in words:
+    for match in re.finditer(r"\S+", narration):
+        word = match.group(0)
         index = aligned_text.find(word, cursor)
         if index < 0:
             raise RuntimeError(f"Could not match spoken word to ElevenLabs timing data: {word!r}")
@@ -120,15 +128,23 @@ def write_subtitles(narration, alignment, duration, path):
         end_time = float(ends[last])
         if end_time <= start_time or start_time < 0 or end_time > duration + 1.0:
             raise RuntimeError(f"Invalid timing for subtitle word: {word!r}")
-        timed_words.append((word, start_time, end_time))
+        in_dialogue = any(a <= match.start() < b for a, b in quote_spans)
+        timed_words.append((word, start_time, end_time, in_dialogue))
         cursor = last + 1
 
+    # Narration is captioned one word at a time. Consecutive words inside a
+    # quoted dialogue span are kept together as a standalone spoken line.
+    groups = []
+    for item in timed_words:
+        if item[3] and groups and groups[-1][0][3]:
+            groups[-1].append(item)
+        else:
+            groups.append([item])
+
     blocks = []
-    for offset in range(0, len(timed_words), 5):
-        group = timed_words[offset:offset + 5]
+    for group in groups:
         chunk = " ".join(item[0] for item in group)
-        # Keep the fully vocalized narration for TTS/alignment, but hide Arabic
-        # diacritic marks in the viewer-facing subtitle text.
+        # Keep diacritics in TTS/alignment, but hide them in viewer captions.
         chunk = "".join(char for char in chunk if unicodedata.category(char)[0] != "M")
         chunk = re.sub(r"\s+", " ", chunk).strip()
         if not chunk:
