@@ -47,7 +47,7 @@ def main():
         "Arabic content exists": sum(1 for char in content if 0x0600 <= ord(char) <= 0x06FF) >= 100,
         "150-second maximum declared": "150 ثانية" in content,
         "voiceover section exists": "النص الصوتي:" in content,
-        "spoken narration is 155-170 words for 0.8x narration": 155 <= narration_words <= 170,
+        "spoken narration is 140-150 words for 0.8x narration": 140 <= narration_words <= 150,
         "spoken narration has near-complete Arabic vocalization (at least 95%)": vocalization_ratio >= 0.95,
         "spoken narration has no digits": not re.search(r"[0-9٠-٩۰-۹]", narration),
         "7-scene plan exists": len(re.findall(r"المشهد\s+\d+\s*\(", content)) == 7,
