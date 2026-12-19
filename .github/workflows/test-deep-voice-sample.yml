@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - ".github/workflows/test-deep-voice-sample.yml"
+      - "test_deep_voice_sample.py"
   workflow_dispatch:
     inputs:
       drive_file_id:
