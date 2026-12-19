@@ -27,13 +27,15 @@ STYLE_SUFFIX = (
     "Absolutely no letterboxing, pillarboxing, blank bands, empty margins, padding, inset frames, "
     "or artificial solid-color space at the top or bottom. Compose the subject and environment "
     "within the full-height frame, not inside a smaller image placed on a larger canvas. "
-    "Use purposeful close or medium-close framing suited to the described action, rather than a distant wide shot. "
-    "The main person, object, or action should occupy most of the vertical frame, ideally about 70 to 85 percent "
-    "of its height when the scene allows. Keep the camera close enough to make the story action immediately clear. "
-    "Avoid excessive headroom, large empty ceilings, oversized empty floors, and unused space above or below "
-    "the subject. Position the key subject near the visual center while keeping all story-critical objects visible. "
-    "Do not cut off faces, heads, hands, or objects essential to understanding the scene; widen the framing only "
-    "as much as needed to preserve those essential details."
+    "MANDATORY TIGHT PORTRAIT FRAMING: the main person or story object is the dominant subject, not the building. "
+    "For a standing adult, use a medium-full portrait crop from approximately mid-thigh upward unless the action "
+    "specifically requires showing the feet. The subject must occupy 80 to 90 percent of the image height, with "
+    "the head close to the upper edge (about 5 to 8 percent headroom) and no large empty area below. "
+    "Use a physically close camera and portrait-lens perspective. Never use a wide establishing shot, long shot, "
+    "distant viewpoint, or tiny full-body figure. Show only a narrow amount of ceiling, floor, staircase, or shelves "
+    "needed to identify the location and explain the action. Keep the face and story-relevant action visible. "
+    "Do not sacrifice subject size to show architecture. The person or object must visually dominate the frame "
+    "from near top to near bottom. Never leave large unused areas above the head or below the subject."
 )
 
 
