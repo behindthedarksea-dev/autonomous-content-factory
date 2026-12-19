@@ -20,7 +20,13 @@ if not source.exists() or source.stat().st_size < 1000:
 
 audio_filter = (
     "asetrate=44100*0.88,aresample=44100,"
-    "atempo=1.13636364,bass=g=1.5:f=110,treble=g=-3:f=4200"
+    "atempo=1.13636364,"
+    "bass=g=1.5:f=110,"
+    "equalizer=f=280:t=q:w=1:g=-1.0,"
+    "equalizer=f=3200:t=q:w=1:g=-1.5,"
+    "equalizer=f=7600:t=q:w=1:g=1.8,"
+    "treble=g=-1.5:f=4200,"
+    "acompressor=threshold=-22dB:ratio=2:attack=18:release=220:makeup=1.5"
 )
 subprocess.run(
     [
