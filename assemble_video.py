@@ -37,8 +37,8 @@ def extract_narration(markdown):
         raise ValueError("Narration is too short.")
     if re.search(r"[0-9٠-٩۰-۹]", text):
         raise ValueError("Narration contains digits; refusing to use timecodes/numerals as spoken text.")
-    if not 140 <= len(text.split()) <= 150:
-        raise ValueError(f"Narration must contain 140-150 words; found {len(text.split())}.")
+    if not 190 <= len(text.split()) <= 200:
+        raise ValueError(f"Narration must contain 190-200 words for 1.0x voiceover; found {len(text.split())}.")
     return text
 
 
