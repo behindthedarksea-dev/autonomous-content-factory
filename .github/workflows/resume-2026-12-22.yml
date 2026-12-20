@@ -1,0 +1,59 @@
+name: Resume Video Assembly - 2026-12-22
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'resume/2026-12-22.trigger'
+
+permissions:
+  contents: read
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image processing and FFmpeg
+        run: |
+          pip install "Pillow>=10.4.0"
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fontconfig
+          sudo fc-cache -f
+          fc-match 'Noto Naskh Arabic'
+      - name: Restore the seven existing images from Google Drive (no image generation)
+        env:
+          IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+          RESUME_IMAGE_FILE_IDS: '{"1":"1LUCtRaAL1_LsW7Mm75Kq-5Kw2a75RVQg","2":"1KiJsgP7265uKI8Vqaw1hTJzG9Qc4SxtA","3":"1E3kp6R4oPaDY8CR3-1x-7MpMU2es8Nb8","4":"1WsERyQn9Zb5vmccljxi8wqJk4SxKrVE8","5":"1Qoopt34deMu125SKpJTGf26G5rAVpnJk","6":"1c9NomnycDaCrko2swtWoqlNZwFB9-yHa","7":"1aJ9zAKeSmqbhBayNQWe67-33Mfmo0kem"}'
+        run: python generate_images.py
+      - name: Restore the existing ElevenLabs audio and alignment (no TTS generation)
+        env:
+          IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+          RESUME_AUDIO_FILE_ID: 1cnU4TmeIqgjsXxdT0T_yhESZbwm_ehe1
+          RESUME_ALIGNMENT_FILE_ID: 1DhPYhoXjlEkVUQ-y6A4-BLt-GPTLPEvp
+        run: python restore_audio.py
+      - name: Assemble subtitled 150-second MP4 and upload to Google Drive
+        env:
+          IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+        run: python assemble_video.py
+      - name: Upload production files as GitHub artifact
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: behind-dark-sea-resumed-video
+          path: |
+            video/*.mp4
+            video/*.srt
+            video/*_manifest.json
+            audio/*.mp3
+            audio/*_alignment.json
+          retention-days: 30
