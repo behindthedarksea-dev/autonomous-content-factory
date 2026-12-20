@@ -12,7 +12,7 @@ def main():
     alignment_id = os.environ.get("RESUME_ALIGNMENT_FILE_ID", "").strip()
     if not endpoint.startswith("https://") or not key or not audio_id or not alignment_id:
         raise RuntimeError("Google Drive restore requires Worker URL, MCP key, audio file ID, and alignment file ID.")
-    dated = sorted(p for p in Path("content").glob("*.md") if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}\\.md", p.name))
+    dated = sorted(p for p in Path("content").glob("*.md") if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.md", p.name))
     if not dated:
         raise FileNotFoundError("No dated story package found.")
     stem = dated[-1].stem
