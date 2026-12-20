@@ -400,8 +400,6 @@ def main():
     drive_key = os.environ.get("MCP_API_KEY", "").strip()
     if not endpoint.startswith("https://"):
         raise RuntimeError("IMAGE_WORKER_URL must be the public HTTPS Cloudflare Worker URL.")
-    if not agnes_key:
-        raise RuntimeError("AGNES_API_KEY GitHub secret is missing. Add the Agnes API key to GitHub Actions secrets.")
     if not drive_key:
         raise RuntimeError("MCP_API_KEY GitHub secret is missing. Add the same value used by the Cloudflare Worker.")
     source = latest_prompt_file()
@@ -410,6 +408,8 @@ def main():
     resume_ids = json.loads(os.environ.get("RESUME_IMAGE_FILE_IDS") or "{}")
     if not isinstance(resume_ids, dict):
         raise RuntimeError("RESUME_IMAGE_FILE_IDS must be a JSON object mapping scene numbers to Drive file IDs.")
+    if not agnes_key and any(not resume_ids.get(str(i)) for i in range(1, 8)):
+        raise RuntimeError("AGNES_API_KEY is required when any scene image must be generated rather than resumed.")
     interval = max(0, int(os.environ.get("IMAGE_REQUEST_INTERVAL_SECONDS", "150")))
     scene_limit = int(os.environ.get("IMAGE_SCENE_LIMIT", "7"))
     if scene_limit < 1 or scene_limit > 7:
