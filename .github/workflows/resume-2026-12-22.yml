@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'resume/2026-12-22.trigger'
+      - 'restore_audio.py'
 
 permissions:
   contents: read
