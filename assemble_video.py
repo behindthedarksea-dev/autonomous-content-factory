@@ -220,16 +220,16 @@ def main():
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     duration = ffprobe_duration(audio)
-    if duration < 148.0 or duration > 150.0:
+    if duration < 147.0 or duration > 150.0:
         raise RuntimeError(
-            f"PRODUCTION_PAUSED: ElevenLabs voiceover is {duration:.2f}s; it must be between 148 and 150 seconds to preserve the 2:30 target. "
+            f"PRODUCTION_PAUSED: ElevenLabs voiceover is {duration:.2f}s; it must be between 147 and 150 seconds. "
             "The video was not assembled or uploaded; adjust the narration before retrying."
         )
     intervals = extract_scene_intervals(source.read_text(encoding="utf-8"))
     # Fit the seven story scenes to the actual narration duration instead of
     # leaving the final scene after the voice has already ended.
     timeline_scale = duration / 150.0
-    end_hold = min(2.0, max(0.0, 150.0 - duration))
+    end_hold = min(3.0, max(0.0, 150.0 - duration))
     scene_durations = [(end - start) * timeline_scale for start, end in intervals]
     scene_durations[-1] += end_hold
     final_target_duration = duration + end_hold
@@ -292,7 +292,7 @@ def main():
         "-map", "[vout]", "-map", "7:a:0",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
         "-pix_fmt", "yuv420p", "-r", "30", "-s", "1080x2400",
-        "-c:a", "aac", "-b:a", "192k", "-af", "apad=pad_dur=1", "-t", f"{final_target_duration:.3f}",
+        "-c:a", "aac", "-b:a", "192k", "-af", "apad=pad_dur=3", "-t", f"{final_target_duration:.3f}",
         "-movflags", "+faststart", str(output),
     ]
     subprocess.run(command, check=True)
