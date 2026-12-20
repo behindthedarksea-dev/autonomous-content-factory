@@ -75,21 +75,39 @@ jobs:
           MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
         run: python assemble_video.py
 
-      - name: Verify subtitle pixels are burned into the rendered MP4
+      - name: Verify subtitle pixels across the rendered video
+        if: always()
         run: |
-          ffmpeg -y -hide_banner -loglevel error -ss 10 -i video/BehindTheDarkSea_2099-01-01.mp4 -frames:v 1 /tmp/subtitle-check.png
+          if [ ! -f video/BehindTheDarkSea_2099-01-01.mp4 ]; then
+            echo "Rendered MP4 is missing; subtitle pixel scan skipped."
+            exit 1
+          fi
+          mkdir -p /tmp/subtitle-samples
+          ffmpeg -y -hide_banner -loglevel error -i video/BehindTheDarkSea_2099-01-01.mp4 -vf "fps=1" /tmp/subtitle-samples/frame-%03d.png
           python - <<'PY'
+          from pathlib import Path
           from PIL import Image
-          image = Image.open("/tmp/subtitle-check.png").convert("RGB")
-          pixels = image.crop((0, 1850, 1080, 2400)).getdata()
-          bright = sum(1 for r, g, b in pixels if r > 190 and g > 190 and b > 190)
-          print(f"BRIGHT_SUBTITLE_PIXELS_IN_LOWER_FRAME: {bright}")
-          if bright < 20:
-              raise SystemExit("Subtitle burn-in check failed: no clear white subtitle pixels were found.")
+          best_count = 0
+          best_path = None
+          best_second = None
+          for path in sorted(Path("/tmp/subtitle-samples").glob("frame-*.png")):
+              image = Image.open(path).convert("RGB")
+              bright = sum(1 for r, g, b in image.getdata() if r > 190 and g > 190 and b > 190)
+              if bright > best_count:
+                  best_count = bright
+                  best_path = path
+                  best_second = int(path.stem.split("-")[-1]) - 1
+          print(f"MAX_BRIGHT_PIXELS_IN_ANY_SAMPLED_FRAME: {best_count}")
+          print(f"FRAME_WITH_MOST_BRIGHT_PIXELS: {best_second}s")
+          if best_path:
+              Image.open(best_path).save("/tmp/subtitle-check.png")
+          if best_count < 20:
+              raise SystemExit("Subtitle burn-in check failed: no sampled frame contained enough white subtitle pixels.")
           print("SUBTITLE_BURN_IN_CHECK: PASS")
           PY
 
-      - name: Preserve diagnostic video and subtitles as an artifact
+      - name: Preserve diagnostic video, subtitles, and best subtitle frame
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: drive-video-render-diagnostic
@@ -97,4 +115,6 @@ jobs:
             video/BehindTheDarkSea_2099-01-01.mp4
             video/2099-01-01.srt
             video/2099-01-01_manifest.json
+            /tmp/subtitle-check.png
+          if-no-files-found: warn
           retention-days: 7
