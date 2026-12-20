@@ -276,19 +276,24 @@ def finalize_png(source_bytes, scene_number):
                     f"Scene {scene_number}: source is only {width}x{height}; refusing to upscale beyond the native 1K source dimensions."
                 )
             ratio = width / height
-            if abs(ratio - (9 / 16)) > 0.015:
-                raise RuntimeError(f"Scene {scene_number}: source ratio {width}:{height} is not sufficiently close to 9:16.")
-            # Agnes supports 9:16 but not native 9:20. Preserve the full
-            # generated height and crop the sides to create a true 9:20 master.
             target_ratio = 9 / 20
-            crop_width = max(1, int(height * target_ratio))
-            if crop_width > width:
+            if abs(ratio - (9 / 16)) <= 0.015:
+                # Newly generated Agnes 9:16 source: crop to 9:20.
+                crop_width = max(1, int(height * target_ratio))
+                if crop_width > width:
+                    raise RuntimeError(
+                        f"Scene {scene_number}: source is too narrow for a 9:20 center crop."
+                    )
+                left = (width - crop_width) // 2
+                prepared = source.crop((left, 0, left + crop_width, height))
+            elif abs(ratio - target_ratio) <= 0.015:
+                # Existing finalized Drive asset: already 9:20, do not crop again.
+                prepared = source
+            else:
                 raise RuntimeError(
-                    f"Scene {scene_number}: source is too narrow for a 9:20 center crop."
+                    f"Scene {scene_number}: source ratio {width}:{height} is neither 9:16 nor 9:20."
                 )
-            left = (width - crop_width) // 2
-            cropped = source.crop((left, 0, left + crop_width, height))
-            final = cropped.convert("RGB").resize(
+            final = prepared.convert("RGB").resize(
                 OUTPUT_SIZE,
                 resample=Image.Resampling.LANCZOS,
             )
