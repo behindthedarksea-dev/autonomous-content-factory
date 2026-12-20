@@ -5,9 +5,23 @@ on:
     branches: [main]
     paths:
       - 'content/*.md'
-      - 'assemble_video.py'
   workflow_dispatch:
     inputs:
+      resume_existing_assets:
+        description: 'Reuse already generated Google Drive images and voiceover without spending generation credits'
+        required: false
+        type: boolean
+        default: false
+      resume_audio_file_id:
+        description: 'Existing Google Drive MP3 file ID'
+        required: false
+        type: string
+        default: ''
+      resume_alignment_file_id:
+        description: 'Existing Google Drive alignment JSON file ID'
+        required: false
+        type: string
+        default: ''
       resume_image_file_ids:
         description: 'Existing Google Drive image IDs by scene (leave {} only for a fresh image generation run)'
         required: false
@@ -31,6 +45,7 @@ jobs:
       - name: Install generation and image processing dependencies
         run: pip install "Pillow>=10.4.0"
       - name: Check ElevenLabs and Stable Audio quota before story generation
+        if: ${{ inputs.resume_existing_assets != true }}
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_API_KEY_2: ${{ secrets.ELEVENLABS_API_KEY_2 }}
@@ -68,7 +83,7 @@ jobs:
         timeout-minutes: 45
         env:
           IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
-          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          AGNES_API_KEY: ${{ inputs.resume_existing_assets == true && '' || secrets.AGNES_API_KEY }}
           MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
           IMAGE_REQUEST_INTERVAL_SECONDS: "150"
           RESUME_IMAGE_FILE_IDS: ${{ inputs.resume_image_file_ids }}
@@ -80,6 +95,7 @@ jobs:
           sudo fc-cache -f
           fc-match 'Noto Naskh Arabic'
       - name: Generate Arabic voiceover and immediately preserve it in Google Drive
+        if: ${{ inputs.resume_existing_assets != true }}
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
@@ -97,6 +113,14 @@ jobs:
           IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
           MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
         run: python elevenlabs_tts.py
+      - name: Restore existing ElevenLabs audio and alignment from Google Drive
+        if: ${{ inputs.resume_existing_assets == true }}
+        env:
+          IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+          RESUME_AUDIO_FILE_ID: ${{ inputs.resume_audio_file_id }}
+          RESUME_ALIGNMENT_FILE_ID: ${{ inputs.resume_alignment_file_id }}
+        run: python restore_audio.py
       - name: Assemble subtitled vertical MP4 and upload to Google Drive
         env:
           IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
