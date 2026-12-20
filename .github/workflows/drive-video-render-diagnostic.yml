@@ -1,0 +1,100 @@
+name: Drive Video Render Diagnostic
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-and-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install image and video tools
+        run: |
+          pip install "Pillow>=10.4.0"
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fontconfig
+          sudo fc-cache -f
+
+      - name: Prepare synthetic assets without paid APIs
+        run: |
+          python - <<'PY'
+          import json
+          import shutil
+          import subprocess
+          from pathlib import Path
+          from PIL import Image
+          from assemble_video import extract_narration
+
+          source = Path("content/2026-12-21.md")
+          if not source.exists():
+              raise SystemExit("Expected prepared story package content/2026-12-21.md was not found.")
+          test_story = Path("content/2099-01-01.md")
+          shutil.copyfile(source, test_story)
+          narration = extract_narration(test_story.read_text(encoding="utf-8"))
+          chars = list(narration)
+          duration = 149.0
+          count = len(chars)
+          alignment = {
+              "characters": chars,
+              "character_start_times_seconds": [i * duration / count for i in range(count)],
+              "character_end_times_seconds": [(i + 1) * duration / count for i in range(count)],
+          }
+
+          Path("audio").mkdir(exist_ok=True)
+          Path("audio/2099-01-01_alignment.json").write_text(
+              json.dumps(alignment, ensure_ascii=False), encoding="utf-8"
+          )
+          subprocess.run([
+              "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+              "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
+              "-t", str(duration), "-c:a", "libmp3lame", "-q:a", "5",
+              "audio/2099-01-01.mp3"
+          ], check=True)
+
+          image_dir = Path("video_assets/images")
+          image_dir.mkdir(parents=True, exist_ok=True)
+          for i in range(1, 8):
+              Image.new("RGB", (720, 1600), (4, 8, 18)).save(image_dir / f"scene_{i:02d}.png")
+          print(f"SYNTHETIC_ASSETS_READY: {len(chars)} aligned characters; silent audio {duration}s; 7 images.")
+          PY
+
+      - name: Render with the production assembler and upload MP4 to Google Drive
+        env:
+          IMAGE_WORKER_URL: https://autonomous-content-factory.behindthedarksea.workers.dev
+          MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+        run: python assemble_video.py
+
+      - name: Verify subtitle pixels are burned into the rendered MP4
+        run: |
+          ffmpeg -y -hide_banner -loglevel error -ss 10 -i video/BehindTheDarkSea_2099-01-01.mp4 -frames:v 1 /tmp/subtitle-check.png
+          python - <<'PY'
+          from PIL import Image
+          image = Image.open("/tmp/subtitle-check.png").convert("RGB")
+          pixels = image.crop((0, 1850, 1080, 2400)).getdata()
+          bright = sum(1 for r, g, b in pixels if r > 190 and g > 190 and b > 190)
+          print(f"BRIGHT_SUBTITLE_PIXELS_IN_LOWER_FRAME: {bright}")
+          if bright < 20:
+              raise SystemExit("Subtitle burn-in check failed: no clear white subtitle pixels were found.")
+          print("SUBTITLE_BURN_IN_CHECK: PASS")
+          PY
+
+      - name: Preserve diagnostic video and subtitles as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: drive-video-render-diagnostic
+          path: |
+            video/BehindTheDarkSea_2099-01-01.mp4
+            video/2099-01-01.srt
+            video/2099-01-01_manifest.json
+          retention-days: 7
