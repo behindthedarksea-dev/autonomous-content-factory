@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'resume/2026-12-22.trigger'
+      - 'resume/*.trigger'
       - 'restore_audio.py'
 
 permissions:
