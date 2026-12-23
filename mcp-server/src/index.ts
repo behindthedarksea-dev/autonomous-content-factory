@@ -534,22 +534,31 @@ export default {
       }
       try {
         const accessToken = await getDriveAccessToken(env);
+        const metadataResponse = await fetch(
+          `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?fields=id,name,mimeType,size`,
+          { headers: { Authorization: `Bearer ${accessToken}` } },
+        );
+        const metadata = await metadataResponse.json() as { id?: string; name?: string; mimeType?: string; size?: string; error?: { message?: string } };
+        if (!metadataResponse.ok || !metadata.id || !metadata.size) {
+          return jsonResponse({ error: metadata.error?.message || `Drive metadata read failed: HTTP ${metadataResponse.status}` }, 502);
+        }
         const response = await fetch(
           `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`,
           { headers: { Authorization: `Bearer ${accessToken}` } },
         );
-        if (!response.ok) {
+        if (!response.ok || !response.body) {
           const detail = await response.text();
-          return jsonResponse({ error: `Drive image download failed: HTTP ${response.status}`, detail: detail.slice(0, 500) }, 502);
+          return jsonResponse({ error: `Drive file download failed: HTTP ${response.status}`, detail: detail.slice(0, 500) }, 502);
         }
         const headers = new Headers({
-          "content-type": response.headers.get("content-type") || "image/png",
+          "content-type": metadata.mimeType || response.headers.get("content-type") || "application/octet-stream",
+          "content-length": metadata.size,
           "cache-control": "no-store",
           "x-content-type-options": "nosniff",
         });
         return new Response(response.body, { status: 200, headers });
       } catch (error) {
-        return jsonResponse({ error: error instanceof Error ? error.message : "Drive image download failed." }, 500);
+        return jsonResponse({ error: error instanceof Error ? error.message : "Drive file download failed." }, 500);
       }
     }
 
