@@ -63,6 +63,7 @@ async function generateGeminiVerticalImage(apiKey: string, prompt: string): Prom
 interface Env {
   AI: WorkersAI;
   MCP_API_KEY: string;
+  INSTINCT_DRIVE_PROXY_TOKEN?: string;
   IMAGE_API_KEY?: string;
   GEMINI_API_KEY?: string;
   AGNES_API_KEY?: string;
@@ -524,8 +525,10 @@ export default {
 
 
     if (url.pathname === "/drive/download" && request.method === "GET") {
-      const expectedAuth = `Bearer ${env.MCP_API_KEY || ""}`;
-      if (!env.MCP_API_KEY || request.headers.get("Authorization") !== expectedAuth) {
+      const authorization = request.headers.get("Authorization");
+      const authorizedForAgency = Boolean(env.MCP_API_KEY) && authorization === `Bearer ${env.MCP_API_KEY}`;
+      const authorizedForInstinct = Boolean(env.INSTINCT_DRIVE_PROXY_TOKEN) && authorization === `Bearer ${env.INSTINCT_DRIVE_PROXY_TOKEN}`;
+      if (!authorizedForAgency && !authorizedForInstinct) {
         return new Response("Unauthorized", { status: 401, headers: { "WWW-Authenticate": "Bearer" } });
       }
       const fileId = url.searchParams.get("file_id");
